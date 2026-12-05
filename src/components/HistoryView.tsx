@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { Filter, Pencil, Plus, Search, Trash2, Wallet, X } from 'lucide-react';
 import {
   CategoryConfig,
@@ -30,6 +30,72 @@ interface HistoryViewProps {
   onAddNew: (type: TransactionType) => void;
   onEdit: (tx: Transaction) => void;
   onRequestDelete: (tx: Transaction) => void;
+}
+
+function stripDiacritics(value: string): string {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+/**
+ * Safely highlights all case-insensitive & accent-insensitive occurrences of `query`
+ * inside `text` using native React nodes (no raw HTML injection).
+ */
+function renderHighlightedText(text: string, query: string) {
+  const cleanQuery = stripDiacritics(query.trim());
+  if (!cleanQuery) return text;
+
+  // Build normalized string with an index map back to original UTF-16 code units
+  const normChars: string[] = [];
+  const origIndices: number[] = [];
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const base = ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    for (let j = 0; j < base.length; j++) {
+      normChars.push(base[j]);
+      origIndices.push(i);
+    }
+  }
+
+  const normalized = normChars.join('');
+  const ranges: [number, number][] = [];
+  let cursor = 0;
+
+  while (cursor < normalized.length) {
+    const idx = normalized.indexOf(cleanQuery, cursor);
+    if (idx === -1) break;
+    const startOrig = origIndices[idx];
+    const endNorm = idx + cleanQuery.length - 1;
+    const endOrig = origIndices[endNorm] + 1;
+    ranges.push([startOrig, endOrig]);
+    cursor = idx + cleanQuery.length;
+  }
+
+  if (ranges.length === 0) return text;
+
+  const parts: ReactNode[] = [];
+  let lastIndex = 0;
+
+  ranges.forEach(([start, end], i) => {
+    if (start > lastIndex) {
+      parts.push(text.slice(lastIndex, start));
+    }
+    parts.push(
+      <mark
+        key={`hl-${i}-${start}`}
+        className="bg-amber-200/90 dark:bg-amber-500/35 text-slate-900 dark:text-amber-100 rounded-xs px-0.5 font-semibold"
+      >
+        {text.slice(start, end)}
+      </mark>
+    );
+    lastIndex = end;
+  });
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+
+  return parts;
 }
 
 export function HistoryView({
@@ -74,29 +140,25 @@ export function HistoryView({
     return Array.from(months).sort((a, b) => b.localeCompare(a));
   }, [transactions]);
 
+  const trimmedSearch = search.trim();
+
   const filtered = useMemo(() => {
-    const query = search.trim().toLowerCase();
+    const normalizedQuery = stripDiacritics(trimmedSearch);
     return transactions
       .filter((tx) => {
         if (typeFilter !== 'all' && tx.type !== typeFilter) return false;
         if (categoryFilter !== 'all' && tx.category !== categoryFilter) return false;
         if (walletFilter !== 'all' && tx.paymentMethod !== walletFilter) return false;
         if (monthFilter !== 'all' && !tx.date.startsWith(monthFilter)) return false;
-        if (query) {
-          const catLabel = getCategoryLabel(tx.category, lang, customCategories).toLowerCase();
-          const pmLabel = getPaymentMethodLabel(tx.paymentMethod, lang).toLowerCase();
-          const match =
-            tx.title.toLowerCase().includes(query) ||
-            (tx.note && tx.note.toLowerCase().includes(query)) ||
-            catLabel.includes(query) ||
-            pmLabel.includes(query) ||
-            String(tx.amount).includes(query);
-          if (!match) return false;
+        if (normalizedQuery) {
+          const titleMatch = stripDiacritics(tx.title).includes(normalizedQuery);
+          const noteMatch = tx.note ? stripDiacritics(tx.note).includes(normalizedQuery) : false;
+          if (!titleMatch && !noteMatch) return false;
         }
         return true;
       })
       .sort((a, b) => (b.date !== a.date ? b.date.localeCompare(a.date) : b.createdAt - a.createdAt));
-  }, [transactions, typeFilter, categoryFilter, walletFilter, monthFilter, search, lang, customCategories]);
+  }, [transactions, typeFilter, categoryFilter, walletFilter, monthFilter, trimmedSearch]);
 
   const groupedByDate = useMemo(() => {
     const groups: { date: string; items: Transaction[] }[] = [];
@@ -178,37 +240,47 @@ export function HistoryView({
         </div>
       </div>
 
-      {/* Search, Category, Wallet, Type & Month Filter Toolbar */}
+      {/* Prominent Search Bar + Filter Toolbar */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 space-y-3">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
-          {/* Search Bar */}
-          <div className="sm:col-span-2 lg:col-span-4 relative">
-            <label htmlFor="history-search" className="sr-only">
-              {t.searchLabel}
-            </label>
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              id="history-search"
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={t.searchPlaceholder}
-              className="w-full h-11 pl-10 pr-9 text-sm text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:bg-white dark:focus:bg-slate-800 focus:border-[#1D4ED8]"
-            />
-            {search && (
+        {/* Top Instant Search Bar (Title & Note) */}
+        <div className="relative">
+          <label htmlFor="history-search" className="sr-only">
+            {t.searchLabel}
+          </label>
+          <Search className="w-4.5 h-4.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            id="history-search"
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder={
+              lang === 'fr'
+                ? 'Rechercher une transaction par titre ou par note...'
+                : 'Search transactions by title or note...'
+            }
+            className="w-full h-12 pl-11 pr-24 text-sm font-medium text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:bg-white dark:focus:bg-slate-800 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-500/15 transition-all"
+          />
+          {trimmedSearch && (
+            <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+              <span className="text-[11px] font-mono tabular-nums font-bold text-[#0F3D91] dark:text-blue-300 px-1.5">
+                {filtered.length}
+              </span>
               <button
                 type="button"
                 onClick={() => setSearch('')}
                 aria-label={t.resetFilters}
-                className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                className="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-700 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
-            )}
-          </div>
+            </div>
+          )}
+        </div>
 
+        {/* Secondary Filters Row */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
           {/* Category Filter */}
-          <div className="lg:col-span-2 relative">
+          <div className="lg:col-span-3 relative">
             <Filter className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <select
               id="history-category-filter"
@@ -236,7 +308,7 @@ export function HistoryView({
           </div>
 
           {/* Wallet Filter */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3">
             <select
               aria-label={t.walletFilterLabel}
               value={walletFilter}
@@ -253,7 +325,7 @@ export function HistoryView({
           </div>
 
           {/* Segmented Type Filter */}
-          <div className="lg:col-span-2 grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl h-11">
+          <div className="lg:col-span-3 grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl h-11">
             {(['all', 'income', 'expense'] as const).map((mode) => (
               <button
                 key={mode}
@@ -277,7 +349,7 @@ export function HistoryView({
           </div>
 
           {/* Month Filter */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3">
             <select
               aria-label={t.allMonths}
               value={monthFilter}
@@ -381,7 +453,11 @@ export function HistoryView({
                     return (
                       <li
                         key={tx.id}
-                        className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors"
+                        className={`px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 transition-colors ${
+                          trimmedSearch
+                            ? 'bg-amber-50/45 dark:bg-amber-950/15 hover:bg-amber-50/80 dark:hover:bg-amber-950/25'
+                            : 'hover:bg-slate-50/60 dark:hover:bg-slate-800/40'
+                        }`}
                       >
                         <button
                           type="button"
@@ -403,7 +479,7 @@ export function HistoryView({
                           </span>
                           <div className="min-w-0">
                             <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
-                              {tx.title}
+                              {renderHighlightedText(tx.title, trimmedSearch)}
                             </p>
                             <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate">
                               <span>{getCategoryLabel(tx.category, lang, customCategories)}</span>
@@ -417,17 +493,12 @@ export function HistoryView({
                               <span className="hidden sm:inline">
                                 {getPaymentMethodLabel(tx.paymentMethod, lang)}
                               </span>
-                              {tx.note && (
-                                <>
-                                  <span aria-hidden="true" className="mx-1.5 hidden md:inline">
-                                    ·
-                                  </span>
-                                  <span className="hidden md:inline text-slate-400 dark:text-slate-500">
-                                    {tx.note}
-                                  </span>
-                                </>
-                              )}
                             </p>
+                            {tx.note && (
+                              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate">
+                                {renderHighlightedText(tx.note, trimmedSearch)}
+                              </p>
+                            )}
                           </div>
                         </button>
 

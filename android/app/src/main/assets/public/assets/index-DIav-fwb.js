@@ -17264,6 +17264,50 @@ function PlanningView({ transactions, settings, categoryBudgets, savingsGoals, r
 	});
 }
 // src/components/HistoryView.tsx
+function stripDiacritics(value) {
+	return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+/**
+* Safely highlights all case-insensitive & accent-insensitive occurrences of `query`
+* inside `text` using native React nodes (no raw HTML injection).
+*/
+function renderHighlightedText(text, query) {
+	const cleanQuery = stripDiacritics(query.trim());
+	if (!cleanQuery) return text;
+	const normChars = [];
+	const origIndices = [];
+	for (let i = 0; i < text.length; i++) {
+		const base = text[i].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+		for (let j = 0; j < base.length; j++) {
+			normChars.push(base[j]);
+			origIndices.push(i);
+		}
+	}
+	const normalized = normChars.join("");
+	const ranges = [];
+	let cursor = 0;
+	while (cursor < normalized.length) {
+		const idx = normalized.indexOf(cleanQuery, cursor);
+		if (idx === -1) break;
+		const startOrig = origIndices[idx];
+		const endOrig = origIndices[idx + cleanQuery.length - 1] + 1;
+		ranges.push([startOrig, endOrig]);
+		cursor = idx + cleanQuery.length;
+	}
+	if (ranges.length === 0) return text;
+	const parts = [];
+	let lastIndex = 0;
+	ranges.forEach(([start, end], i) => {
+		if (start > lastIndex) parts.push(text.slice(lastIndex, start));
+		parts.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("mark", {
+			className: "bg-amber-200/90 dark:bg-amber-500/35 text-slate-900 dark:text-amber-100 rounded-xs px-0.5 font-semibold",
+			children: text.slice(start, end)
+		}, `hl-${i}-${start}`));
+		lastIndex = end;
+	});
+	if (lastIndex < text.length) parts.push(text.slice(lastIndex));
+	return parts;
+}
 function HistoryView({ transactions, customCategories, lang, masked, initialTypeFilter = "all", onAddNew, onEdit, onRequestDelete }) {
 	const t = TRANSLATIONS[lang];
 	const [search, setSearch] = (0, import_react.useState)("");
@@ -17282,17 +17326,18 @@ function HistoryView({ transactions, customCategories, lang, masked, initialType
 		for (const tx of transactions) if (tx.date.length >= 7) months.add(tx.date.slice(0, 7));
 		return Array.from(months).sort((a, b) => b.localeCompare(a));
 	}, [transactions]);
+	const trimmedSearch = search.trim();
 	const filtered = (0, import_react.useMemo)(() => {
-		const query = search.trim().toLowerCase();
+		const normalizedQuery = stripDiacritics(trimmedSearch);
 		return transactions.filter((tx) => {
 			if (typeFilter !== "all" && tx.type !== typeFilter) return false;
 			if (categoryFilter !== "all" && tx.category !== categoryFilter) return false;
 			if (walletFilter !== "all" && tx.paymentMethod !== walletFilter) return false;
 			if (monthFilter !== "all" && !tx.date.startsWith(monthFilter)) return false;
-			if (query) {
-				const catLabel = getCategoryLabel(tx.category, lang, customCategories).toLowerCase();
-				const pmLabel = getPaymentMethodLabel(tx.paymentMethod, lang).toLowerCase();
-				if (!(tx.title.toLowerCase().includes(query) || tx.note && tx.note.toLowerCase().includes(query) || catLabel.includes(query) || pmLabel.includes(query) || String(tx.amount).includes(query))) return false;
+			if (normalizedQuery) {
+				const titleMatch = stripDiacritics(tx.title).includes(normalizedQuery);
+				const noteMatch = tx.note ? stripDiacritics(tx.note).includes(normalizedQuery) : false;
+				if (!titleMatch && !noteMatch) return false;
 			}
 			return true;
 		}).sort((a, b) => b.date !== a.date ? b.date.localeCompare(a.date) : b.createdAt - a.createdAt);
@@ -17302,9 +17347,7 @@ function HistoryView({ transactions, customCategories, lang, masked, initialType
 		categoryFilter,
 		walletFilter,
 		monthFilter,
-		search,
-		lang,
-		customCategories
+		trimmedSearch
 	]);
 	const groupedByDate = (0, import_react.useMemo)(() => {
 		const groups = [];
@@ -17369,127 +17412,136 @@ function HistoryView({ transactions, customCategories, lang, masked, initialType
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 space-y-3",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "sm:col-span-2 lg:col-span-4 relative",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-									htmlFor: "history-search",
-									className: "sr-only",
-									children: t.searchLabel
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-									id: "history-search",
-									type: "search",
-									value: search,
-									onChange: (e) => setSearch(e.target.value),
-									placeholder: t.searchPlaceholder,
-									className: "w-full h-11 pl-10 pr-9 text-sm text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:bg-white dark:focus:bg-slate-800 focus:border-[#1D4ED8]"
-								}),
-								search && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "relative",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								htmlFor: "history-search",
+								className: "sr-only",
+								children: t.searchLabel
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-4.5 h-4.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								id: "history-search",
+								type: "search",
+								value: search,
+								onChange: (e) => setSearch(e.target.value),
+								placeholder: lang === "fr" ? "Rechercher une transaction par titre ou par note..." : "Search transactions by title or note...",
+								className: "w-full h-12 pl-11 pr-24 text-sm font-medium text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:bg-white dark:focus:bg-slate-800 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-500/15 transition-all"
+							}),
+							trimmedSearch && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[11px] font-mono tabular-nums font-bold text-[#0F3D91] dark:text-blue-300 px-1.5",
+									children: filtered.length
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: () => setSearch(""),
 									"aria-label": t.resetFilters,
-									className: "absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200",
+									className: "w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-700 transition-colors",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" })
-								})
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "lg:col-span-2 relative",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Funnel, { className: "w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
-								id: "history-category-filter",
-								"aria-label": t.categoryFilterLabel,
-								value: categoryFilter,
-								onChange: (e) => setCategoryFilter(e.target.value),
-								className: "w-full h-11 pl-9 pr-3 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#1D4ED8]",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-										value: "all",
-										children: t.allCategories
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("optgroup", {
-										label: t.totalExpenses,
-										children: expenseCategories.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-											value: c.id,
-											children: lang === "fr" ? c.labelFr : c.labelEn
-										}, c.id))
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("optgroup", {
-										label: t.totalIncome,
-										children: incomeCategories.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-											value: c.id,
-											children: lang === "fr" ? c.labelFr : c.labelEn
-										}, c.id))
-									})
-								]
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "lg:col-span-2",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
-								"aria-label": t.walletFilterLabel,
-								value: walletFilter,
-								onChange: (e) => setWalletFilter(e.target.value),
-								className: "w-full h-11 px-3 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#1D4ED8]",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-									value: "all",
-									children: t.allWallets
-								}), PAYMENT_METHODS.map((pm) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-									value: pm.id,
-									children: lang === "fr" ? pm.labelFr : pm.labelEn
-								}, pm.id))]
+								})]
 							})
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "lg:col-span-2 grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl h-11",
-							children: [
-								"all",
-								"income",
-								"expense"
-							].map((mode) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => setTypeFilter(mode),
-								className: `rounded-lg text-[11px] font-semibold transition-all whitespace-nowrap px-1.5 ${typeFilter === mode ? mode === "expense" ? "bg-orange-600 text-white shadow-xs" : "bg-[#0F3D91] text-white shadow-xs" : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"}`,
-								children: mode === "all" ? t.filterAll : mode === "income" ? t.filterIncome : t.filterExpense
-							}, mode))
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "lg:col-span-2",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
-								"aria-label": t.allMonths,
-								value: monthFilter,
-								onChange: (e) => setMonthFilter(e.target.value),
-								className: "w-full h-11 px-3 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#1D4ED8]",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-									value: "all",
-									children: t.allMonths
-								}), availableMonths.map((ym) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-									value: ym,
-									children: formatMonthLabel(ym, lang)
-								}, ym))]
-							})
-						})
-					]
-				}), hasActiveFilters && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 text-xs",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-						className: "font-medium text-slate-500 dark:text-slate-400 font-mono tabular-nums",
-						children: [
-							filtered.length,
-							" ",
-							filtered.length === 1 ? t.resultFoundSingular : t.resultsFound
 						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: resetAllFilters,
-						className: "font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline transition-colors whitespace-nowrap",
-						children: t.resetFilters
-					})]
-				})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "lg:col-span-3 relative",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Funnel, { className: "w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+									id: "history-category-filter",
+									"aria-label": t.categoryFilterLabel,
+									value: categoryFilter,
+									onChange: (e) => setCategoryFilter(e.target.value),
+									className: "w-full h-11 pl-9 pr-3 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#1D4ED8]",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+											value: "all",
+											children: t.allCategories
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("optgroup", {
+											label: t.totalExpenses,
+											children: expenseCategories.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+												value: c.id,
+												children: lang === "fr" ? c.labelFr : c.labelEn
+											}, c.id))
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("optgroup", {
+											label: t.totalIncome,
+											children: incomeCategories.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+												value: c.id,
+												children: lang === "fr" ? c.labelFr : c.labelEn
+											}, c.id))
+										})
+									]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "lg:col-span-3",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+									"aria-label": t.walletFilterLabel,
+									value: walletFilter,
+									onChange: (e) => setWalletFilter(e.target.value),
+									className: "w-full h-11 px-3 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#1D4ED8]",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+										value: "all",
+										children: t.allWallets
+									}), PAYMENT_METHODS.map((pm) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+										value: pm.id,
+										children: lang === "fr" ? pm.labelFr : pm.labelEn
+									}, pm.id))]
+								})
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "lg:col-span-3 grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl h-11",
+								children: [
+									"all",
+									"income",
+									"expense"
+								].map((mode) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setTypeFilter(mode),
+									className: `rounded-lg text-[11px] font-semibold transition-all whitespace-nowrap px-1.5 ${typeFilter === mode ? mode === "expense" ? "bg-orange-600 text-white shadow-xs" : "bg-[#0F3D91] text-white shadow-xs" : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"}`,
+									children: mode === "all" ? t.filterAll : mode === "income" ? t.filterIncome : t.filterExpense
+								}, mode))
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "lg:col-span-3",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+									"aria-label": t.allMonths,
+									value: monthFilter,
+									onChange: (e) => setMonthFilter(e.target.value),
+									className: "w-full h-11 px-3 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#1D4ED8]",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+										value: "all",
+										children: t.allMonths
+									}), availableMonths.map((ym) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+										value: ym,
+										children: formatMonthLabel(ym, lang)
+									}, ym))]
+								})
+							})
+						]
+					}),
+					hasActiveFilters && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 text-xs",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "font-medium text-slate-500 dark:text-slate-400 font-mono tabular-nums",
+							children: [
+								filtered.length,
+								" ",
+								filtered.length === 1 ? t.resultFoundSingular : t.resultsFound
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: resetAllFilters,
+							className: "font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline transition-colors whitespace-nowrap",
+							children: t.resetFilters
+						})]
+					})
+				]
 			}),
 			transactions.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 px-6 py-16 text-center",
@@ -17551,7 +17603,7 @@ function HistoryView({ transactions, customCategories, lang, masked, initialType
 							children: group.items.map((tx) => {
 								const isIncome = tx.type === "income";
 								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-									className: "px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors",
+									className: `px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 transition-colors ${trimmedSearch ? "bg-amber-50/45 dark:bg-amber-950/15 hover:bg-amber-50/80 dark:hover:bg-amber-950/25" : "hover:bg-slate-50/60 dark:hover:bg-slate-800/40"}`,
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
 										onClick: () => onEdit(tx),
@@ -17565,38 +17617,37 @@ function HistoryView({ transactions, customCategories, lang, masked, initialType
 											})
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "min-w-0",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-												className: "text-sm font-semibold text-slate-900 dark:text-slate-100 truncate",
-												children: tx.title
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-												className: "mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate",
-												children: [
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: getCategoryLabel(tx.category, lang, customCategories) }),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-														"aria-hidden": "true",
-														className: "mx-1.5",
-														children: "·"
-													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formatDateLocalized(tx.date, lang) }),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-														"aria-hidden": "true",
-														className: "mx-1.5 hidden sm:inline",
-														children: "·"
-													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-														className: "hidden sm:inline",
-														children: getPaymentMethodLabel(tx.paymentMethod, lang)
-													}),
-													tx.note && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-														"aria-hidden": "true",
-														className: "mx-1.5 hidden md:inline",
-														children: "·"
-													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-														className: "hidden md:inline text-slate-400 dark:text-slate-500",
-														children: tx.note
-													})] })
-												]
-											})]
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-sm font-semibold text-slate-900 dark:text-slate-100 truncate",
+													children: renderHighlightedText(tx.title, trimmedSearch)
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+													className: "mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: getCategoryLabel(tx.category, lang, customCategories) }),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															"aria-hidden": "true",
+															className: "mx-1.5",
+															children: "·"
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formatDateLocalized(tx.date, lang) }),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															"aria-hidden": "true",
+															className: "mx-1.5 hidden sm:inline",
+															children: "·"
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "hidden sm:inline",
+															children: getPaymentMethodLabel(tx.paymentMethod, lang)
+														})
+													]
+												}),
+												tx.note && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate",
+													children: renderHighlightedText(tx.note, trimmedSearch)
+												})
+											]
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "flex items-center gap-1.5 sm:gap-3 shrink-0",
