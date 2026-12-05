@@ -1,0 +1,8 @@
+{
+  "name": "Remix MyBudget",
+  "description": "Application moderne de gestion de budget personnel en FCFA (Français \u0026 English) avec sauvegarde locale.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
