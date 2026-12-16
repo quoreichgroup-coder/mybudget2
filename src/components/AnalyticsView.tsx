@@ -12,6 +12,9 @@ import {
   BudgetSettings,
   CategoryConfig,
   CategoryId,
+  DebtRecord,
+  MonthlyBudgetsMap,
+  PaymentMethod,
   RecurringRule,
   Transaction,
   TransactionType,
@@ -34,13 +37,16 @@ import {
   computeLocalForecast,
   detectLocalAnomalies,
 } from '../utils/localAI';
-import { ExpenseDonutChart } from './ExpenseDonutChart';
+import { CategorySlice, ExpenseDonutChart } from './ExpenseDonutChart';
+import { CashflowSimulator } from './CashflowSimulator';
 
 interface AnalyticsViewProps {
   transactions: Transaction[];
   walletTransfers: WalletTransfer[];
   recurringRules: RecurringRule[];
+  debts: DebtRecord[];
   customCategories: CategoryConfig[];
+  monthlyBudgets: MonthlyBudgetsMap;
   localAIModel: LocalAIModel;
   settings: BudgetSettings;
   reportMonth: string;
@@ -48,11 +54,41 @@ interface AnalyticsViewProps {
   onExportPdf: () => void;
 }
 
+interface MonthCashflowDetail {
+  ym: string;
+  income: number;
+  expense: number;
+  net: number;
+  savingsRate: number | null;
+  txCount: number;
+  incomeCount: number;
+  expenseCount: number;
+  topCategoryLabel: string | null;
+  topCategoryAmount: number;
+  expenseDeltaPct: number | null;
+  budgetLimit: number;
+}
+
+interface WalletBreakdownStat {
+  id: PaymentMethod;
+  label: string;
+  color: string;
+  balance: number;
+  openingBalance: number;
+  inflows: number;
+  outflows: number;
+  netTransfers: number;
+  txCount: number;
+  sharePct: number;
+}
+
 export function AnalyticsView({
   transactions,
   walletTransfers,
   recurringRules,
+  debts,
   customCategories,
+  monthlyBudgets,
   localAIModel,
   settings,
   reportMonth,
@@ -66,9 +102,13 @@ export function AnalyticsView({
   const [breakdownType, setBreakdownType] = useState<TransactionType>('expense');
   const [periodMode, setPeriodMode] = useState<'month' | 'all'>('month');
   const [hoveredMonth, setHoveredMonth] = useState<string | null>(null);
+  const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
+  const [hoveredWallet, setHoveredWallet] = useState<PaymentMethod | null>(null);
+  const [selectedWallet, setSelectedWallet] = useState<PaymentMethod | null>(null);
 
   const now = new Date();
   const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const activeReportYM = reportMonth || currentYearMonth;
 
   const availableMonths = useMemo(() => {
     const set = new Set<string>([currentYearMonth]);
@@ -78,22 +118,78 @@ export function AnalyticsView({
     return Array.from(set).sort((a, b) => b.localeCompare(a));
   }, [transactions, currentYearMonth]);
 
-  const last6Months = useMemo(() => {
-    const months: { ym: string; income: number; expense: number }[] = [];
-    for (let i = 5; i >= 0; i--) {
+  const last6Months = useMemo<MonthCashflowDetail[]>(() => {
+    // Compute 7 months (oldest = 6 months ago) so the 1st displayed column also gets MoM delta
+    const raw: Omit<MonthCashflowDetail, 'expenseDeltaPct'>[] = [];
+    for (let i = 6; i >= 0; i--) {
       const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
       const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
       const monthTx = transactions.filter((tx) => tx.date.startsWith(ym));
-      const income = monthTx
-        .filter((tx) => tx.type === 'income')
-        .reduce((s, tx) => s + tx.amount, 0);
-      const expense = monthTx
-        .filter((tx) => tx.type === 'expense')
-        .reduce((s, tx) => s + tx.amount, 0);
-      months.push({ ym, income, expense });
+      let income = 0;
+      let expense = 0;
+      let incomeCount = 0;
+      let expenseCount = 0;
+      const catTotals = new Map<CategoryId, number>();
+
+      for (const tx of monthTx) {
+        if (tx.type === 'income') {
+          income += tx.amount;
+          incomeCount++;
+        } else {
+          expense += tx.amount;
+          expenseCount++;
+          catTotals.set(tx.category, (catTotals.get(tx.category) ?? 0) + tx.amount);
+        }
+      }
+
+      let topCatId: CategoryId | null = null;
+      let topCategoryAmount = 0;
+      catTotals.forEach((amt, catId) => {
+        if (amt > topCategoryAmount) {
+          topCategoryAmount = amt;
+          topCatId = catId;
+        }
+      });
+
+      const net = income - expense;
+      const savingsRate = income > 0 ? Math.round((net / income) * 100) : null;
+      const budgetLimit =
+        monthlyBudgets[ym]?.monthlyLimit ??
+        (ym === currentYearMonth ? settings.monthlyExpenseLimit : 0);
+
+      raw.push({
+        ym,
+        income,
+        expense,
+        net,
+        savingsRate,
+        txCount: monthTx.length,
+        incomeCount,
+        expenseCount,
+        topCategoryLabel: topCatId
+          ? getCategoryLabel(topCatId, lang, customCategories)
+          : null,
+        topCategoryAmount,
+        budgetLimit,
+      });
     }
-    return months;
-  }, [transactions, now.getFullYear(), now.getMonth()]);
+
+    return raw.slice(1).map((item, idx) => {
+      const prevExpense = raw[idx].expense;
+      const expenseDeltaPct =
+        prevExpense > 0 ? Math.round(((item.expense - prevExpense) / prevExpense) * 100) : null;
+      return { ...item, expenseDeltaPct };
+    });
+  }, [
+    transactions,
+    now.getFullYear(),
+    now.getMonth(),
+    monthlyBudgets,
+    currentYearMonth,
+    settings.monthlyExpenseLimit,
+    lang,
+    customCategories,
+  ]);
 
   const maxMonthlyValue = useMemo(() => {
     return Math.max(...last6Months.map((m) => Math.max(m.income, m.expense)), 1);
@@ -101,10 +197,10 @@ export function AnalyticsView({
 
   const periodTx = useMemo(() => {
     if (periodMode === 'month') {
-      return transactions.filter((tx) => tx.date.startsWith(reportMonth || currentYearMonth));
+      return transactions.filter((tx) => tx.date.startsWith(activeReportYM));
     }
     return transactions;
-  }, [transactions, periodMode, reportMonth, currentYearMonth]);
+  }, [transactions, periodMode, activeReportYM]);
 
   const periodIncome = periodTx
     .filter((tx) => tx.type === 'income')
@@ -122,19 +218,45 @@ export function AnalyticsView({
   const breakdownPool = periodTx.filter((tx) => tx.type === breakdownType);
   const breakdownTotal = breakdownPool.reduce((s, tx) => s + tx.amount, 0);
 
-  const categorySlices = useMemo(() => {
-    const map = new Map<CategoryId, number>();
+  const categorySlices = useMemo<CategorySlice[]>(() => {
+    const agg = new Map<
+      CategoryId,
+      { total: number; count: number; largest: { title: string; amount: number } | null }
+    >();
     for (const tx of breakdownPool) {
-      map.set(tx.category, (map.get(tx.category) ?? 0) + tx.amount);
+      const prev = agg.get(tx.category) ?? { total: 0, count: 0, largest: null };
+      const nextLargest =
+        !prev.largest || tx.amount > prev.largest.amount
+          ? { title: tx.title, amount: tx.amount }
+          : prev.largest;
+      agg.set(tx.category, {
+        total: prev.total + tx.amount,
+        count: prev.count + 1,
+        largest: nextLargest,
+      });
     }
-    return Array.from(map.entries())
-      .sort((a, b) => b[1] - a[1])
-      .map(([id, total]) => ({
-        category: getCategoryById(id, customCategories),
-        total,
-        pct: breakdownTotal > 0 ? Math.round((total / breakdownTotal) * 100) : 0,
-      }));
-  }, [breakdownPool, breakdownTotal, customCategories]);
+
+    const monthCatBudgets =
+      periodMode === 'month' && breakdownType === 'expense'
+        ? monthlyBudgets[activeReportYM]?.categories
+        : undefined;
+
+    return Array.from(agg.entries())
+      .sort((a, b) => b[1].total - a[1].total)
+      .map(([id, stats]) => {
+        const exactPct = breakdownTotal > 0 ? (stats.total / breakdownTotal) * 100 : 0;
+        return {
+          category: getCategoryById(id, customCategories),
+          total: stats.total,
+          pct: Math.round(exactPct),
+          exactPct,
+          count: stats.count,
+          avg: stats.count > 0 ? Math.round(stats.total / stats.count) : 0,
+          largest: stats.largest ?? undefined,
+          budgetLimit: monthCatBudgets?.[id],
+        };
+      });
+  }, [breakdownPool, breakdownTotal, customCategories, periodMode, breakdownType, monthlyBudgets, activeReportYM]);
 
   const walletBalances = useMemo(
     () => computeWalletBalances(transactions, walletTransfers, settings.walletOpeningBalances),
@@ -147,13 +269,64 @@ export function AnalyticsView({
     [walletBalances]
   );
 
-  const activeMonthInfo = hoveredMonth
-    ? last6Months.find((m) => m.ym === hoveredMonth)
-    : last6Months[last6Months.length - 1];
+  const walletStats = useMemo<WalletBreakdownStat[]>(() => {
+    return PAYMENT_METHODS.map((pm) => {
+      let inflows = 0;
+      let outflows = 0;
+      let txCount = 0;
+      for (const tx of transactions) {
+        if (tx.paymentMethod !== pm.id) continue;
+        txCount++;
+        if (tx.type === 'income') inflows += tx.amount;
+        else outflows += tx.amount;
+      }
+
+      let netTransfers = 0;
+      for (const tr of walletTransfers) {
+        if (tr.toWallet === pm.id) netTransfers += tr.amount;
+        if (tr.fromWallet === pm.id) netTransfers -= tr.amount;
+      }
+
+      const bal = walletBalances[pm.id];
+      const sharePct =
+        bal > 0 ? Math.min(100, Math.round((bal / positiveWalletsTotal) * 1000) / 10) : 0;
+
+      return {
+        id: pm.id,
+        label: lang === 'fr' ? pm.labelFr : pm.labelEn,
+        color: pm.color,
+        balance: bal,
+        openingBalance: settings.walletOpeningBalances[pm.id] ?? 0,
+        inflows,
+        outflows,
+        netTransfers,
+        txCount,
+        sharePct,
+      };
+    });
+  }, [
+    transactions,
+    walletTransfers,
+    walletBalances,
+    positiveWalletsTotal,
+    settings.walletOpeningBalances,
+    lang,
+  ]);
+
+  const activeCashflowYM = hoveredMonth ?? selectedMonth ?? last6Months[last6Months.length - 1]?.ym;
+  const activeMonthInfo = last6Months.find((m) => m.ym === activeCashflowYM) ?? last6Months[last6Months.length - 1];
+
+  const activeWalletId = hoveredWallet ?? selectedWallet;
+  const activeWalletStat = activeWalletId
+    ? walletStats.find((w) => w.id === activeWalletId) ?? null
+    : null;
+
+  const currentMonthEffectiveLimit =
+    monthlyBudgets[currentYearMonth]?.monthlyLimit ?? settings.monthlyExpenseLimit;
 
   const forecast = useMemo(
-    () => computeLocalForecast(transactions, recurringRules, settings.monthlyExpenseLimit),
-    [transactions, recurringRules, settings.monthlyExpenseLimit]
+    () => computeLocalForecast(transactions, recurringRules, currentMonthEffectiveLimit),
+    [transactions, recurringRules, currentMonthEffectiveLimit]
   );
 
   const anomalies = useMemo(
@@ -161,9 +334,9 @@ export function AnalyticsView({
       detectLocalAnomalies(
         transactions,
         localAIModel,
-        periodMode === 'month' ? reportMonth || currentYearMonth : undefined
+        periodMode === 'month' ? activeReportYM : undefined
       ),
-    [transactions, localAIModel, periodMode, reportMonth, currentYearMonth]
+    [transactions, localAIModel, periodMode, activeReportYM]
   );
 
   return (
@@ -205,7 +378,7 @@ export function AnalyticsView({
 
           <select
             aria-label={t.monthlySummary}
-            value={reportMonth || currentYearMonth}
+            value={activeReportYM}
             onChange={(e) => {
               onChangeReportMonth(e.target.value);
               setPeriodMode('month');
@@ -229,6 +402,15 @@ export function AnalyticsView({
           </button>
         </div>
       </div>
+
+      {/* Interactive 30-Day Cashflow & "Can I Afford It?" Simulator */}
+      <CashflowSimulator
+        transactions={transactions}
+        walletTransfers={walletTransfers}
+        recurringRules={recurringRules}
+        debts={debts}
+        settings={{ ...settings, monthlyExpenseLimit: currentMonthEffectiveLimit }}
+      />
 
       {/* KPI Summary Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -285,8 +467,12 @@ export function AnalyticsView({
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               {periodMode === 'month'
-                ? formatMonthLabel(reportMonth || currentYearMonth, lang)
-                : t.allPeriods}
+                ? formatMonthLabel(activeReportYM, lang)
+                : t.allPeriods}{' '}
+              ·{' '}
+              {lang === 'fr'
+                ? 'Survolez ou touchez un segment pour le détail'
+                : 'Hover or tap a slice for detailed numbers'}
             </p>
           </div>
 
@@ -335,25 +521,18 @@ export function AnalyticsView({
 
       {/* 2-Column Split on Desktop: 6-Month Cashflow + Wallet Distribution */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* 6-Month Cashflow Bar Chart */}
+        {/* 6-Month Cashflow Bar Chart with Floating Interactive Tooltips */}
         <section className="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 flex flex-col justify-between">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
             <div>
               <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
                 {t.cashflow6Months}
               </h2>
-              {activeMonthInfo && (
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
-                  {formatMonthLabel(activeMonthInfo.ym, lang)} ·{' '}
-                  <span className="text-[#0F3D91] dark:text-blue-400 font-semibold">
-                    {formatFCFA(activeMonthInfo.income, lang, '+', masked)}
-                  </span>{' '}
-                  /{' '}
-                  <span className="text-orange-600 dark:text-orange-400 font-semibold">
-                    {formatFCFA(activeMonthInfo.expense, lang, '-', masked)}
-                  </span>
-                </p>
-              )}
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                {lang === 'fr'
+                  ? 'Survolez ou touchez un mois pour voir le bilan détaillé'
+                  : 'Hover or tap a month for detailed breakdown'}
+              </p>
             </div>
 
             <div className="flex items-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-300">
@@ -368,103 +547,448 @@ export function AnalyticsView({
             </div>
           </div>
 
-          <div className="grid grid-cols-6 gap-2 sm:gap-3 items-end h-52 pt-4">
-            {last6Months.map((item) => {
+          <div
+            className="grid grid-cols-6 gap-2 sm:gap-3 items-end h-56 pt-6"
+            onMouseLeave={() => setHoveredMonth(null)}
+          >
+            {last6Months.map((item, idx) => {
               const incHeight = Math.round((item.income / maxMonthlyValue) * 100);
               const expHeight = Math.round((item.expense / maxMonthlyValue) * 100);
               const isSelected = activeMonthInfo?.ym === item.ym;
+              const showTooltip = hoveredMonth === item.ym;
+
+              const tooltipAlignClass =
+                idx <= 1
+                  ? 'left-0'
+                  : idx >= 4
+                    ? 'right-0'
+                    : 'left-1/2 -translate-x-1/2';
 
               return (
-                <button
-                  key={item.ym}
-                  type="button"
-                  onMouseEnter={() => setHoveredMonth(item.ym)}
-                  onFocus={() => setHoveredMonth(item.ym)}
-                  onClick={() => setHoveredMonth(item.ym)}
-                  className={`h-full flex flex-col items-center justify-end gap-2 rounded-xl px-1 py-2 transition-colors ${
-                    isSelected
-                      ? 'bg-slate-100/80 dark:bg-slate-800'
-                      : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/50'
-                  }`}
-                >
-                  <div className="w-full flex-1 flex items-end justify-center gap-1 sm:gap-1.5">
-                    <div className="w-3 sm:w-4 h-full flex flex-col justify-end">
-                      <div
-                        className="w-full rounded-t-md bg-[#1D4ED8] transition-all duration-300"
-                        style={{ height: `${item.income > 0 ? Math.max(incHeight, 6) : 2}%` }}
-                      />
-                    </div>
-                    <div className="w-3 sm:w-4 h-full flex flex-col justify-end">
-                      <div
-                        className="w-full rounded-t-md bg-orange-500 transition-all duration-300"
-                        style={{ height: `${item.expense > 0 ? Math.max(expHeight, 6) : 2}%` }}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="text-center">
-                    <span
-                      className={`block text-[11px] sm:text-xs font-semibold ${
-                        isSelected
-                          ? 'text-[#0F3D91] dark:text-blue-400'
-                          : 'text-slate-500 dark:text-slate-400'
-                      }`}
+                <div key={item.ym} className="relative h-full flex flex-col justify-end">
+                  {/* Floating Interactive Hover Tooltip */}
+                  {showTooltip && (
+                    <div
+                      role="tooltip"
+                      className={`pointer-events-none absolute -top-2 ${tooltipAlignClass} -translate-y-full z-30 w-60 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white shadow-xl border border-slate-700/80 p-3.5 text-xs text-left animate-fade-in`}
                     >
-                      {formatShortMonth(item.ym, lang)}
-                    </span>
-                    <span className="hidden sm:block text-[10px] font-mono tabular-nums text-slate-400 dark:text-slate-500">
-                      {formatShortFCFA(item.income - item.expense, lang, masked)}
-                    </span>
-                  </div>
-                </button>
+                      <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-700/80">
+                        <span className="font-bold text-white truncate">
+                          {formatMonthLabel(item.ym, lang)}
+                        </span>
+                        <span className="font-mono tabular-nums text-[11px] text-slate-300 shrink-0">
+                          {item.txCount} {lang === 'fr' ? 'op.' : 'tx'}
+                        </span>
+                      </div>
+
+                      <div className="mt-2 space-y-1.5 font-mono tabular-nums">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-sans text-slate-300 inline-flex items-center gap-1.5">
+                            <span className="w-2 h-2 rounded-xs bg-blue-400" />
+                            {t.totalIncome}
+                          </span>
+                          <span className="font-bold text-blue-300">
+                            {formatFCFA(item.income, lang, '+', masked)}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-sans text-slate-300 inline-flex items-center gap-1.5">
+                            <span className="w-2 h-2 rounded-xs bg-orange-400" />
+                            {t.totalExpenses}
+                          </span>
+                          <span className="font-bold text-orange-300">
+                            {formatFCFA(item.expense, lang, '-', masked)}
+                          </span>
+                        </div>
+
+                        <div className="pt-1.5 border-t border-slate-700/80 flex items-center justify-between gap-2">
+                          <span className="font-sans text-slate-300">
+                            {lang === 'fr' ? 'Épargne nette' : 'Net savings'}
+                          </span>
+                          <span
+                            className={`font-extrabold ${
+                              item.net >= 0 ? 'text-emerald-400' : 'text-orange-400'
+                            }`}
+                          >
+                            {formatFCFA(
+                              Math.abs(item.net),
+                              lang,
+                              item.net > 0 ? '+' : item.net < 0 ? '-' : undefined,
+                              masked
+                            )}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-300">
+                          <span className="font-sans">
+                            {lang === 'fr' ? "Taux d'épargne" : 'Savings rate'}
+                          </span>
+                          <span className="font-bold text-white">
+                            {item.savingsRate !== null ? `${item.savingsRate}%` : '—'}
+                          </span>
+                        </div>
+
+                        {item.expenseDeltaPct !== null && (
+                          <div className="flex items-center justify-between gap-2 text-[11px]">
+                            <span className="font-sans text-slate-400">
+                              {lang === 'fr' ? 'Dépenses vs M-1' : 'Expenses vs prev.'}
+                            </span>
+                            <span
+                              className={`font-bold ${
+                                item.expenseDeltaPct > 0
+                                  ? 'text-orange-400'
+                                  : 'text-emerald-400'
+                              }`}
+                            >
+                              {item.expenseDeltaPct > 0 ? '+' : ''}
+                              {item.expenseDeltaPct}%
+                            </span>
+                          </div>
+                        )}
+
+                        {item.budgetLimit > 0 && (
+                          <div className="flex items-center justify-between gap-2 text-[11px]">
+                            <span className="font-sans text-slate-400">
+                              {lang === 'fr' ? 'Plafond mensuel' : 'Monthly budget'}
+                            </span>
+                            <span
+                              className={`font-bold ${
+                                item.expense > item.budgetLimit
+                                  ? 'text-orange-400'
+                                  : 'text-emerald-400'
+                              }`}
+                            >
+                              {Math.round((item.expense / item.budgetLimit) * 100)}%
+                            </span>
+                          </div>
+                        )}
+
+                        {item.topCategoryLabel && (
+                          <div className="pt-1 border-t border-slate-700/80 flex items-center justify-between gap-2 text-[11px] text-slate-300">
+                            <span className="font-sans truncate">
+                              {lang === 'fr' ? '1er poste :' : 'Top:'} {item.topCategoryLabel}
+                            </span>
+                            <span className="font-semibold text-white shrink-0">
+                              {formatShortFCFA(item.topCategoryAmount, lang, masked)}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onMouseEnter={() => setHoveredMonth(item.ym)}
+                    onFocus={() => setHoveredMonth(item.ym)}
+                    onBlur={() => setHoveredMonth(null)}
+                    onClick={() => setSelectedMonth(item.ym)}
+                    className={`h-full w-full flex flex-col items-center justify-end gap-2 rounded-xl px-1 py-2 transition-colors ${
+                      isSelected
+                        ? 'bg-slate-100/90 dark:bg-slate-800'
+                        : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/50'
+                    }`}
+                  >
+                    <div className="w-full flex-1 flex items-end justify-center gap-1 sm:gap-1.5">
+                      <div className="w-3 sm:w-4 h-full flex flex-col justify-end">
+                        <div
+                          className={`w-full rounded-t-md bg-[#1D4ED8] transition-all duration-300 ${
+                            isSelected ? 'opacity-100' : 'opacity-85'
+                          }`}
+                          style={{ height: `${item.income > 0 ? Math.max(incHeight, 6) : 2}%` }}
+                        />
+                      </div>
+                      <div className="w-3 sm:w-4 h-full flex flex-col justify-end">
+                        <div
+                          className={`w-full rounded-t-md bg-orange-500 transition-all duration-300 ${
+                            isSelected ? 'opacity-100' : 'opacity-85'
+                          }`}
+                          style={{ height: `${item.expense > 0 ? Math.max(expHeight, 6) : 2}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="text-center">
+                      <span
+                        className={`block text-[11px] sm:text-xs font-semibold ${
+                          isSelected
+                            ? 'text-[#0F3D91] dark:text-blue-400'
+                            : 'text-slate-500 dark:text-slate-400'
+                        }`}
+                      >
+                        {formatShortMonth(item.ym, lang)}
+                      </span>
+                      <span className="hidden sm:block text-[10px] font-mono tabular-nums text-slate-400 dark:text-slate-500">
+                        {formatShortFCFA(item.net, lang, masked)}
+                      </span>
+                    </div>
+                  </button>
+                </div>
               );
             })}
           </div>
+
+          {/* Active Month Detailed Breakdown Strip */}
+          {activeMonthInfo && (
+            <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div>
+                <span className="text-slate-500 dark:text-slate-400 block">
+                  {formatMonthLabel(activeMonthInfo.ym, lang)}
+                </span>
+                <span className="mt-0.5 font-bold font-mono tabular-nums text-[#0F3D91] dark:text-blue-400 block">
+                  {formatFCFA(activeMonthInfo.income, lang, '+', masked)}
+                </span>
+                <span className="text-[11px] text-slate-400 dark:text-slate-500 font-mono tabular-nums">
+                  {activeMonthInfo.incomeCount} {lang === 'fr' ? 'entrées' : 'inflows'}
+                </span>
+              </div>
+
+              <div>
+                <span className="text-slate-500 dark:text-slate-400 block">
+                  {t.totalExpenses}
+                </span>
+                <span className="mt-0.5 font-bold font-mono tabular-nums text-orange-600 dark:text-orange-400 block">
+                  {formatFCFA(activeMonthInfo.expense, lang, '-', masked)}
+                </span>
+                <span className="text-[11px] text-slate-400 dark:text-slate-500 font-mono tabular-nums">
+                  {activeMonthInfo.expenseCount} {lang === 'fr' ? 'sorties' : 'outflows'}
+                  {activeMonthInfo.expenseDeltaPct !== null
+                    ? ` · ${activeMonthInfo.expenseDeltaPct > 0 ? '+' : ''}${activeMonthInfo.expenseDeltaPct}%`
+                    : ''}
+                </span>
+              </div>
+
+              <div>
+                <span className="text-slate-500 dark:text-slate-400 block">
+                  {lang === 'fr' ? 'Solde net' : 'Net balance'}
+                </span>
+                <span
+                  className={`mt-0.5 font-bold font-mono tabular-nums block ${
+                    activeMonthInfo.net >= 0
+                      ? 'text-emerald-700 dark:text-emerald-400'
+                      : 'text-orange-600 dark:text-orange-400'
+                  }`}
+                >
+                  {formatFCFA(
+                    Math.abs(activeMonthInfo.net),
+                    lang,
+                    activeMonthInfo.net > 0 ? '+' : activeMonthInfo.net < 0 ? '-' : undefined,
+                    masked
+                  )}
+                </span>
+                <span className="text-[11px] text-slate-400 dark:text-slate-500 font-mono tabular-nums">
+                  {lang === 'fr' ? 'Épargne' : 'Saved'}:{' '}
+                  {activeMonthInfo.savingsRate !== null ? `${activeMonthInfo.savingsRate}%` : '—'}
+                </span>
+              </div>
+
+              <div>
+                <span className="text-slate-500 dark:text-slate-400 block">
+                  {lang === 'fr' ? 'Poste principal' : 'Top category'}
+                </span>
+                <span className="mt-0.5 font-bold text-slate-900 dark:text-slate-100 block truncate">
+                  {activeMonthInfo.topCategoryLabel ?? '—'}
+                </span>
+                <span className="text-[11px] text-slate-400 dark:text-slate-500 font-mono tabular-nums">
+                  {activeMonthInfo.topCategoryAmount > 0
+                    ? formatShortFCFA(activeMonthInfo.topCategoryAmount, lang, masked)
+                    : '0 FCFA'}
+                </span>
+              </div>
+            </div>
+          )}
         </section>
 
-        {/* Wallet Distribution Breakdown */}
+        {/* Wallet Distribution Breakdown with Hover Tooltips & Detailed Flow Numbers */}
         <section className="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 flex flex-col justify-between">
           <div className="mb-4">
             <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
               {t.walletBreakdown}
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{t.allTimeBalance}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              {t.allTimeBalance} ·{' '}
+              {lang === 'fr'
+                ? 'Survolez ou touchez un compte'
+                : 'Hover or tap a wallet'}
+            </p>
           </div>
 
-          <div className="space-y-4">
-            {PAYMENT_METHODS.map((pm) => {
-              const bal = walletBalances[pm.id];
-              const pct =
-                bal > 0 ? Math.min(100, Math.round((bal / positiveWalletsTotal) * 100)) : 0;
+          <div
+            className="space-y-2.5"
+            onMouseLeave={() => setHoveredWallet(null)}
+          >
+            {walletStats.map((w) => {
+              const isActive = activeWalletId === w.id;
+              const showTooltip = hoveredWallet === w.id;
+
               return (
-                <div key={pm.id}>
-                  <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
-                    <span className="font-semibold text-slate-800 dark:text-slate-200">
-                      {lang === 'fr' ? pm.labelFr : pm.labelEn}
-                    </span>
-                    <span
-                      className={`font-bold font-mono tabular-nums ${
-                        bal < 0
-                          ? 'text-orange-600 dark:text-orange-400'
-                          : 'text-slate-900 dark:text-slate-100'
-                      }`}
-                    >
-                      {formatFCFA(bal, lang, undefined, masked)}
-                    </span>
-                  </div>
-                  <div className="mt-1.5 h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div key={w.id} className="relative">
+                  {/* Floating Hover Tooltip */}
+                  {showTooltip && (
                     <div
-                      className="h-full rounded-full transition-all duration-300"
-                      style={{
-                        width: `${Math.max(pct, bal > 0 ? 4 : 0)}%`,
-                        backgroundColor: pm.color,
-                      }}
-                    />
-                  </div>
+                      role="tooltip"
+                      className="pointer-events-none absolute -top-2 right-0 -translate-y-full z-30 w-64 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white shadow-xl border border-slate-700/80 p-3.5 text-xs animate-fade-in"
+                    >
+                      <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-700/80">
+                        <span className="font-bold inline-flex items-center gap-2 truncate">
+                          <span
+                            className="w-2.5 h-2.5 rounded-full shrink-0"
+                            style={{ backgroundColor: w.color }}
+                          />
+                          <span className="truncate">{w.label}</span>
+                        </span>
+                        <span className="font-mono tabular-nums font-bold text-blue-300 shrink-0">
+                          {w.sharePct.toFixed(1)}%
+                        </span>
+                      </div>
+
+                      <div className="mt-2 space-y-1 font-mono tabular-nums text-[11px]">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-sans text-slate-400">
+                            {lang === 'fr' ? 'Solde initial' : 'Opening balance'}
+                          </span>
+                          <span className="text-slate-200">
+                            {formatFCFA(w.openingBalance, lang, undefined, masked)}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-sans text-slate-300">
+                            {lang === 'fr' ? 'Total entrées' : 'Total inflows'}
+                          </span>
+                          <span className="text-blue-300 font-semibold">
+                            {formatFCFA(w.inflows, lang, '+', masked)}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-sans text-slate-300">
+                            {lang === 'fr' ? 'Total sorties' : 'Total outflows'}
+                          </span>
+                          <span className="text-orange-300 font-semibold">
+                            {formatFCFA(w.outflows, lang, '-', masked)}
+                          </span>
+                        </div>
+                        {w.netTransfers !== 0 && (
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-sans text-slate-300">
+                              {lang === 'fr' ? 'Transferts nets' : 'Net transfers'}
+                            </span>
+                            <span
+                              className={
+                                w.netTransfers > 0
+                                  ? 'text-emerald-400 font-semibold'
+                                  : 'text-orange-300 font-semibold'
+                              }
+                            >
+                              {formatFCFA(
+                                Math.abs(w.netTransfers),
+                                lang,
+                                w.netTransfers > 0 ? '+' : '-',
+                                masked
+                              )}
+                            </span>
+                          </div>
+                        )}
+                        <div className="pt-1.5 border-t border-slate-700/80 flex items-center justify-between gap-2">
+                          <span className="font-sans text-slate-300">
+                            {lang === 'fr' ? 'Volume' : 'Activity'}
+                          </span>
+                          <span className="text-white font-semibold">
+                            {w.txCount}{' '}
+                            {lang === 'fr'
+                              ? w.txCount > 1
+                                ? 'opérations'
+                                : 'opération'
+                              : w.txCount > 1
+                                ? 'transactions'
+                                : 'transaction'}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onMouseEnter={() => setHoveredWallet(w.id)}
+                    onFocus={() => setHoveredWallet(w.id)}
+                    onBlur={() => setHoveredWallet(null)}
+                    onClick={() =>
+                      setSelectedWallet((prev) => (prev === w.id ? null : w.id))
+                    }
+                    className={`w-full text-left rounded-xl px-3 py-2.5 transition-colors border ${
+                      isActive
+                        ? 'bg-slate-100/90 dark:bg-slate-800 border-slate-200 dark:border-slate-700'
+                        : 'border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                      <span className="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2 min-w-0">
+                        <span
+                          className="w-2.5 h-2.5 rounded-full shrink-0"
+                          style={{ backgroundColor: w.color }}
+                        />
+                        <span className="truncate">{w.label}</span>
+                      </span>
+                      <div className="text-right shrink-0">
+                        <span
+                          className={`font-bold font-mono tabular-nums ${
+                            w.balance < 0
+                              ? 'text-orange-600 dark:text-orange-400'
+                              : 'text-slate-900 dark:text-slate-100'
+                          }`}
+                        >
+                          {formatFCFA(w.balance, lang, undefined, masked)}
+                        </span>
+                        <span className="ml-1.5 text-[11px] font-mono tabular-nums text-slate-400 dark:text-slate-500">
+                          {w.sharePct.toFixed(0)}%
+                        </span>
+                      </div>
+                    </div>
+                    <div className="mt-1.5 h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                      <div
+                        className="h-full rounded-full transition-all duration-300"
+                        style={{
+                          width: `${Math.max(w.sharePct, w.balance > 0 ? 4 : 0)}%`,
+                          backgroundColor: w.color,
+                        }}
+                      />
+                    </div>
+                  </button>
                 </div>
               );
             })}
           </div>
+
+          {/* Active Wallet Quick Breakdown Footer */}
+          {activeWalletStat && (
+            <div className="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 grid grid-cols-3 gap-2 text-xs animate-fade-in">
+              <div>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
+                  {lang === 'fr' ? 'Entrées' : 'Inflows'}
+                </span>
+                <span className="font-bold font-mono tabular-nums text-[#0F3D91] dark:text-blue-400">
+                  {formatShortFCFA(activeWalletStat.inflows, lang, masked)}
+                </span>
+              </div>
+              <div>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
+                  {lang === 'fr' ? 'Sorties' : 'Outflows'}
+                </span>
+                <span className="font-bold font-mono tabular-nums text-orange-600 dark:text-orange-400">
+                  {formatShortFCFA(activeWalletStat.outflows, lang, masked)}
+                </span>
+              </div>
+              <div>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
+                  {lang === 'fr' ? 'Opérations' : 'Entries'}
+                </span>
+                <span className="font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100">
+                  {activeWalletStat.txCount} ({activeWalletStat.sharePct.toFixed(1)}%)
+                </span>
+              </div>
+            </div>
+          )}
         </section>
       </div>
 
@@ -563,7 +1087,7 @@ export function AnalyticsView({
                 : '—'}
             </p>
             <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-              {settings.monthlyExpenseLimit > 0
+              {currentMonthEffectiveLimit > 0
                 ? lang === 'fr'
                   ? 'Basé sur votre plafond mensuel'
                   : 'Based on monthly limit'

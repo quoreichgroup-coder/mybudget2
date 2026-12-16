@@ -1,10 +1,26 @@
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
-import { Filter, Pencil, Plus, Search, Trash2, Wallet, X } from 'lucide-react';
 import {
+  Calendar,
+  CheckSquare,
+  ChevronLeft,
+  ChevronRight,
+  Filter,
+  List,
+  Pencil,
+  Plus,
+  Search,
+  Square,
+  Trash2,
+  Wallet,
+  X,
+} from 'lucide-react';
+import {
+  BudgetProject,
   CategoryConfig,
   CategoryId,
   Language,
   PaymentMethod,
+  RecurringRule,
   Transaction,
   TransactionType,
 } from '../types';
@@ -15,6 +31,7 @@ import {
   formatDateLocalized,
   formatFCFA,
   formatMonthLabel,
+  formatShortFCFA,
   getAllCategories,
   getCategoryLabel,
   getPaymentMethodLabel,
@@ -23,6 +40,8 @@ import { CategoryIcon } from './CategoryIcon';
 
 interface HistoryViewProps {
   transactions: Transaction[];
+  recurringRules: RecurringRule[];
+  projects: BudgetProject[];
   customCategories: CategoryConfig[];
   lang: Language;
   masked: boolean;
@@ -30,6 +49,8 @@ interface HistoryViewProps {
   onAddNew: (type: TransactionType) => void;
   onEdit: (tx: Transaction) => void;
   onRequestDelete: (tx: Transaction) => void;
+  onBulkDelete: (ids: string[]) => void;
+  onBulkUpdateCategory: (ids: string[], category: CategoryId) => void;
 }
 
 function stripDiacritics(value: string): string {
@@ -100,6 +121,8 @@ function renderHighlightedText(text: string, query: string) {
 
 export function HistoryView({
   transactions,
+  recurringRules,
+  projects,
   customCategories,
   lang,
   masked,
@@ -107,14 +130,34 @@ export function HistoryView({
   onAddNew,
   onEdit,
   onRequestDelete,
+  onBulkDelete,
+  onBulkUpdateCategory,
 }: HistoryViewProps) {
   const t = TRANSLATIONS[lang];
+  const projectNameById = useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const p of projects) map[p.id] = p.name;
+    return map;
+  }, [projects]);
 
+  const [viewMode, setViewMode] = useState<'list' | 'calendar'>('list');
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState<'all' | TransactionType>(initialTypeFilter);
   const [categoryFilter, setCategoryFilter] = useState<'all' | CategoryId>('all');
   const [walletFilter, setWalletFilter] = useState<'all' | PaymentMethod>('all');
   const [monthFilter, setMonthFilter] = useState<string>('all');
+
+  // Bulk selection state
+  const [selectMode, setSelectMode] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [bulkCategory, setBulkCategory] = useState<CategoryId>('food');
+
+  // Calendar view state
+  const [calMonth, setCalMonth] = useState<string>(() => {
+    const n = new Date();
+    return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}`;
+  });
+  const [selectedDay, setSelectedDay] = useState<string | null>(null);
 
   useEffect(() => {
     setTypeFilter(initialTypeFilter);
@@ -196,6 +239,80 @@ export function HistoryView({
     setMonthFilter('all');
   };
 
+  const toggleSelectId = (id: string) => {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const shiftCalendarMonth = (delta: number) => {
+    const [y, m] = calMonth.split('-').map(Number);
+    const d = new Date(y, m - 1 + delta, 1);
+    const nextYm = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    setCalMonth(nextYm);
+    setSelectedDay(null);
+  };
+
+  const calendarGrid = useMemo(() => {
+    const [y, m] = calMonth.split('-').map(Number);
+    const firstOfMonth = new Date(y, m - 1, 1);
+    const daysInMonth = new Date(y, m, 0).getDate();
+    // Monday-first grid (0 = Mon .. 6 = Sun)
+    const startOffset = (firstOfMonth.getDay() + 6) % 7;
+
+    const txByDay = new Map<string, { income: number; expense: number; count: number }>();
+    for (const tx of filtered) {
+      if (!tx.date.startsWith(calMonth)) continue;
+      const cur = txByDay.get(tx.date) ?? { income: 0, expense: 0, count: 0 };
+      if (tx.type === 'income') cur.income += tx.amount;
+      else cur.expense += tx.amount;
+      cur.count += 1;
+      txByDay.set(tx.date, cur);
+    }
+
+    const recurringByDay = new Map<string, RecurringRule[]>();
+    for (const r of recurringRules) {
+      if (r.active && r.nextDueDate.startsWith(calMonth)) {
+        const arr = recurringByDay.get(r.nextDueDate) ?? [];
+        arr.push(r);
+        recurringByDay.set(r.nextDueDate, arr);
+      }
+    }
+
+    const cells: (null | {
+      iso: string;
+      day: number;
+      income: number;
+      expense: number;
+      count: number;
+      dueRules: RecurringRule[];
+    })[] = [];
+    for (let i = 0; i < startOffset; i++) cells.push(null);
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = `${calMonth}-${String(d).padStart(2, '0')}`;
+      const stats = txByDay.get(iso);
+      cells.push({
+        iso,
+        day: d,
+        income: stats?.income ?? 0,
+        expense: stats?.expense ?? 0,
+        count: stats?.count ?? 0,
+        dueRules: recurringByDay.get(iso) ?? [],
+      });
+    }
+    return cells;
+  }, [calMonth, filtered, recurringRules]);
+
+  const calendarSelectedItems = useMemo(() => {
+    if (!selectedDay) return [];
+    return filtered.filter((tx) => tx.date === selectedDay);
+  }, [filtered, selectedDay]);
+
+  const calendarSelectedRecurring = useMemo(() => {
+    if (!selectedDay) return [];
+    return recurringRules.filter((r) => r.active && r.nextDueDate === selectedDay);
+  }, [recurringRules, selectedDay]);
+
   return (
     <div className="space-y-5">
       {/* Page Header */}
@@ -207,36 +324,96 @@ export function HistoryView({
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t.historySubtitle}</p>
         </div>
 
-        {/* Filtered summary strip */}
-        <div className="flex items-center gap-4 text-sm">
-          <div>
-            <span className="text-xs text-slate-500 dark:text-slate-400 block">
-              {t.filteredTotal}
-            </span>
-            <span
-              className={`font-bold font-mono tabular-nums ${
-                filteredNet >= 0
-                  ? 'text-[#0F3D91] dark:text-blue-400'
-                  : 'text-orange-600 dark:text-orange-400'
+        <div className="flex flex-wrap items-center gap-3">
+          {/* View Switcher: List vs Calendar */}
+          <div className="inline-grid grid-cols-2 gap-1 p-1 bg-slate-200/75 dark:bg-slate-800 rounded-xl">
+            <button
+              type="button"
+              onClick={() => setViewMode('list')}
+              className={`min-h-[38px] px-3 text-xs font-bold rounded-lg inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
+                viewMode === 'list'
+                  ? 'bg-[#0F3D91] text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-300'
               }`}
             >
-              {formatFCFA(
-                filteredNet,
-                lang,
-                filteredNet > 0 ? '+' : filteredNet < 0 ? '-' : undefined,
-                masked
-              )}
-            </span>
+              <List className="w-3.5 h-3.5" />
+              <span>{lang === 'fr' ? 'Liste' : 'List'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setViewMode('calendar');
+                setSelectMode(false);
+                setSelectedIds([]);
+              }}
+              className={`min-h-[38px] px-3 text-xs font-bold rounded-lg inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
+                viewMode === 'calendar'
+                  ? 'bg-[#0F3D91] text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-300'
+              }`}
+            >
+              <Calendar className="w-3.5 h-3.5" />
+              <span>{lang === 'fr' ? 'Calendrier' : 'Calendar'}</span>
+            </button>
           </div>
-          <span className="h-8 w-px bg-slate-200 dark:bg-slate-800" aria-hidden="true" />
-          <div className="text-xs font-mono tabular-nums">
-            <span className="block text-[#0F3D91] dark:text-blue-400 font-semibold">
-              {formatFCFA(filteredIncome, lang, '+', masked)}
-            </span>
-            <span className="block text-orange-600 dark:text-orange-400 font-semibold">
-              {formatFCFA(filteredExpense, lang, '-', masked)}
-            </span>
-          </div>
+
+          {viewMode === 'list' && filtered.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setSelectMode((v) => !v);
+                setSelectedIds([]);
+              }}
+              className={`min-h-[40px] px-3 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
+                selectMode
+                  ? 'bg-orange-50 dark:bg-orange-950/50 border-orange-400 text-orange-700 dark:text-orange-300'
+                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#1D4ED8]'
+              }`}
+            >
+              <CheckSquare className="w-3.5 h-3.5" />
+              <span>
+                {selectMode
+                  ? lang === 'fr'
+                    ? 'Terminer'
+                    : 'Done'
+                  : lang === 'fr'
+                    ? 'Sélectionner'
+                    : 'Select'}
+              </span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Filtered summary strip */}
+      <div className="flex flex-wrap items-center gap-4 text-sm px-1">
+        <div>
+          <span className="text-xs text-slate-500 dark:text-slate-400 block">
+            {t.filteredTotal}
+          </span>
+          <span
+            className={`font-bold font-mono tabular-nums ${
+              filteredNet >= 0
+                ? 'text-[#0F3D91] dark:text-blue-400'
+                : 'text-orange-600 dark:text-orange-400'
+            }`}
+          >
+            {formatFCFA(
+              filteredNet,
+              lang,
+              filteredNet > 0 ? '+' : filteredNet < 0 ? '-' : undefined,
+              masked
+            )}
+          </span>
+        </div>
+        <span className="h-8 w-px bg-slate-200 dark:bg-slate-800" aria-hidden="true" />
+        <div className="text-xs font-mono tabular-nums">
+          <span className="block text-[#0F3D91] dark:text-blue-400 font-semibold">
+            {formatFCFA(filteredIncome, lang, '+', masked)}
+          </span>
+          <span className="block text-orange-600 dark:text-orange-400 font-semibold">
+            {formatFCFA(filteredExpense, lang, '-', masked)}
+          </span>
         </div>
       </div>
 
@@ -384,8 +561,253 @@ export function HistoryView({
         )}
       </div>
 
-      {/* Results List */}
-      {transactions.length === 0 ? (
+      {/* Bulk Action Bar */}
+      {selectMode && selectedIds.length > 0 && (
+        <div className="bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#0F3D91] dark:text-blue-200">
+            <span>
+              {selectedIds.length}{' '}
+              {lang === 'fr' ? 'sélectionnée(s)' : 'selected'}
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                setSelectedIds(
+                  selectedIds.length === filtered.length ? [] : filtered.map((tx) => tx.id)
+                )
+              }
+              className="underline font-semibold"
+            >
+              {selectedIds.length === filtered.length
+                ? lang === 'fr'
+                  ? 'Tout désélectionner'
+                  : 'Deselect all'
+                : lang === 'fr'
+                  ? 'Tout sélectionner'
+                  : 'Select all'}
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              aria-label={t.categoryLabel}
+              value={bulkCategory}
+              onChange={(e) => setBulkCategory(e.target.value)}
+              className="h-9 px-2.5 text-xs font-semibold bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-lg"
+            >
+              {allCategories.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {lang === 'fr' ? c.labelFr : c.labelEn}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              onClick={() => {
+                onBulkUpdateCategory(selectedIds, bulkCategory);
+                setSelectedIds([]);
+                setSelectMode(false);
+              }}
+              className="min-h-[36px] px-3 rounded-lg bg-[#0F3D91] hover:bg-[#1D4ED8] text-white text-xs font-bold whitespace-nowrap"
+            >
+              {lang === 'fr' ? 'Appliquer catégorie' : 'Apply category'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onBulkDelete(selectedIds);
+                setSelectedIds([]);
+                setSelectMode(false);
+              }}
+              className="min-h-[36px] px-3 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>{t.deleteBtn}</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* CALENDAR VIEW MODE */}
+      {viewMode === 'calendar' ? (
+        <div className="space-y-4">
+          <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => shiftCalendarMonth(-1)}
+                aria-label={lang === 'fr' ? 'Mois précédent' : 'Previous month'}
+                className="min-h-[40px] min-w-[40px] rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+                {formatMonthLabel(calMonth, lang)}
+              </h2>
+              <button
+                type="button"
+                onClick={() => shiftCalendarMonth(1)}
+                aria-label={lang === 'fr' ? 'Mois suivant' : 'Next month'}
+                className="min-h-[40px] min-w-[40px] rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Weekday Headers */}
+            <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-500 dark:text-slate-400">
+              {(lang === 'fr'
+                ? ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']
+                : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+              ).map((wd) => (
+                <div key={wd} className="py-1">
+                  {wd}
+                </div>
+              ))}
+            </div>
+
+            {/* Day Grid */}
+            <div className="grid grid-cols-7 gap-1.5">
+              {calendarGrid.map((cell, idx) => {
+                if (!cell) return <div key={`empty-${idx}`} className="h-14 sm:h-16" />;
+                const isSelected = selectedDay === cell.iso;
+                const hasActivity = cell.count > 0 || cell.dueRules.length > 0;
+                return (
+                  <button
+                    key={cell.iso}
+                    type="button"
+                    onClick={() => setSelectedDay(isSelected ? null : cell.iso)}
+                    className={`min-h-[56px] sm:min-h-[68px] p-1.5 rounded-xl border text-left flex flex-col justify-between transition-all ${
+                      isSelected
+                        ? 'bg-blue-50 dark:bg-blue-950/60 border-[#1D4ED8]'
+                        : hasActivity
+                          ? 'bg-slate-50/70 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 hover:border-[#1D4ED8]'
+                          : 'bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800/70 hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                        {cell.day}
+                      </span>
+                      {cell.dueRules.length > 0 && (
+                        <span
+                          className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"
+                          title={lang === 'fr' ? 'Échéance récurrente' : 'Recurring due'}
+                        />
+                      )}
+                    </div>
+
+                    <div className="space-y-0.5 overflow-hidden">
+                      {cell.income > 0 && (
+                        <span className="block text-[9px] sm:text-[10px] font-mono font-bold text-[#0F3D91] dark:text-blue-400 truncate">
+                          +{formatShortFCFA(cell.income, lang, masked)}
+                        </span>
+                      )}
+                      {cell.expense > 0 && (
+                        <span className="block text-[9px] sm:text-[10px] font-mono font-bold text-orange-600 dark:text-orange-400 truncate">
+                          -{formatShortFCFA(cell.expense, lang, masked)}
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-[#1D4ED8]" />
+                {t.totalIncome}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-orange-500" />
+                {t.totalExpenses}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-amber-500" />
+                {lang === 'fr' ? 'Échéance récurrente prévue' : 'Scheduled recurring'}
+              </span>
+            </div>
+          </section>
+
+          {selectedDay && (
+            <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+              <div className="px-5 py-3 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                <h3 className="text-xs font-bold text-slate-800 dark:text-slate-100">
+                  {formatDateGroupHeader(selectedDay, lang)}
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setSelectedDay(null)}
+                  className="text-xs font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline"
+                >
+                  {lang === 'fr' ? 'Fermer' : 'Close'}
+                </button>
+              </div>
+              {calendarSelectedItems.length === 0 && calendarSelectedRecurring.length === 0 ? (
+                <p className="px-5 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+                  {lang === 'fr'
+                    ? 'Aucune opération enregistrée ce jour-là.'
+                    : 'No transactions on this day.'}
+                </p>
+              ) : (
+                <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+                  {calendarSelectedRecurring.map((r) => (
+                    <li
+                      key={r.id}
+                      className="px-5 py-3 bg-amber-50/40 dark:bg-amber-950/20 flex items-center justify-between gap-3"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-amber-800 dark:text-amber-300">
+                          {lang === 'fr' ? 'Échéance récurrente prévue' : 'Scheduled recurring'}
+                        </p>
+                        <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
+                          {r.title}
+                        </p>
+                      </div>
+                      <span className="text-sm font-bold font-mono tabular-nums text-slate-800 dark:text-slate-200 shrink-0">
+                        {formatFCFA(r.amount, lang, r.type === 'income' ? '+' : '-', masked)}
+                      </span>
+                    </li>
+                  ))}
+                  {calendarSelectedItems.map((tx) => {
+                    const isIncome = tx.type === 'income';
+                    return (
+                      <li
+                        key={tx.id}
+                        className="px-5 py-3 flex items-center justify-between gap-3 hover:bg-slate-50/60 dark:hover:bg-slate-800/40"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => onEdit(tx)}
+                          className="flex-1 min-w-0 text-left"
+                        >
+                          <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
+                            {renderHighlightedText(tx.title, trimmedSearch)}
+                          </p>
+                          <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                            {getCategoryLabel(tx.category, lang, customCategories)} ·{' '}
+                            {getPaymentMethodLabel(tx.paymentMethod, lang)}
+                          </p>
+                        </button>
+                        <span
+                          className={`text-sm font-bold font-mono tabular-nums shrink-0 ${
+                            isIncome
+                              ? 'text-[#0F3D91] dark:text-blue-400'
+                              : 'text-orange-600 dark:text-orange-400'
+                          }`}
+                        >
+                          {formatFCFA(tx.amount, lang, isIncome ? '+' : '-', masked)}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </section>
+          )}
+        </div>
+      ) : transactions.length === 0 ? (
         <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 px-6 py-16 text-center">
           <div className="w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-400 flex items-center justify-center mx-auto mb-4">
             <Wallet className="w-7 h-7" />
@@ -450,18 +872,35 @@ export function HistoryView({
                 <ul className="divide-y divide-slate-100 dark:divide-slate-800">
                   {group.items.map((tx) => {
                     const isIncome = tx.type === 'income';
+                    const isChecked = selectedIds.includes(tx.id);
                     return (
                       <li
                         key={tx.id}
                         className={`px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 transition-colors ${
-                          trimmedSearch
-                            ? 'bg-amber-50/45 dark:bg-amber-950/15 hover:bg-amber-50/80 dark:hover:bg-amber-950/25'
-                            : 'hover:bg-slate-50/60 dark:hover:bg-slate-800/40'
+                          isChecked
+                            ? 'bg-blue-50/60 dark:bg-blue-950/35'
+                            : trimmedSearch
+                              ? 'bg-amber-50/45 dark:bg-amber-950/15 hover:bg-amber-50/80 dark:hover:bg-amber-950/25'
+                              : 'hover:bg-slate-50/60 dark:hover:bg-slate-800/40'
                         }`}
                       >
+                        {selectMode && (
+                          <button
+                            type="button"
+                            onClick={() => toggleSelectId(tx.id)}
+                            aria-label={tx.title}
+                            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-[#0F3D91] dark:text-blue-400 shrink-0"
+                          >
+                            {isChecked ? (
+                              <CheckSquare className="w-5 h-5" />
+                            ) : (
+                              <Square className="w-5 h-5 text-slate-400" />
+                            )}
+                          </button>
+                        )}
                         <button
                           type="button"
-                          onClick={() => onEdit(tx)}
+                          onClick={() => (selectMode ? toggleSelectId(tx.id) : onEdit(tx))}
                           className="flex-1 min-w-0 flex items-center gap-3.5 text-left"
                         >
                           <span
@@ -493,6 +932,16 @@ export function HistoryView({
                               <span className="hidden sm:inline">
                                 {getPaymentMethodLabel(tx.paymentMethod, lang)}
                               </span>
+                              {tx.projectId && projectNameById[tx.projectId] && (
+                                <>
+                                  <span aria-hidden="true" className="mx-1.5">
+                                    ·
+                                  </span>
+                                  <span className="font-semibold text-[#0F3D91] dark:text-blue-400">
+                                    {projectNameById[tx.projectId]}
+                                  </span>
+                                </>
+                              )}
                             </p>
                             {tx.note && (
                               <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate">
@@ -518,24 +967,26 @@ export function HistoryView({
                             </span>
                           </div>
 
-                          <div className="flex items-center gap-0.5">
-                            <button
-                              type="button"
-                              onClick={() => onEdit(tx)}
-                              aria-label={t.editTransactionTitle}
-                              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-400 hover:text-[#0F3D91] dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors"
-                            >
-                              <Pencil className="w-4 h-4" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => onRequestDelete(tx)}
-                              aria-label={t.deleteBtn}
-                              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-400 hover:text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-950/40 transition-colors"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
-                          </div>
+                          {!selectMode && (
+                            <div className="flex items-center gap-0.5">
+                              <button
+                                type="button"
+                                onClick={() => onEdit(tx)}
+                                aria-label={t.editTransactionTitle}
+                                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-400 hover:text-[#0F3D91] dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors"
+                              >
+                                <Pencil className="w-4 h-4" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => onRequestDelete(tx)}
+                                aria-label={t.deleteBtn}
+                                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-400 hover:text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-950/40 transition-colors"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+                          )}
                         </div>
                       </li>
                     );

@@ -11794,6 +11794,43 @@ var Banknote = createLucideIcon("banknote", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var BellRing = createLucideIcon("bell-ring", [
+	["path", {
+		d: "M10.268 21a2 2 0 0 0 3.464 0",
+		key: "vwvbt9"
+	}],
+	["path", {
+		d: "M22 8c0-2.3-.8-4.3-2-6",
+		key: "5bb3ad"
+	}],
+	["path", {
+		d: "M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326",
+		key: "11g9vi"
+	}],
+	["path", {
+		d: "M4 2C2.8 3.7 2 5.7 2 8",
+		key: "tap9e0"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Bell = createLucideIcon("bell", [["path", {
+	d: "M10.268 21a2 2 0 0 0 3.464 0",
+	key: "vwvbt9"
+}], ["path", {
+	d: "M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326",
+	key: "11g9vi"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Briefcase = createLucideIcon("briefcase", [["path", {
 	d: "M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16",
 	key: "jecpp"
@@ -11865,6 +11902,34 @@ var CalendarClock = createLucideIcon("calendar-clock", [
 		cy: "16",
 		r: "6",
 		key: "qoo3c4"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Calendar = createLucideIcon("calendar", [
+	["path", {
+		d: "M8 2v4",
+		key: "1cmpym"
+	}],
+	["path", {
+		d: "M16 2v4",
+		key: "4m81vk"
+	}],
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "4",
+		rx: "2",
+		key: "1hopcy"
+	}],
+	["path", {
+		d: "M3 10h18",
+		key: "8toen8"
 	}]
 ]);
 /**
@@ -11950,6 +12015,61 @@ var Check = createLucideIcon("check", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ChevronDown = createLucideIcon("chevron-down", [["path", {
+	d: "m6 9 6 6 6-6",
+	key: "qrunsl"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ChevronLeft = createLucideIcon("chevron-left", [["path", {
+	d: "m15 18-6-6 6-6",
+	key: "1wnfg3"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ChevronRight = createLucideIcon("chevron-right", [["path", {
+	d: "m9 18 6-6-6-6",
+	key: "mthhwq"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ChevronUp = createLucideIcon("chevron-up", [["path", {
+	d: "m18 15-6-6-6 6",
+	key: "153udz"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var CircleCheck = createLucideIcon("circle-check", [["circle", {
+	cx: "12",
+	cy: "12",
+	r: "10",
+	key: "1mglay"
+}], ["path", {
+	d: "m9 12 2 2 4-4",
+	key: "dzmm74"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Clock = createLucideIcon("clock", [["path", {
 	d: "M12 6v6l4 2",
 	key: "mmk7yg"
@@ -12003,6 +12123,39 @@ var Coffee = createLucideIcon("coffee", [
 		key: "colzsn"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Compass = createLucideIcon("compass", [["path", {
+	d: "m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z",
+	key: "9ktpf1"
+}], ["circle", {
+	cx: "12",
+	cy: "12",
+	r: "10",
+	key: "1mglay"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Copy = createLucideIcon("copy", [["rect", {
+	width: "14",
+	height: "14",
+	x: "8",
+	y: "8",
+	rx: "2",
+	ry: "2",
+	key: "17jyea"
+}], ["path", {
+	d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2",
+	key: "zix9uf"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12313,6 +12466,30 @@ var FileSpreadsheet = createLucideIcon("file-spreadsheet", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var FolderKanban = createLucideIcon("folder-kanban", [
+	["path", {
+		d: "M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z",
+		key: "1fr9dc"
+	}],
+	["path", {
+		d: "M8 10v4",
+		key: "tgpxqk"
+	}],
+	["path", {
+		d: "M12 10v2",
+		key: "hh53o1"
+	}],
+	["path", {
+		d: "M16 10v6",
+		key: "1d6xys"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Funnel = createLucideIcon("funnel", [["path", {
 	d: "M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z",
 	key: "sc7q7i"
@@ -12452,6 +12629,38 @@ var Layers = createLucideIcon("layers", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var List = createLucideIcon("list", [
+	["path", {
+		d: "M3 5h.01",
+		key: "18ugdj"
+	}],
+	["path", {
+		d: "M3 12h.01",
+		key: "nlz23k"
+	}],
+	["path", {
+		d: "M3 19h.01",
+		key: "noohij"
+	}],
+	["path", {
+		d: "M8 5h13",
+		key: "1pao27"
+	}],
+	["path", {
+		d: "M8 12h13",
+		key: "1za7za"
+	}],
+	["path", {
+		d: "M8 19h13",
+		key: "m83p4d"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var LoaderCircle = createLucideIcon("loader-circle", [["path", {
 	d: "M21 12a9 9 0 1 1-6.219-8.56",
 	key: "13zald"
@@ -12474,6 +12683,86 @@ var Lock = createLucideIcon("lock", [["rect", {
 	d: "M7 11V7a5 5 0 0 1 10 0v4",
 	key: "fwvmzm"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var MessageSquareText = createLucideIcon("message-square-text", [
+	["path", {
+		d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
+		key: "18887p"
+	}],
+	["path", {
+		d: "M7 11h10",
+		key: "1twpyw"
+	}],
+	["path", {
+		d: "M7 15h6",
+		key: "d9of3u"
+	}],
+	["path", {
+		d: "M7 7h8",
+		key: "af5zfr"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var MicOff = createLucideIcon("mic-off", [
+	["path", {
+		d: "M12 19v3",
+		key: "npa21l"
+	}],
+	["path", {
+		d: "M15 9.34V5a3 3 0 0 0-5.68-1.33",
+		key: "1gzdoj"
+	}],
+	["path", {
+		d: "M16.95 16.95A7 7 0 0 1 5 12v-2",
+		key: "cqa7eg"
+	}],
+	["path", {
+		d: "M18.89 13.23A7 7 0 0 0 19 12v-2",
+		key: "16hl24"
+	}],
+	["path", {
+		d: "m2 2 20 20",
+		key: "1ooewy"
+	}],
+	["path", {
+		d: "M9 9v3a3 3 0 0 0 5.12 2.12",
+		key: "r2i35w"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Mic = createLucideIcon("mic", [
+	["path", {
+		d: "M12 19v3",
+		key: "npa21l"
+	}],
+	["path", {
+		d: "M19 10v2a7 7 0 0 1-14 0v-2",
+		key: "1vc78b"
+	}],
+	["rect", {
+		x: "9",
+		y: "2",
+		width: "6",
+		height: "13",
+		rx: "3",
+		key: "s6n7sd"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12625,6 +12914,26 @@ var Printer = createLucideIcon("printer", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Receipt = createLucideIcon("receipt", [
+	["path", {
+		d: "M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z",
+		key: "q3az6g"
+	}],
+	["path", {
+		d: "M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8",
+		key: "1h4pet"
+	}],
+	["path", {
+		d: "M12 17.5v-11",
+		key: "1jc1ny"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var RefreshCw = createLucideIcon("refresh-cw", [
 	["path", {
 		d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8",
@@ -12713,6 +13022,26 @@ var Share = createLucideIcon("share", [
 	["path", {
 		d: "M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8",
 		key: "1b2hhj"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ShieldAlert = createLucideIcon("shield-alert", [
+	["path", {
+		d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+		key: "oel41y"
+	}],
+	["path", {
+		d: "M12 8v4",
+		key: "1got3b"
+	}],
+	["path", {
+		d: "M12 16h.01",
+		key: "1drbdi"
 	}]
 ]);
 /**
@@ -12846,6 +13175,33 @@ var Sparkles = createLucideIcon("sparkles", [
 		key: "6kqj1y"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var SquareCheckBig = createLucideIcon("square-check-big", [["path", {
+	d: "M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344",
+	key: "2acyp4"
+}], ["path", {
+	d: "m9 11 3 3L22 4",
+	key: "1pflzl"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Square = createLucideIcon("square", [["rect", {
+	width: "18",
+	height: "18",
+	x: "3",
+	y: "3",
+	rx: "2",
+	key: "afitv7"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -13046,6 +13402,38 @@ var Upload = createLucideIcon("upload", [
 	["path", {
 		d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
 		key: "ih7n3h"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var UserPlus = createLucideIcon("user-plus", [
+	["path", {
+		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+		key: "1yyitq"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
+	}],
+	["line", {
+		x1: "19",
+		x2: "19",
+		y1: "8",
+		y2: "14",
+		key: "1bvyxn"
+	}],
+	["line", {
+		x1: "22",
+		x2: "16",
+		y1: "11",
+		y2: "11",
+		key: "1shjgl"
 	}]
 ]);
 /**
@@ -13825,9 +14213,12 @@ var TRANSACTIONS_KEY = "mybudget_transactions_v1";
 var SETTINGS_KEY = "mybudget_settings_v1";
 var DEMO_FLAG_KEY = "mybudget_is_demo_v1";
 var CATEGORY_BUDGETS_KEY = "mybudget_category_budgets_v2";
+var MONTHLY_BUDGETS_KEY = "mybudget_monthly_budgets_v3";
 var SAVINGS_GOALS_KEY = "mybudget_savings_goals_v2";
 var RECURRING_KEY = "mybudget_recurring_v2";
 var TRANSFERS_KEY = "mybudget_transfers_v2";
+var DEBTS_KEY = "mybudget_debts_v2";
+var PROJECTS_KEY = "mybudget_projects_v2";
 var CUSTOM_CATEGORIES_KEY = "mybudget_custom_categories_v2";
 var QUICK_PRESETS_KEY = "mybudget_quick_presets_v2";
 var DEFAULT_OPENING_BALANCES = {
@@ -13842,6 +14233,7 @@ var DEFAULT_SETTINGS = {
 	monthlyExpenseLimit: 25e4,
 	privacyMode: false,
 	pinHash: null,
+	autoLockMinutes: 0,
 	autoApplyRecurring: false,
 	walletOpeningBalances: { ...DEFAULT_OPENING_BALANCES }
 };
@@ -13888,6 +14280,32 @@ function buildSampleCategoryBudgets() {
 		housing: 1e5,
 		health: 25e3,
 		leisure: 2e4
+	};
+}
+function getYearMonthKey(date = /* @__PURE__ */ new Date()) {
+	return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+}
+function shiftYearMonth(ym, deltaMonths) {
+	const [y, m] = ym.split("-").map(Number);
+	return getYearMonthKey(new Date(y || (/* @__PURE__ */ new Date()).getFullYear(), (m ? m - 1 : (/* @__PURE__ */ new Date()).getMonth()) + deltaMonths, 1));
+}
+function buildSampleMonthlyBudgets() {
+	const currentYM = getYearMonthKey();
+	return {
+		[shiftYearMonth(currentYM, -1)]: {
+			monthlyLimit: 24e4,
+			categories: {
+				food: 7e4,
+				transport: 3e4,
+				housing: 95e3,
+				health: 25e3,
+				leisure: 2e4
+			}
+		},
+		[currentYM]: {
+			monthlyLimit: 25e4,
+			categories: buildSampleCategoryBudgets()
+		}
 	};
 }
 function buildSampleSavingsGoals() {
@@ -14114,6 +14532,58 @@ function buildSampleTransfers() {
 		createdAt: Date.now() - 6048e5
 	}];
 }
+function buildSampleDebts() {
+	const now = /* @__PURE__ */ new Date();
+	const nextMonth = toISODate(new Date(now.getFullYear(), now.getMonth() + 1, 5));
+	const inTwoWeeks = toISODate(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 14));
+	return [{
+		id: "debt-sample-1",
+		kind: "tontine",
+		personName: "Tontine Collègues (25 000/mois)",
+		totalAmount: 3e5,
+		paidAmount: 1e5,
+		dueDate: nextMonth,
+		paymentMethod: "mobile_money",
+		note: "Tour prévu dans 4 mois",
+		createdAt: Date.now() - 1728e6
+	}, {
+		id: "debt-sample-2",
+		kind: "lent",
+		personName: "Moussa D.",
+		totalAmount: 35e3,
+		paidAmount: 15e3,
+		dueDate: inTwoWeeks,
+		paymentMethod: "mobile_money",
+		note: "Avance dépannage",
+		createdAt: Date.now() - 10368e5
+	}];
+}
+function buildSampleProjects() {
+	const now = /* @__PURE__ */ new Date();
+	const start = toISODate(new Date(now.getFullYear(), now.getMonth(), 1));
+	const end = toISODate(new Date(now.getFullYear(), now.getMonth() + 2, 28));
+	return [{
+		id: "proj-sample-1",
+		name: "Fêtes & Cérémonie de fin d’année",
+		budget: 15e4,
+		color: "#EA580C",
+		icon: "sparkles",
+		startDate: start,
+		endDate: end,
+		note: "Cadeaux, repas de famille et déplacements",
+		createdAt: Date.now() - 1296e6
+	}, {
+		id: "proj-sample-2",
+		name: "Formation & Équipement Pro",
+		budget: 12e4,
+		color: "#0F3D91",
+		icon: "graduation",
+		startDate: start,
+		endDate: end,
+		note: "Cours en ligne et accessoires de travail",
+		createdAt: Date.now() - 864e6
+	}];
+}
 function safeReadJSON(key) {
 	try {
 		const raw = localStorage.getItem(key);
@@ -14181,6 +14651,7 @@ function loadSettings() {
 		monthlyExpenseLimit: typeof parsed.monthlyExpenseLimit === "number" && parsed.monthlyExpenseLimit >= 0 ? parsed.monthlyExpenseLimit : 25e4,
 		privacyMode: Boolean(parsed.privacyMode),
 		pinHash: typeof parsed.pinHash === "string" && parsed.pinHash.length > 0 ? parsed.pinHash : null,
+		autoLockMinutes: typeof parsed.autoLockMinutes === "number" && parsed.autoLockMinutes >= 0 ? parsed.autoLockMinutes : 0,
 		autoApplyRecurring: Boolean(parsed.autoApplyRecurring),
 		walletOpeningBalances: {
 			mobile_money: Number(opening.mobile_money) || 0,
@@ -14202,6 +14673,20 @@ function loadCategoryBudgets(isDemo) {
 }
 function saveCategoryBudgets(budgets) {
 	safeWriteJSON(CATEGORY_BUDGETS_KEY, budgets);
+}
+function loadMonthlyBudgets(isDemo, fallbackLimit, fallbackCategories) {
+	const existing = safeReadJSON(MONTHLY_BUDGETS_KEY);
+	if (existing && typeof existing === "object" && !Array.isArray(existing) && Object.keys(existing).length > 0) return existing;
+	const currentYM = getYearMonthKey();
+	const seeded = isDemo ? buildSampleMonthlyBudgets() : { [currentYM]: {
+		monthlyLimit: fallbackLimit,
+		categories: { ...fallbackCategories }
+	} };
+	safeWriteJSON(MONTHLY_BUDGETS_KEY, seeded);
+	return seeded;
+}
+function saveMonthlyBudgets(map) {
+	safeWriteJSON(MONTHLY_BUDGETS_KEY, map);
 }
 function loadSavingsGoals(isDemo) {
 	const existing = safeReadJSON(SAVINGS_GOALS_KEY);
@@ -14232,6 +14717,26 @@ function loadWalletTransfers(isDemo) {
 }
 function saveWalletTransfers(transfers) {
 	safeWriteJSON(TRANSFERS_KEY, transfers);
+}
+function loadDebts(isDemo) {
+	const existing = safeReadJSON(DEBTS_KEY);
+	if (Array.isArray(existing)) return existing;
+	const seed = isDemo ? buildSampleDebts() : [];
+	safeWriteJSON(DEBTS_KEY, seed);
+	return seed;
+}
+function saveDebts(debts) {
+	safeWriteJSON(DEBTS_KEY, debts);
+}
+function loadProjects(isDemo) {
+	const existing = safeReadJSON(PROJECTS_KEY);
+	if (Array.isArray(existing)) return existing;
+	const seed = isDemo ? buildSampleProjects() : [];
+	safeWriteJSON(PROJECTS_KEY, seed);
+	return seed;
+}
+function saveProjects(projects) {
+	safeWriteJSON(PROJECTS_KEY, projects);
 }
 function loadCustomCategories() {
 	const existing = safeReadJSON(CUSTOM_CATEGORIES_KEY);
@@ -14356,20 +14861,209 @@ function parseImportedBackupJSON(text) {
 			date: item.date,
 			paymentMethod: item.paymentMethod || "cash",
 			note: typeof item.note === "string" ? item.note : void 0,
+			recurringId: typeof item.recurringId === "string" ? item.recurringId : void 0,
+			projectId: typeof item.projectId === "string" ? item.projectId : void 0,
 			createdAt: typeof item.createdAt === "number" ? item.createdAt : Date.now()
 		});
 		return {
 			transactions: valid,
 			categoryBudgets: parsed && typeof parsed.categoryBudgets === "object" && !Array.isArray(parsed.categoryBudgets) ? parsed.categoryBudgets : void 0,
+			monthlyBudgets: parsed && typeof parsed.monthlyBudgets === "object" && !Array.isArray(parsed.monthlyBudgets) ? parsed.monthlyBudgets : void 0,
 			savingsGoals: Array.isArray(parsed?.savingsGoals) ? parsed.savingsGoals : void 0,
 			recurringRules: Array.isArray(parsed?.recurringRules) ? parsed.recurringRules : void 0,
 			walletTransfers: Array.isArray(parsed?.walletTransfers) ? parsed.walletTransfers : void 0,
+			debts: Array.isArray(parsed?.debts) ? parsed.debts : void 0,
+			projects: Array.isArray(parsed?.projects) ? parsed.projects : void 0,
 			customCategories: Array.isArray(parsed?.customCategories) ? parsed.customCategories : void 0,
 			quickPresets: Array.isArray(parsed?.quickPresets) ? parsed.quickPresets : void 0
 		};
 	} catch {
 		return null;
 	}
+}
+// src/utils/cashflow.ts
+function addDays(base, days) {
+	return new Date(base.getFullYear(), base.getMonth(), base.getDate() + days);
+}
+function daysBetweenISO(fromISO, toISO) {
+	const [fy, fm, fd] = fromISO.split("-").map(Number);
+	const [ty, tm, td] = toISO.split("-").map(Number);
+	if (!fy || !fm || !fd || !ty || !tm || !td) return 999;
+	const fromMs = Date.UTC(fy, fm - 1, fd);
+	const toMs = Date.UTC(ty, tm - 1, td);
+	return Math.round((toMs - fromMs) / 864e5);
+}
+function simulateCashflow30Days(params) {
+	const { transactions, walletTransfers, recurringRules, debts, settings, purchase } = params;
+	const balances = computeWalletBalances(transactions, walletTransfers, settings.walletOpeningBalances);
+	const startingBalance = balances.mobile_money + balances.cash + balances.transfer + balances.card;
+	const today = /* @__PURE__ */ new Date();
+	const todayISO = toISODate(today);
+	const endISO = toISODate(addDays(today, 30));
+	const eventsByDate = /* @__PURE__ */ new Map();
+	const pushEvent = (dateISO, event) => {
+		const existing = eventsByDate.get(dateISO);
+		if (existing) existing.push(event);
+		else eventsByDate.set(dateISO, [event]);
+	};
+	let scheduledInflows = 0;
+	let scheduledOutflows = 0;
+	for (const rule of recurringRules) {
+		if (!rule.active) continue;
+		let cursor = rule.nextDueDate;
+		let guard = 0;
+		if (cursor < todayISO) cursor = todayISO;
+		while (cursor <= endISO && guard < 8) {
+			const signed = rule.type === "income" ? rule.amount : -rule.amount;
+			pushEvent(cursor, {
+				title: rule.title,
+				amount: signed,
+				kind: "recurring"
+			});
+			if (signed >= 0) scheduledInflows += signed;
+			else scheduledOutflows += Math.abs(signed);
+			const next = advanceRecurringDate(cursor, rule.frequency);
+			if (next <= cursor) break;
+			cursor = next;
+			guard++;
+		}
+	}
+	for (const debt of debts) {
+		const remaining = Math.max(0, debt.totalAmount - debt.paidAmount);
+		if (remaining <= 0 || !debt.dueDate) continue;
+		if (debt.dueDate <= endISO) {
+			const targetDate = debt.dueDate < todayISO ? todayISO : debt.dueDate;
+			const signed = debt.kind === "lent" ? remaining : -remaining;
+			pushEvent(targetDate, {
+				title: debt.personName,
+				amount: signed,
+				kind: debt.kind === "tontine" ? "tontine" : "debt"
+			});
+			if (signed >= 0) scheduledInflows += signed;
+			else scheduledOutflows += Math.abs(signed);
+		}
+	}
+	const validPurchase = purchase && purchase.amount > 0 ? {
+		title: purchase.title.trim() || "Achat simulé",
+		amount: Math.round(purchase.amount),
+		date: purchase.date < todayISO ? todayISO : purchase.date > endISO ? endISO : purchase.date
+	} : null;
+	const days = [];
+	let runningBase = startingBalance;
+	let runningSim = startingBalance;
+	let minBaseBalance = startingBalance;
+	let minSimulatedBalance = startingBalance;
+	let minSimulatedDate = todayISO;
+	for (let offset = 0; offset <= 30; offset++) {
+		const dISO = toISODate(addDays(today, offset));
+		const dayEvents = [...eventsByDate.get(dISO) ?? []];
+		const baseDelta = dayEvents.reduce((sum, e) => sum + e.amount, 0);
+		runningBase += baseDelta;
+		runningSim += baseDelta;
+		if (validPurchase && validPurchase.date === dISO) {
+			runningSim -= validPurchase.amount;
+			dayEvents.push({
+				title: validPurchase.title,
+				amount: -validPurchase.amount,
+				kind: "purchase"
+			});
+		}
+		if (runningBase < minBaseBalance) minBaseBalance = runningBase;
+		if (runningSim < minSimulatedBalance) {
+			minSimulatedBalance = runningSim;
+			minSimulatedDate = dISO;
+		}
+		days.push({
+			date: dISO,
+			dayOffset: offset,
+			baseBalance: runningBase,
+			simulatedBalance: runningSim,
+			events: dayEvents
+		});
+	}
+	const currentMonthPrefix = todayISO.slice(0, 7);
+	const currentMonthExpenses = transactions.filter((tx) => tx.type === "expense" && tx.date.startsWith(currentMonthPrefix)).reduce((sum, tx) => sum + tx.amount, 0);
+	const purchaseInCurrentMonth = validPurchase && validPurchase.date.startsWith(currentMonthPrefix) ? validPurchase.amount : 0;
+	const monthlySpentWithPurchase = currentMonthExpenses + purchaseInCurrentMonth;
+	const monthlyLimitExceeded = settings.monthlyExpenseLimit > 0 && purchaseInCurrentMonth > 0 && monthlySpentWithPurchase > settings.monthlyExpenseLimit;
+	const safetyBuffer = Math.max(25e3, Math.round(Math.max(startingBalance, 0) * .15));
+	let verdict = "safe";
+	if (minSimulatedBalance < 0) verdict = "danger";
+	else if (minSimulatedBalance < safetyBuffer || monthlyLimitExceeded) verdict = "caution";
+	let recommendedDate = null;
+	if (validPurchase && verdict !== "safe") {
+		for (let candidate = 0; candidate <= 30; candidate++) {
+			let minAfter = 1e400;
+			for (let i = candidate; i <= 30; i++) {
+				const projected = days[i].baseBalance - validPurchase.amount;
+				if (projected < minAfter) minAfter = projected;
+			}
+			if (minAfter >= safetyBuffer) {
+				recommendedDate = days[candidate].date;
+				break;
+			}
+		}
+		if (!recommendedDate && verdict === "danger") for (let candidate = 0; candidate <= 30; candidate++) {
+			let minAfter = 1e400;
+			for (let i = candidate; i <= 30; i++) {
+				const projected = days[i].baseBalance - validPurchase.amount;
+				if (projected < minAfter) minAfter = projected;
+			}
+			if (minAfter >= 0) {
+				recommendedDate = days[candidate].date;
+				break;
+			}
+		}
+	}
+	return {
+		startingBalance,
+		days,
+		minBaseBalance,
+		minSimulatedBalance,
+		minSimulatedDate,
+		endingBaseBalance: runningBase,
+		endingSimulatedBalance: runningSim,
+		scheduledInflows,
+		scheduledOutflows,
+		monthlySpentWithPurchase,
+		monthlyLimitExceeded,
+		verdict,
+		recommendedDate
+	};
+}
+function computeUpcomingReminders(recurringRules, debts, windowDays = 3) {
+	const todayISO = toISODate(/* @__PURE__ */ new Date());
+	const items = [];
+	for (const rule of recurringRules) {
+		if (!rule.active) continue;
+		const diff = daysBetweenISO(todayISO, rule.nextDueDate);
+		if (diff <= windowDays) items.push({
+			id: `rem-rec-${rule.id}`,
+			kind: "recurring",
+			title: rule.title,
+			amount: rule.amount,
+			dueDate: rule.nextDueDate,
+			daysUntil: diff,
+			sourceId: rule.id,
+			isIncome: rule.type === "income"
+		});
+	}
+	for (const debt of debts) {
+		const remaining = Math.max(0, debt.totalAmount - debt.paidAmount);
+		if (remaining <= 0 || !debt.dueDate) continue;
+		const diff = daysBetweenISO(todayISO, debt.dueDate);
+		if (diff <= windowDays) items.push({
+			id: `rem-debt-${debt.id}`,
+			kind: debt.kind === "tontine" ? "tontine" : "debt",
+			title: debt.personName,
+			amount: remaining,
+			dueDate: debt.dueDate,
+			daysUntil: diff,
+			sourceId: debt.id,
+			isIncome: debt.kind === "lent"
+		});
+	}
+	return items.sort((a, b) => a.daysUntil - b.daysUntil || b.amount - a.amount);
 }
 // src/utils/localAI.ts
 var LOCAL_AI_MODEL_KEY = "mybudget_local_ai_model_v1";
@@ -15063,6 +15757,203 @@ if __name__ == "__main__":
     print(predict_transaction("Yango Plateau 3500 Wave"))
 `, `mybudget_ai_standalone_${toISODate(/* @__PURE__ */ new Date())}.py`, "text/x-python;charset=utf-8");
 }
+function extractIsoDateFromText(text) {
+	const today = toISODate(/* @__PURE__ */ new Date());
+	const isoMatch = text.match(/\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b/);
+	if (isoMatch) {
+		const [, y, m, d] = isoMatch;
+		return `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+	}
+	const dmyMatch = text.match(/\b(\d{1,2})[-/](\d{1,2})[-/](20\d{2}|\d{2})\b/);
+	if (dmyMatch) {
+		const [, d, m, yRaw] = dmyMatch;
+		const y = yRaw.length === 2 ? `20${yRaw}` : yRaw;
+		const mNum = Number(m);
+		const dNum = Number(d);
+		if (mNum >= 1 && mNum <= 12 && dNum >= 1 && dNum <= 31) return `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+	}
+	return today;
+}
+/**
+* Parses one or multiple Mobile Money confirmation SMS messages
+* (Wave, Orange Money, MTN MoMo, Moov/Flooz, Free Money / Mixx / Yas) 100% locally.
+*/
+function parseMobileMoneySms(rawText, model) {
+	const blocks = rawText.split(/\n{2,}|(?=(?:Vous avez|Transfert|Paiement|Retrait|Dépôt|Depot|Wave|Orange Money|MTN|Moov|You (?:sent|received|paid)))/gi).map((b) => b.trim()).filter((b) => b.length >= 8);
+	const results = [];
+	blocks.forEach((block, index) => {
+		const norm = normalizeText(block);
+		const cleanedForAmount = block.replace(/(?:nouveau\s+solde|solde|balance|frais|fees?)\s*[:de]*\s*\d[\d\s.,]*\s*(?:f\s*cfa|fcfa|xof|xaf|f\b)?/gi, " ");
+		const amountPatterns = [/(\d{1,3}(?:[\s.,]\d{3})+|\d{2,9})\s*(?:f\s*cfa|fcfa|cfa|xof|xaf|francs?|f\b)/i, /(?:de|of|montant|amount|envoye|envoyé|recu|reçu|paye|payé|retrait|depot|dépôt)\s*[:]*\s*(\d{1,3}(?:[\s.,]\d{3})+|\d{2,9})/i];
+		let amount = 0;
+		for (const pat of amountPatterns) {
+			const m = cleanedForAmount.match(pat);
+			if (m && m[1]) {
+				const val = Number(m[1].replace(/[^\d]/g, "")) || 0;
+				if (val > 0) {
+					amount = val;
+					break;
+				}
+			}
+		}
+		if (amount <= 0) return;
+		const isIncome = /\b(recu|reçu|depot|dépôt|credite|crédité|received|deposit|credited|encaisse|encaissé)\b/.test(norm) && !/\b(envoye|envoyé|paye|payé|paiement|retrait|sent|paid|withdrawn|debite|débité)\b/.test(norm);
+		const type = isIncome ? "income" : "expense";
+		let operator = "Mobile Money";
+		if (/\bwave\b/.test(norm)) operator = "Wave";
+		else if (/\b(orange money|om)\b/.test(norm)) operator = "Orange Money";
+		else if (/\b(mtn|momo)\b/.test(norm)) operator = "MTN MoMo";
+		else if (/\b(moov|flooz)\b/.test(norm)) operator = "Moov Money";
+		else if (/\b(free money|mixx|yas)\b/.test(norm)) operator = "Mixx / Yas";
+		const counterparty = block.match(/(?:à|a|chez|vers|pour|de|from|to)\s+([A-ZÀ-ÿ0-9][A-Za-zÀ-ÿ0-9\s.'&-]{2,36}?)(?=\s*(?:\(|le\s+\d|au\s+\d|ref|id|frais|solde|nouveau|\.|\n|,|$))/i)?.[1]?.trim();
+		let title = "";
+		if (counterparty) title = `${isIncome ? "Reçu" : "Paiement"} ${counterparty}`;
+		else if (/\bretrait\b/.test(norm)) title = `Retrait ${operator}`;
+		else if (/\b(depot|dépôt)\b/.test(norm)) title = `Dépôt ${operator}`;
+		else title = `${operator} (${isIncome ? "Reçu" : "Transfert"})`;
+		const date = extractIsoDateFromText(block);
+		const category = predictWithLocalModel(model, `${title} ${block}`, type)?.category ?? (type === "income" ? "other_income" : "other_expense");
+		let paymentMethod = "mobile_money";
+		if (/\b(visa|mastercard|carte|tpe|cb)\b/.test(norm)) paymentMethod = "card";
+		else if (/\b(virement|banque|ecobank|sgbs|boa|uba|coris|bicis)\b/.test(norm)) paymentMethod = "transfer";
+		const refMatch = block.match(/(?:ref|id|tx|code)\s*[:#.]?\s*([A-Z0-9-]{4,24})/i);
+		const note = refMatch ? `${operator} · Réf ${refMatch[1]}` : `${operator} SMS`;
+		results.push({
+			id: `sms-${Date.now()}-${index}`,
+			type,
+			amount,
+			title: title.slice(0, 72),
+			category,
+			paymentMethod,
+			date,
+			note,
+			source: "sms"
+		});
+	});
+	return results;
+}
+function splitCsvLine(line, delimiter) {
+	const out = [];
+	let current = "";
+	let inQuotes = false;
+	for (let i = 0; i < line.length; i++) {
+		const ch = line[i];
+		if (ch === "\"") {
+			if (inQuotes && line[i + 1] === "\"") {
+				current += "\"";
+				i++;
+			} else inQuotes = !inQuotes;
+		} else if (ch === delimiter && !inQuotes) {
+			out.push(current.trim());
+			current = "";
+		} else current += ch;
+	}
+	out.push(current.trim());
+	return out;
+}
+/**
+* Parses exported MyBudget CSV or generic bank CSV files 100% locally and predicts categories.
+*/
+function parseImportedCSV(csvText, model) {
+	const lines = csvText.replace(/^\uFEFF/, "").trim().split(/\r?\n/).filter((l) => l.trim().length > 0);
+	if (lines.length < 2) return [];
+	const firstLine = lines[0];
+	const delimiter = (firstLine.match(/;/g)?.length ?? 0) > (firstLine.match(/,/g)?.length ?? 0) ? ";" : ",";
+	const headers = splitCsvLine(firstLine, delimiter).map((h) => normalizeText(h));
+	const findCol = (keywords) => headers.findIndex((h) => keywords.some((kw) => h.includes(kw)));
+	const dateCol = findCol([
+		"date",
+		"jour",
+		"day"
+	]);
+	const titleCol = findCol([
+		"libelle",
+		"description",
+		"titre",
+		"title",
+		"label",
+		"motif",
+		"operation",
+		"merchant"
+	]);
+	const amountCol = findCol([
+		"montant",
+		"amount",
+		"somme",
+		"valeur",
+		"fcfa",
+		"debit"
+	]);
+	const creditCol = findCol([
+		"credit",
+		"entree",
+		"revenu"
+	]);
+	const typeCol = findCol(["type", "sens"]);
+	const walletCol = findCol([
+		"portefeuille",
+		"wallet",
+		"compte",
+		"moyen",
+		"payment"
+	]);
+	const noteCol = findCol([
+		"note",
+		"commentaire",
+		"remarque",
+		"memo"
+	]);
+	if (amountCol === -1 && creditCol === -1) return [];
+	const drafts = [];
+	for (let i = 1; i < lines.length; i++) {
+		const cols = splitCsvLine(lines[i], delimiter);
+		if (cols.length < 2) continue;
+		const rawAmountStr = amountCol >= 0 ? cols[amountCol] || "" : "";
+		const rawCreditStr = creditCol >= 0 && creditCol !== amountCol ? cols[creditCol] || "" : "";
+		const parseNum = (s) => {
+			const cleaned = s.replace(/\s+/g, "").replace(/,/g, ".").replace(/[^\d.-]/g, "");
+			const n = parseFloat(cleaned);
+			return Number.isFinite(n) ? n : 0;
+		};
+		let signedVal = parseNum(rawAmountStr);
+		let type = signedVal >= 0 ? "income" : "expense";
+		if (rawCreditStr && parseNum(rawCreditStr) > 0 && signedVal === 0) {
+			signedVal = parseNum(rawCreditStr);
+			type = "income";
+		} else if (typeCol >= 0) {
+			const tNorm = normalizeText(cols[typeCol] || "");
+			if (/(depense|expense|debit|sortie)/.test(tNorm)) type = "expense";
+			else if (/(revenu|income|credit|entree)/.test(tNorm)) type = "income";
+		} else if (signedVal > 0 && rawCreditStr !== "") type = "expense";
+		const amount = Math.round(Math.abs(signedVal));
+		if (amount <= 0) continue;
+		const title = (titleCol >= 0 ? cols[titleCol] : cols[1] || "Transaction CSV").trim() || "Transaction CSV";
+		const date = dateCol >= 0 ? extractIsoDateFromText(cols[dateCol] || "") : toISODate(/* @__PURE__ */ new Date());
+		const note = noteCol >= 0 ? cols[noteCol]?.trim() || void 0 : void 0;
+		let paymentMethod = "transfer";
+		if (walletCol >= 0) {
+			const wNorm = normalizeText(cols[walletCol] || "");
+			if (/(wave|orange|mtn|moov|mobile)/.test(wNorm)) paymentMethod = "mobile_money";
+			else if (/(espece|cash|liquide)/.test(wNorm)) paymentMethod = "cash";
+			else if (/(carte|card|visa|mastercard)/.test(wNorm)) paymentMethod = "card";
+			else if (/(banque|virement|transfer|bank)/.test(wNorm)) paymentMethod = "transfer";
+		}
+		const prediction = predictWithLocalModel(model, `${title} ${note || ""}`, type);
+		const category = prediction?.category ?? (type === "income" ? "other_income" : "other_expense");
+		drafts.push({
+			id: `csv-${Date.now()}-${i}`,
+			type,
+			amount,
+			title: title.slice(0, 75),
+			category,
+			paymentMethod: walletCol >= 0 ? paymentMethod : prediction?.paymentMethod ?? "transfer",
+			date,
+			note,
+			source: "csv"
+		});
+	}
+	return drafts.slice(0, 200);
+}
 // node_modules/react/cjs/react-jsx-runtime.production.js
 /**
 * @license React
@@ -15245,135 +16136,316 @@ function CategoryIcon({ category, customCategories = [], className = "w-4 h-4" }
 // src/components/ExpenseDonutChart.tsx
 function ExpenseDonutChart({ slices, totalAmount, centerLabel, lang, customCategories = [], masked = false, compact = false }) {
 	const [hoveredId, setHoveredId] = (0, import_react.useState)(null);
-	const size = compact ? 176 : 212;
-	const strokeWidth = compact ? 22 : 26;
+	const [pinnedId, setPinnedId] = (0, import_react.useState)(null);
+	const size = compact ? 176 : 216;
+	const strokeWidth = compact ? 22 : 27;
 	const radius = (size - strokeWidth) / 2;
 	const circumference = 2 * Math.PI * radius;
-	const activeSlice = hoveredId ? slices.find((s) => s.category.id === hoveredId) : null;
+	const activeId = hoveredId ?? pinnedId;
+	const activeSlice = activeId ? slices.find((s) => s.category.id === activeId) ?? null : null;
 	let cumulativeFraction = 0;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: `flex flex-col ${compact ? "sm:flex-row" : "md:flex-row"} items-center gap-6`,
+		className: "space-y-4",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "relative shrink-0 flex items-center justify-center",
-			style: {
-				width: size,
-				height: size
-			},
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
-				width: size,
-				height: size,
-				viewBox: `0 0 ${size} ${size}`,
-				className: "-rotate-90",
-				role: "img",
-				"aria-label": centerLabel,
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-					cx: size / 2,
-					cy: size / 2,
-					r: radius,
-					fill: "none",
-					className: "stroke-slate-100 dark:stroke-slate-800",
-					strokeWidth
-				}), slices.map((slice) => {
-					const fraction = totalAmount > 0 ? slice.total / totalAmount : 0;
-					const dashLength = Math.max(0, fraction * circumference - (slices.length > 1 ? 2 : 0));
-					const dashOffset = -cumulativeFraction * circumference;
-					cumulativeFraction += fraction;
-					const isActive = hoveredId === slice.category.id;
-					const isDimmed = hoveredId !== null && !isActive;
-					return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-						cx: size / 2,
-						cy: size / 2,
-						r: radius,
-						fill: "none",
-						stroke: slice.category.color,
-						strokeWidth: isActive ? strokeWidth + 3 : strokeWidth,
-						strokeDasharray: `${dashLength} ${circumference}`,
-						strokeDashoffset: dashOffset,
-						strokeLinecap: "butt",
-						style: {
-							opacity: isDimmed ? .35 : 1,
-							transition: "opacity 150ms ease, stroke-width 150ms ease",
-							cursor: "pointer"
-						},
-						onMouseEnter: () => setHoveredId(slice.category.id),
-						onMouseLeave: () => setHoveredId(null),
-						onClick: () => setHoveredId((prev) => prev === slice.category.id ? null : slice.category.id)
-					}, slice.category.id);
-				})]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none",
+			className: `flex flex-col ${compact ? "sm:flex-row" : "md:flex-row"} items-center gap-6`,
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "relative shrink-0 flex items-center justify-center",
+				style: {
+					width: size,
+					height: size
+				},
+				onMouseLeave: () => setHoveredId(null),
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate max-w-full",
-						children: activeSlice ? lang === "fr" ? activeSlice.category.labelFr : activeSlice.category.labelEn : centerLabel
+					activeSlice && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						role: "tooltip",
+						className: "pointer-events-none absolute -top-3 left-1/2 -translate-x-1/2 -translate-y-full z-30 w-64 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white shadow-xl border border-slate-700/80 p-3.5 text-xs animate-fade-in",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-2 font-bold truncate",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "w-2.5 h-2.5 rounded-full shrink-0",
+										style: { backgroundColor: activeSlice.category.color }
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "truncate",
+										children: lang === "fr" ? activeSlice.category.labelFr : activeSlice.category.labelEn
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "font-mono tabular-nums font-extrabold text-blue-300 shrink-0",
+									children: activeSlice.exactPct !== void 0 ? `${activeSlice.exactPct.toFixed(1)}%` : `${activeSlice.pct}%`
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-1.5 text-sm font-extrabold font-mono tabular-nums text-white",
+								children: formatFCFA(activeSlice.total, lang, void 0, masked)
+							}),
+							(activeSlice.count !== void 0 || activeSlice.avg !== void 0) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mt-2 pt-2 border-t border-slate-700/80 flex items-center justify-between gap-2 text-[11px] text-slate-300 font-mono tabular-nums",
+								children: [activeSlice.count !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+									activeSlice.count,
+									" ",
+									lang === "fr" ? activeSlice.count > 1 ? "opérations" : "opération" : activeSlice.count > 1 ? "transactions" : "transaction"
+								] }), activeSlice.avg !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+									lang === "fr" ? "Moy." : "Avg.",
+									" ",
+									formatShortFCFA(activeSlice.avg, lang, masked)
+								] })]
+							}),
+							activeSlice.largest && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mt-1.5 flex items-center justify-between gap-2 text-[11px] text-slate-300",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "truncate",
+									children: [
+										lang === "fr" ? "Max :" : "Top:",
+										" ",
+										activeSlice.largest.title
+									]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "font-mono tabular-nums font-semibold text-white shrink-0",
+									children: formatShortFCFA(activeSlice.largest.amount, lang, masked)
+								})]
+							}),
+							activeSlice.budgetLimit !== void 0 && activeSlice.budgetLimit > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mt-1.5 pt-1.5 border-t border-slate-700/80 flex items-center justify-between gap-2 text-[11px]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-slate-300",
+									children: lang === "fr" ? "Budget :" : "Budget:"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: `font-mono tabular-nums font-bold ${activeSlice.total > activeSlice.budgetLimit ? "text-orange-400" : "text-emerald-400"}`,
+									children: [
+										Math.round(activeSlice.total / activeSlice.budgetLimit * 100),
+										"% (",
+										formatShortFCFA(activeSlice.budgetLimit, lang, masked),
+										")"
+									]
+								})]
+							})
+						]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "mt-0.5 text-base sm:text-lg font-extrabold font-mono tabular-nums text-slate-900 dark:text-slate-100",
-						children: activeSlice ? `${activeSlice.pct}%` : formatShortFCFA(totalAmount, lang, masked)
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+						width: size,
+						height: size,
+						viewBox: `0 0 ${size} ${size}`,
+						className: "-rotate-90",
+						role: "img",
+						"aria-label": centerLabel,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+							cx: size / 2,
+							cy: size / 2,
+							r: radius,
+							fill: "none",
+							className: "stroke-slate-100 dark:stroke-slate-800",
+							strokeWidth
+						}), slices.map((slice) => {
+							const fraction = totalAmount > 0 ? slice.total / totalAmount : 0;
+							const dashLength = Math.max(0, fraction * circumference - (slices.length > 1 ? 2 : 0));
+							const dashOffset = -cumulativeFraction * circumference;
+							cumulativeFraction += fraction;
+							const isActive = activeId === slice.category.id;
+							const isDimmed = activeId !== null && !isActive;
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+								cx: size / 2,
+								cy: size / 2,
+								r: radius,
+								fill: "none",
+								stroke: slice.category.color,
+								strokeWidth: isActive ? strokeWidth + 4 : strokeWidth,
+								strokeDasharray: `${dashLength} ${circumference}`,
+								strokeDashoffset: dashOffset,
+								strokeLinecap: "butt",
+								style: {
+									opacity: isDimmed ? .32 : 1,
+									transition: "opacity 150ms ease, stroke-width 150ms ease",
+									cursor: "pointer"
+								},
+								onMouseEnter: () => setHoveredId(slice.category.id),
+								onMouseLeave: () => setHoveredId(null),
+								onClick: () => setPinnedId((prev) => prev === slice.category.id ? null : slice.category.id)
+							}, slice.category.id);
+						})]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400",
-						children: activeSlice ? formatFCFA(activeSlice.total, lang, void 0, masked) : "FCFA"
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate max-w-full",
+								children: activeSlice ? lang === "fr" ? activeSlice.category.labelFr : activeSlice.category.labelEn : centerLabel
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "mt-0.5 text-base sm:text-lg font-extrabold font-mono tabular-nums text-slate-900 dark:text-slate-100",
+								children: activeSlice ? activeSlice.exactPct !== void 0 ? `${activeSlice.exactPct.toFixed(1)}%` : `${activeSlice.pct}%` : formatShortFCFA(totalAmount, lang, masked)
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400",
+								children: activeSlice ? formatFCFA(activeSlice.total, lang, void 0, masked) : "FCFA"
+							})
+						]
 					})
 				]
-			})]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "flex-1 w-full space-y-2.5",
-			children: slices.map((slice) => {
-				const isActive = hoveredId === slice.category.id;
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-					type: "button",
-					onMouseEnter: () => setHoveredId(slice.category.id),
-					onMouseLeave: () => setHoveredId(null),
-					onClick: () => setHoveredId((prev) => prev === slice.category.id ? null : slice.category.id),
-					className: `w-full text-left rounded-xl px-2.5 py-2 transition-colors ${isActive ? "bg-slate-100/90 dark:bg-slate-800" : "hover:bg-slate-50 dark:hover:bg-slate-800/60"}`,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center justify-between gap-2 text-xs sm:text-sm",
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "flex-1 w-full space-y-2",
+				children: slices.map((slice) => {
+					const isActive = activeId === slice.category.id;
+					const hasMeta = slice.count !== void 0 || slice.budgetLimit !== void 0 && slice.budgetLimit > 0;
+					const budgetPct = slice.budgetLimit && slice.budgetLimit > 0 ? Math.round(slice.total / slice.budgetLimit * 100) : null;
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onMouseEnter: () => setHoveredId(slice.category.id),
+						onMouseLeave: () => setHoveredId(null),
+						onFocus: () => setHoveredId(slice.category.id),
+						onBlur: () => setHoveredId(null),
+						onClick: () => setPinnedId((prev) => prev === slice.category.id ? null : slice.category.id),
+						className: `w-full text-left rounded-xl px-3 py-2.5 transition-colors border ${isActive ? "bg-slate-100/95 dark:bg-slate-800 border-slate-200 dark:border-slate-700" : "border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/60"}`,
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2.5 min-w-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-white",
-								style: { backgroundColor: slice.category.color },
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CategoryIcon, {
-									category: slice.category.id,
-									customCategories,
-									className: "w-3.5 h-3.5"
-								})
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-semibold text-slate-800 dark:text-slate-200 truncate",
-								children: lang === "fr" ? slice.category.labelFr : slice.category.labelEn
+							className: "flex items-center justify-between gap-2 text-xs sm:text-sm",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2.5 min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-white",
+									style: { backgroundColor: slice.category.color },
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CategoryIcon, {
+										category: slice.category.id,
+										customCategories,
+										className: "w-3.5 h-3.5"
+									})
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "block font-semibold text-slate-800 dark:text-slate-200 truncate",
+										children: lang === "fr" ? slice.category.labelFr : slice.category.labelEn
+									}), hasMeta && !compact && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "block text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums truncate",
+										children: [slice.count !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+											slice.count,
+											" ",
+											lang === "fr" ? "op." : "tx",
+											slice.avg !== void 0 ? ` · ${lang === "fr" ? "moy." : "avg."} ${formatShortFCFA(slice.avg, lang, masked)}` : ""
+										] }), budgetPct !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: `ml-1.5 font-semibold ${budgetPct > 100 ? "text-orange-600 dark:text-orange-400" : budgetPct >= 85 ? "text-amber-600 dark:text-amber-400" : "text-emerald-700 dark:text-emerald-400"}`,
+											children: [
+												"· ",
+												budgetPct,
+												"% ",
+												lang === "fr" ? "budget" : "budget"
+											]
+										})]
+									})]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-right shrink-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100",
+									children: formatFCFA(slice.total, lang, void 0, masked)
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "ml-2 text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400",
+									children: slice.exactPct !== void 0 ? `${slice.exactPct.toFixed(1)}%` : `${slice.pct}%`
+								})]
 							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "text-right shrink-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100",
-								children: formatFCFA(slice.total, lang, void 0, masked)
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "ml-2 text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400",
-								children: [slice.pct, "%"]
-							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "mt-1.5 h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "h-full rounded-full transition-all duration-300",
+								style: {
+									width: `${Math.max(slice.pct, 3)}%`,
+									backgroundColor: slice.category.color
+								}
+							})
 						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "mt-1.5 h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "h-full rounded-full transition-all duration-300",
-							style: {
-								width: `${Math.max(slice.pct, 3)}%`,
-								backgroundColor: slice.category.color
-							}
-						})
+					}, slice.category.id);
+				})
+			})]
+		}), !compact && activeSlice && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 p-3.5 sm:p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs animate-fade-in",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "text-slate-500 dark:text-slate-400 block",
+					children: lang === "fr" ? "Catégorie sélectionnée" : "Selected category"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					className: "mt-0.5 font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5 truncate",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "w-2.5 h-2.5 rounded-full shrink-0",
+						style: { backgroundColor: activeSlice.category.color }
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "truncate",
+						children: lang === "fr" ? activeSlice.category.labelFr : activeSlice.category.labelEn
 					})]
-				}, slice.category.id);
-			})
+				})] }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "text-slate-500 dark:text-slate-400 block",
+					children: lang === "fr" ? "Part & Volume" : "Share & Count"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					className: "mt-0.5 font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100 block",
+					children: [activeSlice.exactPct !== void 0 ? `${activeSlice.exactPct.toFixed(1)}%` : `${activeSlice.pct}%`, activeSlice.count !== void 0 ? ` · ${activeSlice.count} ${lang === "fr" ? "op." : "tx"}` : ""]
+				})] }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "text-slate-500 dark:text-slate-400 block",
+					children: lang === "fr" ? "Moyenne / opération" : "Average / transaction"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "mt-0.5 font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100 block",
+					children: activeSlice.avg !== void 0 ? formatFCFA(activeSlice.avg, lang, void 0, masked) : "—"
+				})] }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "text-slate-500 dark:text-slate-400 block",
+					children: activeSlice.budgetLimit && activeSlice.budgetLimit > 0 ? lang === "fr" ? "Reste sur budget" : "Budget remaining" : lang === "fr" ? "Plus grosse opération" : "Largest entry"
+				}), activeSlice.budgetLimit && activeSlice.budgetLimit > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: `mt-0.5 font-bold font-mono tabular-nums block ${activeSlice.budgetLimit - activeSlice.total < 0 ? "text-orange-600 dark:text-orange-400" : "text-emerald-700 dark:text-emerald-400"}`,
+					children: formatFCFA(Math.abs(activeSlice.budgetLimit - activeSlice.total), lang, activeSlice.budgetLimit - activeSlice.total < 0 ? "-" : "+", masked)
+				}) : activeSlice.largest ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					className: "mt-0.5 font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100 block truncate",
+					children: [
+						formatShortFCFA(activeSlice.largest.amount, lang, masked),
+						" ·",
+						" ",
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "font-sans font-medium text-slate-500 dark:text-slate-400",
+							children: activeSlice.largest.title
+						})
+					]
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "mt-0.5 text-slate-400 block",
+					children: "—"
+				})] })
+			]
 		})]
 	});
 }
 // src/components/DashboardView.tsx
-function DashboardView({ transactions, walletTransfers, categoryBudgets, savingsGoals, recurringRules, quickPresets, customCategories, localAIModel, settings, isDemo, onQuickAdd, onQuickScanReceipt, onApplyQuickPreset, onSaveNaturalEntry, onEditNaturalEntry, onApplyAllDueRecurring, onTogglePrivacy, onEditTransaction, onRequestDelete, onViewHistory, onViewExpenses, onOpenWallets, onOpenBudgets, onOpenGoals, onOpenSettings, onClearDemo }) {
+function DashboardView({ transactions, walletTransfers, categoryBudgets, savingsGoals, recurringRules, quickPresets, customCategories, localAIModel, settings, isDemo, onQuickAdd, onQuickScanReceipt, onOpenSmartImport, onApplyQuickPreset, onSaveNaturalEntry, onEditNaturalEntry, onApplyAllDueRecurring, onTogglePrivacy, onEditTransaction, onRequestDelete, onViewHistory, onViewExpenses, onOpenWallets, onOpenBudgets, onOpenGoals, onOpenSettings, onClearDemo }) {
 	const lang = settings.language;
 	const masked = settings.privacyMode;
 	const t = TRANSLATIONS[lang];
 	const [aiQuery, setAiQuery] = (0, import_react.useState)("");
+	const [isListening, setIsListening] = (0, import_react.useState)(false);
+	const recognitionRef = (0, import_react.useRef)(null);
+	const speechSupported = typeof window !== "undefined" && Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+	const toggleVoiceInput = () => {
+		if (isListening) {
+			recognitionRef.current?.stop();
+			setIsListening(false);
+			return;
+		}
+		const win = window;
+		const SpeechCtor = win.SpeechRecognition || win.webkitSpeechRecognition;
+		if (!SpeechCtor) return;
+		try {
+			const rec = new SpeechCtor();
+			rec.lang = lang === "fr" ? "fr-FR" : "en-US";
+			rec.interimResults = false;
+			rec.maxAlternatives = 1;
+			rec.onresult = (ev) => {
+				const transcript = ev.results?.[0]?.[0]?.transcript;
+				if (transcript) setAiQuery(transcript);
+			};
+			rec.onerror = () => setIsListening(false);
+			rec.onend = () => setIsListening(false);
+			recognitionRef.current = rec;
+			setIsListening(true);
+			rec.start();
+		} catch {
+			setIsListening(false);
+		}
+	};
 	const parsedNatural = (0, import_react.useMemo)(() => parseNaturalEntry(aiQuery, localAIModel), [aiQuery, localAIModel]);
 	const handleNaturalSubmit = (e) => {
 		e.preventDefault();
@@ -15626,16 +16698,24 @@ function DashboardView({ transactions, walletTransfers, categoryBudgets, savings
 								})]
 							})]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: onQuickScanReceipt,
-							className: "min-h-[46px] px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#1D4ED8] text-slate-800 dark:text-slate-100 flex items-center justify-between gap-3 transition-colors",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Camera, { className: "w-4 h-4 text-[#0F3D91] dark:text-blue-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.scanReceiptBtn })]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-xs text-slate-500 dark:text-slate-400",
-								children: lang === "fr" ? "Photo / Reçu Mobile Money" : "Photo / Receipt"
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: onQuickScanReceipt,
+								className: "min-h-[46px] px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#1D4ED8] text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 transition-colors whitespace-nowrap",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Camera, { className: "w-4 h-4 text-[#0F3D91] dark:text-blue-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-xs font-bold truncate",
+									children: t.scanReceiptBtn
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: onOpenSmartImport,
+								className: "min-h-[46px] px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-orange-500 text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 transition-colors whitespace-nowrap",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquareText, { className: "w-4 h-4 text-orange-600 dark:text-orange-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-xs font-bold truncate",
+									children: lang === "fr" ? "Import SMS / CSV" : "SMS / CSV Import"
+								})]
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
@@ -15733,12 +16813,22 @@ function DashboardView({ transactions, walletTransfers, categoryBudgets, savings
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 						onSubmit: handleNaturalSubmit,
 						className: "flex flex-col sm:flex-row gap-2.5",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-							type: "text",
-							value: aiQuery,
-							onChange: (e) => setAiQuery(e.target.value),
-							placeholder: lang === "fr" ? "Écrivez naturellement : montant + libellé + moyen..." : "Type naturally: amount + label + wallet...",
-							className: "flex-1 min-w-0 h-11 px-4 text-sm text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-500/15"
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex-1 min-w-0 flex items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "text",
+								value: aiQuery,
+								onChange: (e) => setAiQuery(e.target.value),
+								placeholder: isListening ? lang === "fr" ? "Écoute en cours… parlez maintenant" : "Listening… speak now" : lang === "fr" ? "Écrivez ou dictez : montant + libellé + moyen..." : "Type or speak: amount + label + wallet...",
+								className: "flex-1 min-w-0 h-11 px-4 text-sm text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-500/15"
+							}), speechSupported && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: toggleVoiceInput,
+								"aria-label": lang === "fr" ? "Saisie vocale" : "Voice dictation",
+								title: lang === "fr" ? "Dicter au micro" : "Voice dictation",
+								className: `min-h-[44px] min-w-[44px] rounded-xl border flex items-center justify-center transition-colors shrink-0 ${isListening ? "bg-orange-600 border-orange-600 text-white animate-pulse" : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#1D4ED8] hover:text-[#0F3D91]"}`,
+								children: isListening ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MicOff, { className: "w-4 h-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: "w-4 h-4" })
+							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "submit",
 							disabled: !parsedNatural,
@@ -16100,6 +17190,741 @@ function DashboardView({ transactions, walletTransfers, categoryBudgets, savings
 		]
 	});
 }
+// src/components/ProjectsSection.tsx
+function ProjectsSection({ projects, transactions, customCategories, lang, masked, onSaveProject, onDeleteProject, onAddTransactionForProject, onEditTransaction }) {
+	const [formOpen, setFormOpen] = (0, import_react.useState)(false);
+	const [editingId, setEditingId] = (0, import_react.useState)(null);
+	const [name, setName] = (0, import_react.useState)("");
+	const [budget, setBudget] = (0, import_react.useState)("");
+	const [startDate, setStartDate] = (0, import_react.useState)("");
+	const [endDate, setEndDate] = (0, import_react.useState)("");
+	const [note, setNote] = (0, import_react.useState)("");
+	const [color, setColor] = (0, import_react.useState)("#0F3D91");
+	const [icon, setIcon] = (0, import_react.useState)("sparkles");
+	const [expandedId, setExpandedId] = (0, import_react.useState)(null);
+	const projectStats = (0, import_react.useMemo)(() => {
+		const map = /* @__PURE__ */ new Map();
+		for (const p of projects) map.set(p.id, {
+			spent: 0,
+			income: 0,
+			items: []
+		});
+		for (const tx of transactions) {
+			if (!tx.projectId) continue;
+			const bucket = map.get(tx.projectId);
+			if (!bucket) continue;
+			bucket.items.push(tx);
+			if (tx.type === "expense") bucket.spent += tx.amount;
+			else bucket.income += tx.amount;
+		}
+		return map;
+	}, [projects, transactions]);
+	const totals = (0, import_react.useMemo)(() => {
+		let totalBudget = 0;
+		let totalSpent = 0;
+		for (const p of projects) {
+			totalBudget += p.budget;
+			totalSpent += projectStats.get(p.id)?.spent ?? 0;
+		}
+		return {
+			totalBudget,
+			totalSpent,
+			remaining: totalBudget - totalSpent
+		};
+	}, [projects, projectStats]);
+	const openCreate = () => {
+		setEditingId(null);
+		setName("");
+		setBudget("");
+		setStartDate("");
+		setEndDate("");
+		setNote("");
+		setColor("#0F3D91");
+		setIcon("sparkles");
+		setFormOpen(true);
+	};
+	const openEdit = (p) => {
+		setEditingId(p.id);
+		setName(p.name);
+		setBudget(String(p.budget));
+		setStartDate(p.startDate ?? "");
+		setEndDate(p.endDate ?? "");
+		setNote(p.note ?? "");
+		setColor(p.color);
+		setIcon(p.icon);
+		setFormOpen(true);
+	};
+	const handleSubmit = (e) => {
+		e.preventDefault();
+		const numericBudget = Math.round(Number(budget) || 0);
+		if (!name.trim() || numericBudget <= 0) return;
+		onSaveProject({
+			name: name.trim(),
+			budget: numericBudget,
+			color,
+			icon,
+			startDate: startDate || void 0,
+			endDate: endDate || void 0,
+			note: note.trim() || void 0
+		}, editingId ?? void 0);
+		setFormOpen(false);
+		setEditingId(null);
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-5",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid grid-cols-1 sm:grid-cols-3 gap-3",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-slate-500 dark:text-slate-400",
+							children: lang === "fr" ? "Projets / Événements actifs" : "Active projects / events"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xl font-extrabold tabular-nums text-slate-900 dark:text-white mt-1",
+							children: projects.length
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-slate-500 dark:text-slate-400",
+							children: lang === "fr" ? "Budget total alloué" : "Total allocated budget"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xl font-extrabold tabular-nums text-[#0F3D91] dark:text-blue-400 mt-1",
+							children: formatFCFA(totals.totalBudget, lang, void 0, masked)
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-slate-500 dark:text-slate-400",
+							children: lang === "fr" ? "Total dépensé sur projets" : "Total spent on projects"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xl font-extrabold tabular-nums text-orange-600 dark:text-orange-400 mt-1",
+							children: formatFCFA(totals.totalSpent, lang, void 0, masked)
+						})]
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+					className: "text-base font-bold text-slate-900 dark:text-white",
+					children: lang === "fr" ? "Enveloppes Projets & Événements" : "Event & Project Budgets"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-xs text-slate-500 dark:text-slate-400",
+					children: lang === "fr" ? "Suivez vos budgets hors cycle mensuel (Rentrée, Mariage, Voyage, Fête, Travaux) et associez vos opérations." : "Track standalone budgets (Back to School, Wedding, Travel, Renovation) independently of monthly cycles."
+				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: openCreate,
+					className: "min-h-[44px] px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Nouveau projet" : "New project" })]
+				})]
+			}),
+			formOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+				onSubmit: handleSubmit,
+				className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 space-y-4",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center justify-between",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
+							className: "text-sm font-bold text-slate-900 dark:text-white",
+							children: editingId ? lang === "fr" ? "Modifier le projet" : "Edit project" : lang === "fr" ? "Créer un budget d’événement / projet" : "Create an event / project budget"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setFormOpen(false),
+							className: "min-h-[36px] min-w-[36px] rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white flex items-center justify-center",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" })
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+								children: lang === "fr" ? "Nom du projet / événement" : "Project / event name"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "text",
+								required: true,
+								value: name,
+								onChange: (e) => setName(e.target.value),
+								placeholder: lang === "fr" ? "Ex : Rentrée scolaire, Tabaski, Voyage…" : "e.g. Back to school, Holiday trip…",
+								className: "w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+							})] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+								children: lang === "fr" ? "Budget plafond (FCFA)" : "Budget cap (FCFA)"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "number",
+								inputMode: "numeric",
+								required: true,
+								min: 1,
+								value: budget,
+								onChange: (e) => setBudget(e.target.value),
+								placeholder: "150000",
+								className: "w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm font-bold tabular-nums text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+							})] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+								children: lang === "fr" ? "Date de début (optionnel)" : "Start date (optional)"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "date",
+								value: startDate,
+								onChange: (e) => setStartDate(e.target.value),
+								className: "w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm tabular-nums text-slate-900 dark:text-white"
+							})] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+								children: lang === "fr" ? "Date de fin (optionnel)" : "End date (optional)"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "date",
+								value: endDate,
+								onChange: (e) => setEndDate(e.target.value),
+								className: "w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm tabular-nums text-slate-900 dark:text-white"
+							})] })
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+						className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+						children: lang === "fr" ? "Note (optionnel)" : "Note (optional)"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+						type: "text",
+						value: note,
+						onChange: (e) => setNote(e.target.value),
+						placeholder: lang === "fr" ? "Détails, participants, lieu…" : "Details, location…",
+						className: "w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm text-slate-900 dark:text-white"
+					})] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5",
+							children: lang === "fr" ? "Couleur" : "Color"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex flex-wrap gap-2",
+							children: CUSTOM_COLOR_OPTIONS.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setColor(c),
+								className: `w-8 h-8 rounded-lg transition-transform ${color === c ? "ring-2 ring-offset-2 ring-slate-900 dark:ring-white scale-105" : ""}`,
+								style: { backgroundColor: c },
+								"aria-label": c
+							}, c))
+						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5",
+							children: lang === "fr" ? "Icône" : "Icon"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex flex-wrap gap-1.5",
+							children: CUSTOM_ICON_OPTIONS.slice(0, 10).map((ic) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setIcon(ic.id),
+								"aria-label": lang === "fr" ? ic.labelFr : ic.labelEn,
+								className: `w-9 h-9 rounded-lg flex items-center justify-center border transition-colors ${icon === ic.id ? "border-[#0F3D91] bg-[#0F3D91]/10 text-[#0F3D91] dark:text-blue-400" : "border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400"}`,
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconByName, {
+									name: ic.id,
+									className: "w-4 h-4"
+								})
+							}, ic.id))
+						})] })]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex justify-end gap-2 pt-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setFormOpen(false),
+							className: "min-h-[44px] px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-300",
+							children: lang === "fr" ? "Annuler" : "Cancel"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "submit",
+							className: "min-h-[44px] px-5 rounded-xl bg-[#0F3D91] hover:bg-[#1D4ED8] text-white text-sm font-bold",
+							children: lang === "fr" ? "Enregistrer" : "Save"
+						})]
+					})
+				]
+			}),
+			projects.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-8 text-center",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderKanban, { className: "w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto mb-2" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-sm font-bold text-slate-800 dark:text-slate-200",
+						children: lang === "fr" ? "Aucun projet créé" : "No project created yet"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto",
+						children: lang === "fr" ? "Créez une enveloppe pour suivre séparément le coût d’un événement (fête, rentrée, voyage, chantier)." : "Create a dedicated envelope to track the total cost of an event or project."
+					})
+				]
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "grid grid-cols-1 lg:grid-cols-2 gap-4",
+				children: projects.map((p) => {
+					const stats = projectStats.get(p.id) ?? {
+						spent: 0,
+						income: 0,
+						items: []
+					};
+					const pct = p.budget > 0 ? Math.min(100, Math.round(stats.spent / p.budget * 100)) : 0;
+					const over = stats.spent > p.budget;
+					const remaining = p.budget - stats.spent;
+					const isExpanded = expandedId === p.id;
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col justify-between gap-4",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-start justify-between gap-3",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-3 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "w-11 h-11 rounded-xl flex items-center justify-center text-white shrink-0",
+											style: { backgroundColor: p.color },
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconByName, {
+												name: p.icon,
+												className: "w-5 h-5"
+											})
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
+												className: "text-sm font-bold text-slate-900 dark:text-white truncate",
+												children: p.name
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+												className: "text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums",
+												children: [
+													stats.items.length,
+													" ",
+													lang === "fr" ? `opération${stats.items.length > 1 ? "s" : ""}` : `transaction${stats.items.length !== 1 ? "s" : ""}`,
+													p.startDate && ` · ${formatDateLocalized(p.startDate, lang)}`,
+													p.endDate && ` → ${formatDateLocalized(p.endDate, lang)}`
+												]
+											})]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-1 shrink-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => openEdit(p),
+											"aria-label": lang === "fr" ? "Modifier" : "Edit",
+											className: "min-h-[36px] min-w-[36px] rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "w-4 h-4" })
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => onDeleteProject(p.id),
+											"aria-label": lang === "fr" ? "Supprimer" : "Delete",
+											className: "min-h-[36px] min-w-[36px] rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 flex items-center justify-center",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
+										})]
+									})]
+								}),
+								p.note && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs text-slate-500 dark:text-slate-400 mt-2",
+									children: p.note
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "mt-4",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-baseline justify-between gap-2 text-xs mb-1.5",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "font-bold tabular-nums text-slate-900 dark:text-white",
+												children: [
+													formatFCFA(stats.spent, lang, void 0, masked),
+													" ",
+													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+														className: "font-normal text-slate-500 dark:text-slate-400",
+														children: ["/ ", formatFCFA(p.budget, lang, void 0, masked)]
+													})
+												]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: `font-bold tabular-nums ${over ? "text-red-600 dark:text-red-400" : pct >= 80 ? "text-amber-600 dark:text-amber-400" : "text-emerald-700 dark:text-emerald-400"}`,
+												children: over ? `${lang === "fr" ? "Dépassé de" : "Over by"} ${formatFCFA(Math.abs(remaining), lang, void 0, masked)}` : `${lang === "fr" ? "Reste" : "Left"} ${formatFCFA(remaining, lang, void 0, masked)}`
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "h-full rounded-full transition-all",
+												style: {
+													width: `${pct}%`,
+													backgroundColor: over ? "#DC2626" : p.color
+												}
+											})
+										}),
+										stats.income > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "text-[11px] text-emerald-700 dark:text-emerald-400 mt-1.5 tabular-nums",
+											children: [
+												lang === "fr" ? "Contributions / entrées liées :" : "Linked contributions / inflows:",
+												" ",
+												formatFCFA(stats.income, lang, "+", masked)
+											]
+										})
+									]
+								})
+							] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onAddTransactionForProject(p.id),
+									className: "min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-800 dark:text-slate-100 inline-flex items-center gap-1.5 whitespace-nowrap",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Ajouter une dépense" : "Add expense" })]
+								}), stats.items.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => setExpandedId(isExpanded ? null : p.id),
+									className: "min-h-[38px] px-2.5 text-xs font-semibold text-[#0F3D91] dark:text-blue-400 inline-flex items-center gap-1 whitespace-nowrap",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isExpanded ? lang === "fr" ? "Masquer le détail" : "Hide details" : lang === "fr" ? "Voir les opérations" : "View transactions" }), isExpanded ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronUp, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "w-3.5 h-3.5" })]
+								})]
+							}),
+							isExpanded && stats.items.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "divide-y divide-slate-100 dark:divide-slate-800 border-t border-slate-100 dark:border-slate-800 pt-2",
+								children: stats.items.map((tx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onEditTransaction(tx),
+									className: "w-full py-2.5 flex items-center justify-between gap-3 text-left hover:bg-slate-50 dark:hover:bg-slate-800/40 rounded-lg px-2 transition-colors",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs font-semibold text-slate-800 dark:text-slate-100 truncate",
+											children: tx.title
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "text-[11px] text-slate-500 dark:text-slate-400",
+											children: [
+												formatDateLocalized(tx.date, lang),
+												" ·",
+												" ",
+												getCategoryLabel(tx.category, lang, customCategories)
+											]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: `text-xs font-bold tabular-nums whitespace-nowrap ${tx.type === "income" ? "text-emerald-700 dark:text-emerald-400" : "text-slate-900 dark:text-white"}`,
+										children: formatFCFA(tx.amount, lang, tx.type === "income" ? "+" : "-", masked)
+									})]
+								}, tx.id))
+							})
+						]
+					}, p.id);
+				})
+			})
+		]
+	});
+}
+// src/components/GroupSplitSection.tsx
+function GroupSplitSection({ lang, masked, onCreateDebtsFromSplit, onNotify }) {
+	const [title, setTitle] = (0, import_react.useState)("");
+	const [totalInput, setTotalInput] = (0, import_react.useState)("");
+	const [paymentMethod, setPaymentMethod] = (0, import_react.useState)("mobile_money");
+	const [splitMode, setSplitMode] = (0, import_react.useState)("equal");
+	const [paidByMe, setPaidByMe] = (0, import_react.useState)(true);
+	const [alsoLogExpense, setAlsoLogExpense] = (0, import_react.useState)(true);
+	const [copied, setCopied] = (0, import_react.useState)(false);
+	const [participants, setParticipants] = (0, import_react.useState)([
+		{
+			id: "p-me",
+			name: lang === "fr" ? "Moi" : "Me",
+			isMe: true,
+			customAmount: ""
+		},
+		{
+			id: "p-2",
+			name: "Aminata",
+			isMe: false,
+			customAmount: ""
+		},
+		{
+			id: "p-3",
+			name: "Kofi",
+			isMe: false,
+			customAmount: ""
+		}
+	]);
+	const totalAmount = Math.round(Number(totalInput.replace(/\s+/g, "")) || 0);
+	const shares = (0, import_react.useMemo)(() => {
+		const count = Math.max(participants.length, 1);
+		if (splitMode === "equal") {
+			const base = Math.floor(totalAmount / count);
+			const remainder = totalAmount - base * count;
+			return participants.map((p, idx) => ({
+				...p,
+				share: base + (idx === 0 ? remainder : 0)
+			}));
+		}
+		return participants.map((p) => ({
+			...p,
+			share: Math.round(Number(p.customAmount.replace(/\s+/g, "")) || 0)
+		}));
+	}, [
+		participants,
+		splitMode,
+		totalAmount
+	]);
+	const customDiff = totalAmount - shares.reduce((s, p) => s + p.share, 0);
+	const othersOwed = shares.filter((p) => !p.isMe && p.share > 0);
+	const myShare = shares.find((p) => p.isMe)?.share ?? 0;
+	const addParticipant = () => {
+		setParticipants((prev) => [...prev, {
+			id: `p-${Date.now()}-${prev.length}`,
+			name: `${lang === "fr" ? "Personne" : "Person"} ${prev.length + 1}`,
+			isMe: false,
+			customAmount: ""
+		}]);
+	};
+	const removeParticipant = (id) => {
+		if (participants.length <= 2) return;
+		setParticipants((prev) => prev.filter((p) => p.id !== id));
+	};
+	const updateParticipant = (id, patch) => {
+		setParticipants((prev) => prev.map((p) => p.id === id ? {
+			...p,
+			...patch
+		} : p));
+	};
+	const buildSummaryText = () => {
+		const lines = [
+			`MyBudget — ${title.trim() || (lang === "fr" ? "Dépense partagée" : "Shared expense")}`,
+			`${lang === "fr" ? "Total" : "Total"} : ${formatFCFA(totalAmount, lang)}`,
+			""
+		];
+		for (const p of shares) {
+			const status = p.isMe ? paidByMe ? lang === "fr" ? "(payé)" : "(paid)" : lang === "fr" ? "(ma part)" : "(my share)" : paidByMe ? lang === "fr" ? "à rembourser" : "owes" : "";
+			lines.push(`• ${p.name || "Participant"} : ${formatFCFA(p.share, lang)} ${status}`.trim());
+		}
+		return lines.join("\n");
+	};
+	const handleCopySummary = async () => {
+		if (totalAmount <= 0) return;
+		const text = buildSummaryText();
+		try {
+			await navigator.clipboard.writeText(text);
+			setCopied(true);
+			onNotify(lang === "fr" ? "Résumé copié — prêt à coller sur WhatsApp ou SMS." : "Summary copied — ready to paste in WhatsApp or SMS.");
+			window.setTimeout(() => setCopied(false), 2e3);
+		} catch {
+			onNotify(lang === "fr" ? "Impossible de copier automatiquement." : "Could not copy automatically.");
+		}
+	};
+	const handleSendToDebts = () => {
+		if (totalAmount <= 0) return;
+		if (splitMode === "custom" && customDiff !== 0) {
+			onNotify(lang === "fr" ? "La somme des parts personnalisées doit être égale au montant total." : "Custom shares must add up to the total amount.");
+			return;
+		}
+		const label = title.trim() || (lang === "fr" ? "Dépense partagée" : "Shared expense");
+		const due = /* @__PURE__ */ new Date();
+		due.setDate(due.getDate() + 7);
+		const dueISO = toISODate(due);
+		onCreateDebtsFromSplit(paidByMe ? othersOwed.map((p) => ({
+			kind: "lent",
+			personName: p.name.trim() || (lang === "fr" ? "Participant" : "Participant"),
+			totalAmount: p.share,
+			paidAmount: 0,
+			dueDate: dueISO,
+			paymentMethod,
+			note: `${lang === "fr" ? "Partage" : "Split"} : ${label}`
+		})) : myShare > 0 ? [{
+			kind: "borrowed",
+			personName: participants.find((p) => !p.isMe)?.name.trim() || (lang === "fr" ? "Organisateur" : "Organizer"),
+			totalAmount: myShare,
+			paidAmount: 0,
+			dueDate: dueISO,
+			paymentMethod,
+			note: `${lang === "fr" ? "Ma part" : "My share"} : ${label}`
+		}] : [], alsoLogExpense && paidByMe ? {
+			type: "expense",
+			amount: totalAmount,
+			title: label,
+			category: "leisure",
+			date: toISODate(/* @__PURE__ */ new Date()),
+			paymentMethod,
+			note: `${lang === "fr" ? "Partagé entre" : "Split between"} ${shares.length} ${lang === "fr" ? "personnes" : "people"}`
+		} : void 0);
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "space-y-5",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 space-y-5",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
+					className: "text-base font-bold text-slate-900 dark:text-white flex items-center gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, { className: "w-5 h-5 text-[#0F3D91] dark:text-blue-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Partage de dépenses (Sortie, Coloc, Cérémonie)" : "Group Expense Split Calculator" })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-xs text-slate-500 dark:text-slate-400 mt-1",
+					children: lang === "fr" ? "Divisez une facture en parts égales ou personnalisées, partagez le récapitulatif et envoyez les parts dues dans Dettes & Prêts." : "Split any bill equally or with custom shares, copy a summary for WhatsApp, and send unpaid shares straight to Debts & Loans."
+				})] }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid grid-cols-1 sm:grid-cols-3 gap-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+							className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+							children: lang === "fr" ? "Libellé de la dépense" : "Expense title"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							type: "text",
+							value: title,
+							onChange: (e) => setTitle(e.target.value),
+							placeholder: lang === "fr" ? "Ex : Dîner maquis, Achat groupe…" : "e.g. Group dinner, Shared taxi…",
+							className: "w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+						})] }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+							className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+							children: lang === "fr" ? "Montant total (FCFA)" : "Total amount (FCFA)"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							type: "number",
+							inputMode: "numeric",
+							min: 0,
+							value: totalInput,
+							onChange: (e) => setTotalInput(e.target.value),
+							placeholder: "30000",
+							className: "w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm font-bold tabular-nums text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+						})] }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+							className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+							children: lang === "fr" ? "Portefeuille utilisé" : "Payment wallet"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+							value: paymentMethod,
+							onChange: (e) => setPaymentMethod(e.target.value),
+							className: "w-full min-h-[44px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm text-slate-900 dark:text-white",
+							children: PAYMENT_METHODS.map((pm) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+								value: pm.id,
+								children: lang === "fr" ? pm.labelFr : pm.labelEn
+							}, pm.id))
+						})] })
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center justify-between gap-3 pt-1",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "inline-flex items-center p-1 bg-slate-100 dark:bg-slate-800 rounded-xl",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setSplitMode("equal"),
+							className: `min-h-[36px] px-3 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${splitMode === "equal" ? "bg-white dark:bg-slate-700 text-[#0F3D91] dark:text-white shadow-xs" : "text-slate-600 dark:text-slate-300"}`,
+							children: lang === "fr" ? "Parts égales" : "Equal split"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setSplitMode("custom"),
+							className: `min-h-[36px] px-3 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${splitMode === "custom" ? "bg-white dark:bg-slate-700 text-[#0F3D91] dark:text-white shadow-xs" : "text-slate-600 dark:text-slate-300"}`,
+							children: lang === "fr" ? "Montants libres" : "Custom amounts"
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "inline-flex items-center p-1 bg-slate-100 dark:bg-slate-800 rounded-xl",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setPaidByMe(true),
+							className: `min-h-[36px] px-3 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${paidByMe ? "bg-white dark:bg-slate-700 text-[#0F3D91] dark:text-white shadow-xs" : "text-slate-600 dark:text-slate-300"}`,
+							children: lang === "fr" ? "J’ai payé la note" : "I paid the bill"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setPaidByMe(false),
+							className: `min-h-[36px] px-3 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${!paidByMe ? "bg-white dark:bg-slate-700 text-[#0F3D91] dark:text-white shadow-xs" : "text-slate-600 dark:text-slate-300"}`,
+							children: lang === "fr" ? "Quelqu’un d’autre a payé" : "Someone else paid"
+						})]
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-xs font-bold text-slate-700 dark:text-slate-300",
+								children: lang === "fr" ? `Participants (${participants.length})` : `Participants (${participants.length})`
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: addParticipant,
+								className: "min-h-[36px] px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserPlus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Ajouter une personne" : "Add person" })]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200/80 dark:border-slate-800 rounded-xl overflow-hidden",
+							children: shares.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "p-3 bg-white dark:bg-slate-900 flex flex-wrap sm:flex-nowrap items-center gap-3",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										type: "text",
+										value: p.name,
+										onChange: (e) => updateParticipant(p.id, { name: e.target.value }),
+										disabled: p.isMe,
+										className: `flex-1 min-w-[140px] min-h-[40px] px-3 rounded-lg border text-sm font-semibold ${p.isMe ? "border-transparent bg-slate-50 dark:bg-slate-800/50 text-[#0F3D91] dark:text-blue-400" : "border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-900 dark:text-white"}`
+									}),
+									splitMode === "custom" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										type: "number",
+										inputMode: "numeric",
+										min: 0,
+										value: p.customAmount,
+										onChange: (e) => updateParticipant(p.id, { customAmount: e.target.value }),
+										placeholder: "0 FCFA",
+										className: "w-36 min-h-[40px] px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm font-bold tabular-nums text-right text-slate-900 dark:text-white"
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-sm font-extrabold tabular-nums text-slate-900 dark:text-white whitespace-nowrap min-w-[110px] text-right",
+										children: formatFCFA(p.share, lang, void 0, masked)
+									}),
+									!p.isMe && participants.length > 2 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => removeParticipant(p.id),
+										"aria-label": lang === "fr" ? "Retirer" : "Remove",
+										className: "min-h-[38px] min-w-[38px] rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 flex items-center justify-center shrink-0",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "w-[38px] shrink-0 text-[11px] font-semibold text-slate-400 text-center",
+										children: p.isMe ? lang === "fr" ? "Vous" : "You" : ""
+									})
+								]
+							}, p.id))
+						}),
+						splitMode === "custom" && totalAmount > 0 && customDiff !== 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: `text-xs font-semibold tabular-nums ${customDiff > 0 ? "text-amber-600 dark:text-amber-400" : "text-red-600 dark:text-red-400"}`,
+							children: customDiff > 0 ? lang === "fr" ? `Il reste ${formatFCFA(customDiff, lang)} à répartir.` : `${formatFCFA(customDiff, lang)} remaining to assign.` : lang === "fr" ? `Dépassement de ${formatFCFA(Math.abs(customDiff), lang)} par rapport au total.` : `Exceeds total by ${formatFCFA(Math.abs(customDiff), lang)}.`
+						})
+					]
+				}),
+				totalAmount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "pt-4 border-t border-slate-100 dark:border-slate-800 space-y-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "text-xs text-slate-600 dark:text-slate-300 space-y-0.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
+								lang === "fr" ? "Votre part personnelle :" : "Your personal share:",
+								" ",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+									className: "text-slate-900 dark:text-white tabular-nums",
+									children: formatFCFA(myShare, lang, void 0, masked)
+								})
+							] }), paidByMe && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
+								lang === "fr" ? `À récupérer auprès de ${othersOwed.length} personne(s) :` : `To collect from ${othersOwed.length} person(s):`,
+								" ",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+									className: "text-emerald-700 dark:text-emerald-400 tabular-nums",
+									children: formatFCFA(othersOwed.reduce((s, o) => s + o.share, 0), lang, void 0, masked)
+								})
+							] })]
+						}), paidByMe && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+							className: "inline-flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "checkbox",
+								checked: alsoLogExpense,
+								onChange: (e) => setAlsoLogExpense(e.target.checked),
+								className: "w-4 h-4 rounded accent-[#0F3D91]"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Enregistrer aussi la dépense totale" : "Also log full expense transaction" })]
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center gap-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: handleSendToDebts,
+							className: "min-h-[44px] px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Receipt, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: paidByMe ? lang === "fr" ? "Envoyer dans Dettes & Prêts" : "Send to Debts & Loans" : lang === "fr" ? "Enregistrer ma part à rembourser" : "Record my owed share" })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: handleCopySummary,
+							className: "min-h-[44px] px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap",
+							children: [copied ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-4 h-4 text-emerald-600" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copied ? lang === "fr" ? "Copié !" : "Copied!" : lang === "fr" ? "Copier pour WhatsApp / SMS" : "Copy for WhatsApp / SMS" })]
+						})]
+					})]
+				})
+			]
+		})
+	});
+}
 // src/components/PlanningView.tsx
 function WalletIcon({ method, className = "w-5 h-5" }) {
 	switch (method) {
@@ -16109,7 +17934,7 @@ function WalletIcon({ method, className = "w-5 h-5" }) {
 		default: return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Building2, { className });
 	}
 }
-function PlanningView({ transactions, settings, categoryBudgets, savingsGoals, recurringRules, walletTransfers, customCategories, initialSubTab = "wallets", onUpdateCategoryBudget, onSaveGoal, onAdjustGoalAmount, onDeleteGoal, onSaveRecurring, onToggleRecurring, onDeleteRecurring, onApplyRecurringRule, onApplyAllDueRecurring, onToggleAutoApplyRecurring, onAddTransfer, onDeleteTransfer, onUpdateOpeningBalance }) {
+function PlanningView({ transactions, settings, categoryBudgets, monthlyBudgets, savingsGoals, recurringRules, walletTransfers, debts, projects, customCategories, initialSubTab = "wallets", onUpdateMonthlyCategoryBudget, onUpdateMonthlyGlobalLimit, onCopyPreviousMonthBudget, onSaveGoal, onAdjustGoalAmount, onDeleteGoal, onSaveRecurring, onToggleRecurring, onDeleteRecurring, onApplyRecurringRule, onApplyAllDueRecurring, onToggleAutoApplyRecurring, onAddTransfer, onDeleteTransfer, onUpdateOpeningBalance, onSaveDebt, onRecordDebtPayment, onDeleteDebt, onSaveProject, onDeleteProject, onAddTransactionForProject, onEditTransaction, onCreateDebtsFromSplit, onNotify }) {
 	const lang = settings.language;
 	const masked = settings.privacyMode;
 	const t = TRANSLATIONS[lang];
@@ -16148,17 +17973,81 @@ function PlanningView({ transactions, settings, categoryBudgets, savingsGoals, r
 	const [recFrequency, setRecFrequency] = (0, import_react.useState)("monthly");
 	const [recNextDate, setRecNextDate] = (0, import_react.useState)(toISODate(/* @__PURE__ */ new Date()));
 	const [recNote, setRecNote] = (0, import_react.useState)("");
+	const [debtFormOpen, setDebtFormOpen] = (0, import_react.useState)(false);
+	const [editingDebtId, setEditingDebtId] = (0, import_react.useState)(null);
+	const [debtKind, setDebtKind] = (0, import_react.useState)("lent");
+	const [debtName, setDebtName] = (0, import_react.useState)("");
+	const [debtTotal, setDebtTotal] = (0, import_react.useState)("");
+	const [debtPaid, setDebtPaid] = (0, import_react.useState)("");
+	const [debtDueDate, setDebtDueDate] = (0, import_react.useState)("");
+	const [debtWallet, setDebtWallet] = (0, import_react.useState)("mobile_money");
+	const [debtNote, setDebtNote] = (0, import_react.useState)("");
+	const [activeDebtPayId, setActiveDebtPayId] = (0, import_react.useState)(null);
+	const [debtPayInput, setDebtPayInput] = (0, import_react.useState)("");
+	const [debtCreateTx, setDebtCreateTx] = (0, import_react.useState)(true);
 	const allCategories = (0, import_react.useMemo)(() => getAllCategories(customCategories), [customCategories]);
 	const expenseCategories = (0, import_react.useMemo)(() => allCategories.filter((c) => c.type === "expense"), [allCategories]);
 	const recCategories = (0, import_react.useMemo)(() => allCategories.filter((c) => c.type === recType), [allCategories, recType]);
 	const now = /* @__PURE__ */ new Date();
 	const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
 	const todayStr = toISODate(now);
-	const monthExpenseByCategory = (0, import_react.useMemo)(() => {
+	const [selectedBudgetMonth, setSelectedBudgetMonth] = (0, import_react.useState)(currentYearMonth);
+	const [editingGlobalLimit, setEditingGlobalLimit] = (0, import_react.useState)(false);
+	const [globalLimitInput, setGlobalLimitInput] = (0, import_react.useState)("");
+	const budgetMonthOptions = (0, import_react.useMemo)(() => {
+		const set = /* @__PURE__ */ new Set();
+		for (let offset = -12; offset <= 3; offset++) set.add(shiftYearMonth(currentYearMonth, offset));
+		Object.keys(monthlyBudgets).forEach((ym) => set.add(ym));
+		transactions.forEach((tx) => {
+			if (tx.date.length >= 7) set.add(tx.date.slice(0, 7));
+		});
+		return Array.from(set).sort((a, b) => b.localeCompare(a));
+	}, [
+		currentYearMonth,
+		monthlyBudgets,
+		transactions
+	]);
+	const selectedMonthExpenseByCategory = (0, import_react.useMemo)(() => {
 		const map = /* @__PURE__ */ new Map();
-		for (const tx of transactions) if (tx.type === "expense" && tx.date.startsWith(currentYearMonth)) map.set(tx.category, (map.get(tx.category) ?? 0) + tx.amount);
+		for (const tx of transactions) if (tx.type === "expense" && tx.date.startsWith(selectedBudgetMonth)) map.set(tx.category, (map.get(tx.category) ?? 0) + tx.amount);
 		return map;
-	}, [transactions, currentYearMonth]);
+	}, [transactions, selectedBudgetMonth]);
+	const selectedMonthTotalExpense = (0, import_react.useMemo)(() => {
+		let sum = 0;
+		selectedMonthExpenseByCategory.forEach((v) => {
+			sum += v;
+		});
+		return sum;
+	}, [selectedMonthExpenseByCategory]);
+	const selectedMonthRecord = (0, import_react.useMemo)(() => {
+		const rec = monthlyBudgets[selectedBudgetMonth];
+		if (rec) return rec;
+		if (selectedBudgetMonth === currentYearMonth) return {
+			monthlyLimit: settings.monthlyExpenseLimit,
+			categories: categoryBudgets
+		};
+		return {
+			monthlyLimit: 0,
+			categories: {}
+		};
+	}, [
+		monthlyBudgets,
+		selectedBudgetMonth,
+		currentYearMonth,
+		settings.monthlyExpenseLimit,
+		categoryBudgets
+	]);
+	const prevBudgetMonth = shiftYearMonth(selectedBudgetMonth, -1);
+	const hasPreviousMonthBudget = (0, import_react.useMemo)(() => {
+		const direct = monthlyBudgets[prevBudgetMonth];
+		if (direct && (direct.monthlyLimit > 0 || Object.keys(direct.categories).length > 0)) return true;
+		return Object.keys(monthlyBudgets).some((ym) => ym < selectedBudgetMonth && (monthlyBudgets[ym].monthlyLimit > 0 || Object.keys(monthlyBudgets[ym].categories).length > 0));
+	}, [
+		monthlyBudgets,
+		prevBudgetMonth,
+		selectedBudgetMonth
+	]);
+	const totalCategoryBudgetsSum = (0, import_react.useMemo)(() => Object.values(selectedMonthRecord.categories).reduce((sum, val) => sum + (val && val > 0 ? val : 0), 0), [selectedMonthRecord]);
 	const walletBalances = (0, import_react.useMemo)(() => computeWalletBalances(transactions, walletTransfers, settings.walletOpeningBalances), [
 		transactions,
 		walletTransfers,
@@ -16266,6 +18155,45 @@ function PlanningView({ transactions, settings, categoryBudgets, savingsGoals, r
 		}, editingRecId ?? void 0);
 		resetRecForm();
 	};
+	const resetDebtForm = () => {
+		setEditingDebtId(null);
+		setDebtKind("lent");
+		setDebtName("");
+		setDebtTotal("");
+		setDebtPaid("");
+		setDebtDueDate("");
+		setDebtWallet("mobile_money");
+		setDebtNote("");
+		setDebtFormOpen(false);
+	};
+	const startEditDebt = (d) => {
+		setEditingDebtId(d.id);
+		setDebtKind(d.kind);
+		setDebtName(d.personName);
+		setDebtTotal(String(d.totalAmount));
+		setDebtPaid(String(d.paidAmount));
+		setDebtDueDate(d.dueDate || "");
+		setDebtWallet(d.paymentMethod);
+		setDebtNote(d.note || "");
+		setDebtFormOpen(true);
+	};
+	const handleDebtSubmit = (e) => {
+		e.preventDefault();
+		const totalAmount = Number(debtTotal.replace(/\D/g, "")) || 0;
+		const paidAmount = Number(debtPaid.replace(/\D/g, "")) || 0;
+		if (!debtName.trim() || totalAmount <= 0) return;
+		onSaveDebt({
+			kind: debtKind,
+			personName: debtName.trim(),
+			totalAmount,
+			paidAmount: Math.min(paidAmount, totalAmount),
+			dueDate: debtDueDate || void 0,
+			paymentMethod: debtWallet,
+			note: debtNote.trim() || void 0
+		}, editingDebtId ?? void 0);
+		resetDebtForm();
+	};
+	const activeDebtsCount = (0, import_react.useMemo)(() => debts.filter((d) => d.paidAmount < d.totalAmount).length, [debts]);
 	const subTabs = [
 		{
 			id: "wallets",
@@ -16284,6 +18212,20 @@ function PlanningView({ transactions, settings, categoryBudgets, savingsGoals, r
 			id: "recurring",
 			label: t.tabRecurring,
 			count: dueRecurringCount > 0 ? dueRecurringCount : void 0
+		},
+		{
+			id: "debts",
+			label: lang === "fr" ? "Dettes & Tontine" : "Debts & Tontine",
+			count: activeDebtsCount > 0 ? activeDebtsCount : void 0
+		},
+		{
+			id: "projects",
+			label: lang === "fr" ? "Projets" : "Projects",
+			count: projects.length > 0 ? projects.length : void 0
+		},
+		{
+			id: "split",
+			label: lang === "fr" ? "Partage" : "Split"
 		}
 	];
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -16573,24 +18515,193 @@ function PlanningView({ transactions, settings, categoryBudgets, savingsGoals, r
 			}),
 			subTab === "budgets" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "space-y-4",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "flex flex-wrap items-center justify-between gap-2",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-						className: "text-base font-bold text-slate-900 dark:text-slate-100",
-						children: t.categoryBudgetsTitle
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "text-xs text-slate-500 dark:text-slate-400 mt-0.5",
-						children: [
-							formatMonthLabel(currentYearMonth, lang),
-							" · ",
-							t.categoryBudgetsDesc
-						]
-					})] })
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 space-y-4",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-col lg:flex-row lg:items-center justify-between gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+								className: "text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, { className: "w-4 h-4 text-[#0F3D91] dark:text-blue-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.categoryBudgetsTitle })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-slate-500 dark:text-slate-400 mt-0.5",
+								children: lang === "fr" ? "Définissez un budget indépendant pour chaque mois sans jamais modifier les mois passés." : "Set an independent budget for each month without ever overwriting past months."
+							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-wrap items-center gap-2",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 p-0.5",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => {
+													setSelectedBudgetMonth((m) => shiftYearMonth(m, -1));
+													setEditingBudgetCat(null);
+													setEditingGlobalLimit(false);
+												},
+												"aria-label": lang === "fr" ? "Mois précédent" : "Previous month",
+												className: "min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition-colors",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronLeft, { className: "w-4 h-4" })
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+												"aria-label": lang === "fr" ? "Mois du budget" : "Budget month",
+												value: selectedBudgetMonth,
+												onChange: (e) => {
+													setSelectedBudgetMonth(e.target.value);
+													setEditingBudgetCat(null);
+													setEditingGlobalLimit(false);
+												},
+												className: "min-h-[38px] bg-transparent px-2 text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 focus:outline-none cursor-pointer",
+												children: budgetMonthOptions.map((ym) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
+													value: ym,
+													className: "bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100",
+													children: [formatMonthLabel(ym, lang), ym === currentYearMonth ? lang === "fr" ? " (Actuel)" : " (Current)" : ""]
+												}, ym))
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => {
+													setSelectedBudgetMonth((m) => shiftYearMonth(m, 1));
+													setEditingBudgetCat(null);
+													setEditingGlobalLimit(false);
+												},
+												"aria-label": lang === "fr" ? "Mois suivant" : "Next month",
+												className: "min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition-colors",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-4 h-4" })
+											})
+										]
+									}),
+									selectedBudgetMonth !== currentYearMonth && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => {
+											setSelectedBudgetMonth(currentYearMonth);
+											setEditingBudgetCat(null);
+											setEditingGlobalLimit(false);
+										},
+										className: "min-h-[40px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#1D4ED8] hover:text-[#0F3D91] dark:hover:text-blue-400 transition-colors whitespace-nowrap",
+										children: lang === "fr" ? "Mois actuel" : "This month"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										disabled: !hasPreviousMonthBudget,
+										onClick: () => onCopyPreviousMonthBudget(selectedBudgetMonth),
+										className: "min-h-[40px] px-3.5 rounded-xl bg-[#0F3D91] hover:bg-[#1D4ED8] disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Reconduire le mois précédent" : "Copy previous month" })]
+									})
+								]
+							})]
+						}),
+						selectedBudgetMonth !== currentYearMonth && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-slate-600 dark:text-slate-300 pt-2 border-t border-slate-100 dark:border-slate-800",
+							children: selectedBudgetMonth < currentYearMonth ? lang === "fr" ? `Archive de ${formatMonthLabel(selectedBudgetMonth, lang)} — vos données et plafonds de ce mois sont conservés séparément.` : `${formatMonthLabel(selectedBudgetMonth, lang)} archive — this month’s spending and limits are stored independently.` : lang === "fr" ? `Préparation du budget de ${formatMonthLabel(selectedBudgetMonth, lang)} — vos mois passés restent intacts.` : `Planning ${formatMonthLabel(selectedBudgetMonth, lang)} — all previous months remain untouched.`
+						}),
+						(() => {
+							const globalLimit = selectedMonthRecord.monthlyLimit ?? 0;
+							const globalPct = globalLimit > 0 ? Math.round(selectedMonthTotalExpense / globalLimit * 100) : 0;
+							const isOverGlobal = globalLimit > 0 && selectedMonthTotalExpense > globalLimit;
+							const isNearGlobal = globalLimit > 0 && !isOverGlobal && globalPct >= 85;
+							const remainingGlobal = globalLimit - selectedMonthTotalExpense;
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 p-4 space-y-3",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-wrap items-center justify-between gap-3",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs font-semibold text-slate-500 dark:text-slate-400",
+											children: lang === "fr" ? `Plafond global · ${formatMonthLabel(selectedBudgetMonth, lang)}` : `Global limit · ${formatMonthLabel(selectedBudgetMonth, lang)}`
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "mt-1 text-base sm:text-lg font-extrabold font-mono tabular-nums text-slate-900 dark:text-slate-100",
+											children: [formatFCFA(selectedMonthTotalExpense, lang, void 0, masked), globalLimit > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400",
+												children: [
+													" ",
+													"/ ",
+													formatFCFA(globalLimit, lang, void 0, masked)
+												]
+											})]
+										})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => {
+												if (editingGlobalLimit) setEditingGlobalLimit(false);
+												else {
+													setEditingGlobalLimit(true);
+													setGlobalLimitInput(globalLimit > 0 ? String(globalLimit) : "");
+												}
+											},
+											className: "min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#1D4ED8] hover:text-[#0F3D91] dark:hover:text-blue-400 transition-colors whitespace-nowrap",
+											children: globalLimit > 0 ? t.editLimit : lang === "fr" ? "Définir le plafond" : "Set global limit"
+										})]
+									}),
+									globalLimit > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "h-2.5 w-full rounded-full bg-slate-200/80 dark:bg-slate-700 overflow-hidden",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: `h-full rounded-full transition-all duration-300 ${isOverGlobal ? "bg-orange-600" : isNearGlobal ? "bg-amber-500" : "bg-[#0F3D91] dark:bg-blue-500"}`,
+											style: { width: `${Math.min(100, globalPct)}%` }
+										})
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "mt-2 flex flex-wrap items-center justify-between gap-2 text-xs",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: `font-semibold font-mono tabular-nums ${isOverGlobal ? "text-orange-600 dark:text-orange-400" : isNearGlobal ? "text-amber-600 dark:text-amber-400" : "text-emerald-700 dark:text-emerald-400"}`,
+											children: remainingGlobal >= 0 ? `${lang === "fr" ? "Reste" : "Remaining"} : ${formatFCFA(remainingGlobal, lang, void 0, masked)}` : `${lang === "fr" ? "Dépassement" : "Over by"} : ${formatFCFA(Math.abs(remainingGlobal), lang, void 0, masked)}`
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "font-mono tabular-nums text-slate-600 dark:text-slate-300",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", {
+												className: "font-bold",
+												children: [globalPct, "%"]
+											}), totalCategoryBudgetsSum > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "ml-2 text-slate-400 dark:text-slate-500",
+												children: [
+													"· ",
+													lang === "fr" ? "Enveloppes" : "Categories",
+													":",
+													" ",
+													formatFCFA(totalCategoryBudgetsSum, lang, void 0, masked)
+												]
+											})]
+										})]
+									})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "text-xs text-slate-500 dark:text-slate-400",
+										children: [lang === "fr" ? "Aucun plafond global défini pour ce mois." : "No global spending limit set for this month.", totalCategoryBudgetsSum > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "ml-2 font-mono tabular-nums",
+											children: [
+												"· ",
+												lang === "fr" ? "Total des catégories" : "Categories total",
+												":",
+												" ",
+												formatFCFA(totalCategoryBudgetsSum, lang, void 0, masked)
+											]
+										})]
+									}),
+									editingGlobalLimit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+										onSubmit: (e) => {
+											e.preventDefault();
+											const val = Number(globalLimitInput.replace(/\D/g, "")) || 0;
+											onUpdateMonthlyGlobalLimit(selectedBudgetMonth, val);
+											setEditingGlobalLimit(false);
+										},
+										className: "pt-3 border-t border-slate-200/70 dark:border-slate-700 flex items-center gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "text",
+											inputMode: "numeric",
+											value: globalLimitInput,
+											onChange: (e) => setGlobalLimitInput(e.target.value.replace(/\D/g, "").slice(0, 10)),
+											placeholder: "Ex: 350000",
+											className: "flex-1 min-w-0 h-10 px-3 text-sm font-mono tabular-nums bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-[#1D4ED8]"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "submit",
+											className: "min-h-[40px] px-3.5 rounded-lg bg-[#0F3D91] text-white text-xs font-bold whitespace-nowrap",
+											children: t.saveBtn
+										})]
+									})
+								]
+							});
+						})()
+					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "grid grid-cols-1 md:grid-cols-2 gap-4",
 					children: expenseCategories.map((cat) => {
-						const spent = monthExpenseByCategory.get(cat.id) ?? 0;
-						const limit = categoryBudgets[cat.id] ?? 0;
+						const spent = selectedMonthExpenseByCategory.get(cat.id) ?? 0;
+						const limit = selectedMonthRecord.categories[cat.id] ?? 0;
 						const pct = limit > 0 ? Math.round(spent / limit * 100) : 0;
 						const isOver = limit > 0 && spent > limit;
 						const isNear = limit > 0 && !isOver && pct >= 85;
@@ -16656,7 +18767,7 @@ function PlanningView({ transactions, settings, categoryBudgets, savingsGoals, r
 									onSubmit: (e) => {
 										e.preventDefault();
 										const val = Number(budgetLimitInput.replace(/\D/g, "")) || 0;
-										onUpdateCategoryBudget(cat.id, val);
+										onUpdateMonthlyCategoryBudget(selectedBudgetMonth, cat.id, val);
 										setEditingBudgetCat(null);
 									},
 									className: "pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2",
@@ -17259,6 +19370,343 @@ function PlanningView({ transactions, settings, categoryBudgets, savingsGoals, r
 						})
 					})
 				]
+			}),
+			subTab === "debts" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center justify-between gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "text-base font-bold text-slate-900 dark:text-slate-100",
+							children: lang === "fr" ? "Dettes, Prêts & Tontines" : "Debts, Loans & Tontines"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-slate-500 dark:text-slate-400 mt-0.5",
+							children: lang === "fr" ? "Suivez ce qu’on vous doit, vos emprunts et vos cotisations de tontine." : "Track money lent, borrowed, and group tontine contributions."
+						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => {
+								if (debtFormOpen && !editingDebtId) resetDebtForm();
+								else {
+									setEditingDebtId(null);
+									setDebtKind("lent");
+									setDebtName("");
+									setDebtTotal("");
+									setDebtPaid("");
+									setDebtDueDate("");
+									setDebtWallet("mobile_money");
+									setDebtNote("");
+									setDebtFormOpen(true);
+								}
+							},
+							className: "min-h-[44px] px-4 py-2 rounded-xl bg-[#0F3D91] hover:bg-[#1D4ED8] text-white text-sm font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Nouvel engagement" : "Add entry" })]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-xs text-slate-500 dark:text-slate-400 block",
+									children: lang === "fr" ? "On me doit (restant)" : "Owed to me (left)"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-1 text-lg font-extrabold font-mono tabular-nums text-[#0F3D91] dark:text-blue-400",
+									children: formatFCFA(debts.filter((d) => d.kind === "lent").reduce((s, d) => s + Math.max(0, d.totalAmount - d.paidAmount), 0), lang, void 0, masked)
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-xs text-slate-500 dark:text-slate-400 block",
+									children: lang === "fr" ? "Je dois (restant)" : "I owe (left)"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-1 text-lg font-extrabold font-mono tabular-nums text-orange-600 dark:text-orange-400",
+									children: formatFCFA(debts.filter((d) => d.kind === "borrowed").reduce((s, d) => s + Math.max(0, d.totalAmount - d.paidAmount), 0), lang, void 0, masked)
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-xs text-slate-500 dark:text-slate-400 block",
+									children: lang === "fr" ? "Tontines cotisées" : "Tontine contributed"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-1 text-lg font-extrabold font-mono tabular-nums text-emerald-700 dark:text-emerald-400",
+									children: formatFCFA(debts.filter((d) => d.kind === "tontine").reduce((s, d) => s + d.paidAmount, 0), lang, void 0, masked)
+								})]
+							})
+						]
+					}),
+					debtFormOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+						onSubmit: handleDebtSubmit,
+						className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+									children: lang === "fr" ? "Type" : "Kind"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl h-11",
+									children: [
+										["lent", lang === "fr" ? "Prêté" : "Lent"],
+										["borrowed", lang === "fr" ? "Emprunt" : "Borrowed"],
+										["tontine", "Tontine"]
+									].map(([k, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => setDebtKind(k),
+										className: `rounded-lg text-xs font-bold transition-colors ${debtKind === k ? k === "borrowed" ? "bg-orange-600 text-white" : "bg-[#0F3D91] text-white" : "text-slate-600 dark:text-slate-300"}`,
+										children: lbl
+									}, k))
+								})] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+									children: lang === "fr" ? "Personne / Groupe" : "Person / Group"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									type: "text",
+									required: true,
+									maxLength: 70,
+									value: debtName,
+									onChange: (e) => setDebtName(e.target.value),
+									placeholder: lang === "fr" ? "Ex: Moussa, Tontine bureau..." : "e.g. Alex, Office tontine...",
+									className: "w-full h-11 px-3.5 text-sm bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl"
+								})] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+									children: lang === "fr" ? "Montant total (FCFA)" : "Total amount (FCFA)"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									type: "text",
+									inputMode: "numeric",
+									required: true,
+									value: debtTotal,
+									onChange: (e) => setDebtTotal(e.target.value.replace(/\D/g, "").slice(0, 10)),
+									placeholder: "100000",
+									className: "w-full h-11 px-3.5 text-sm font-mono tabular-nums bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl"
+								})] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+									children: lang === "fr" ? "Déjà remboursé / cotisé" : "Already paid"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									type: "text",
+									inputMode: "numeric",
+									value: debtPaid,
+									onChange: (e) => setDebtPaid(e.target.value.replace(/\D/g, "").slice(0, 10)),
+									placeholder: "0",
+									className: "w-full h-11 px-3.5 text-sm font-mono tabular-nums bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl"
+								})] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+									children: lang === "fr" ? "Échéance (optionnel)" : "Due date (optional)"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									type: "date",
+									value: debtDueDate,
+									onChange: (e) => setDebtDueDate(e.target.value),
+									className: "w-full h-11 px-3 text-sm bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl"
+								})] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+									children: t.paymentMethodLabel
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+									value: debtWallet,
+									onChange: (e) => setDebtWallet(e.target.value),
+									className: "w-full h-11 px-3 text-sm bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl",
+									children: PAYMENT_METHODS.map((pm) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+										value: pm.id,
+										children: lang === "fr" ? pm.labelFr : pm.labelEn
+									}, pm.id))
+								})] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "sm:col-span-2 lg:col-span-3",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+										children: t.noteLabel
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										type: "text",
+										maxLength: 100,
+										value: debtNote,
+										onChange: (e) => setDebtNote(e.target.value),
+										placeholder: t.notePlaceholder,
+										className: "w-full h-11 px-3.5 text-sm bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl"
+									})]
+								})
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-end gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: resetDebtForm,
+								className: "min-h-[42px] px-4 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 rounded-xl",
+								children: t.cancelBtn
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "submit",
+								className: "min-h-[42px] px-5 text-xs font-bold text-white bg-orange-600 hover:bg-orange-700 rounded-xl",
+								children: t.saveBtn
+							})]
+						})]
+					}),
+					debts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 px-6 py-14 text-center",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-400 flex items-center justify-center mx-auto mb-3",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, { className: "w-6 h-6" })
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-sm font-bold text-slate-900 dark:text-slate-100",
+								children: lang === "fr" ? "Aucune dette ni tontine en cours" : "No active debts or tontines"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-1 text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto",
+								children: lang === "fr" ? "Ajoutez un prêt, un emprunt ou une tontine pour suivre chaque versement." : "Add a loan, debt, or tontine to track every installment."
+							})
+						]
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-1 md:grid-cols-2 gap-4",
+						children: debts.map((item) => {
+							const pct = item.totalAmount > 0 ? Math.min(100, Math.round(item.paidAmount / item.totalAmount * 100)) : 0;
+							const remaining = Math.max(0, item.totalAmount - item.paidAmount);
+							const isDone = remaining === 0;
+							const isPaying = activeDebtPayId === item.id;
+							const kindLabel = item.kind === "lent" ? lang === "fr" ? "Prêté (on me doit)" : "Lent (owed to me)" : item.kind === "borrowed" ? lang === "fr" ? "Emprunt (je dois)" : "Borrowed (I owe)" : "Tontine";
+							const accentBar = item.kind === "borrowed" ? "bg-orange-600" : item.kind === "tontine" ? "bg-emerald-600" : "bg-[#1D4ED8]";
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col justify-between gap-4",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-start justify-between gap-3",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400",
+													children: kindLabel
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+													className: "text-base font-bold text-slate-900 dark:text-slate-100 truncate",
+													children: item.personName
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+													className: "text-xs text-slate-500 dark:text-slate-400 truncate",
+													children: [
+														getPaymentMethodLabel(item.paymentMethod, lang),
+														item.dueDate ? ` · ${formatDateLocalized(item.dueDate, lang)}` : "",
+														item.note ? ` · ${item.note}` : ""
+													]
+												})
+											]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-1 shrink-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => startEditDebt(item),
+												"aria-label": lang === "fr" ? "Modifier" : "Edit",
+												className: "min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-400 hover:text-[#0F3D91] dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "w-4 h-4" })
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => onDeleteDebt(item.id),
+												"aria-label": t.deleteBtn,
+												className: "min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-400 hover:text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-950/40",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
+											})]
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-baseline justify-between gap-2 text-xs mb-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100",
+											children: [
+												formatFCFA(item.paidAmount, lang, void 0, masked),
+												" /",
+												" ",
+												formatFCFA(item.totalAmount, lang, void 0, masked)
+											]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "font-mono tabular-nums text-slate-500 dark:text-slate-400",
+											children: isDone ? lang === "fr" ? "Soldé (100%)" : "Settled (100%)" : `${formatFCFA(remaining, lang, void 0, masked)} ${lang === "fr" ? "restants" : "left"}`
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "h-2.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: `h-full rounded-full transition-all duration-300 ${accentBar}`,
+											style: { width: `${pct}%` }
+										})
+									})] }),
+									!isDone && (isPaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "text",
+													inputMode: "numeric",
+													value: debtPayInput,
+													onChange: (e) => setDebtPayInput(e.target.value.replace(/\D/g, "").slice(0, 10)),
+													placeholder: String(remaining),
+													className: "flex-1 min-w-0 h-10 px-3 text-sm font-mono tabular-nums bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-lg"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => {
+														const val = Number(debtPayInput.replace(/\D/g, "")) || 0;
+														if (val > 0) onRecordDebtPayment(item.id, val, debtCreateTx);
+														setDebtPayInput("");
+														setActiveDebtPayId(null);
+													},
+													className: "min-h-[40px] px-3.5 rounded-lg bg-[#0F3D91] text-white text-xs font-bold whitespace-nowrap",
+													children: lang === "fr" ? "Valider" : "Confirm"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => setActiveDebtPayId(null),
+													"aria-label": t.cancelBtn,
+													className: "min-h-[40px] min-w-[40px] rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" })
+												})
+											]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+											className: "inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "checkbox",
+												checked: debtCreateTx,
+												onChange: (e) => setDebtCreateTx(e.target.checked),
+												className: "w-4 h-4 rounded accent-[#0F3D91]"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Enregistrer aussi comme transaction dans le budget" : "Also record as a budget transaction" })]
+										})]
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => {
+											setActiveDebtPayId(item.id);
+											setDebtPayInput("");
+										},
+										className: "w-full min-h-[42px] px-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/60 text-slate-800 dark:text-slate-100 hover:text-[#0F3D91] dark:hover:text-blue-300 text-xs font-bold transition-colors whitespace-nowrap",
+										children: item.kind === "tontine" ? lang === "fr" ? "+ Enregistrer une cotisation" : "+ Record contribution" : lang === "fr" ? "+ Enregistrer un remboursement" : "+ Record repayment"
+									}))
+								]
+							}, item.id);
+						})
+					})
+				]
+			}),
+			subTab === "projects" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProjectsSection, {
+				projects,
+				transactions,
+				customCategories,
+				lang,
+				masked,
+				onSaveProject,
+				onDeleteProject,
+				onAddTransactionForProject,
+				onEditTransaction
+			}),
+			subTab === "split" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GroupSplitSection, {
+				lang,
+				masked,
+				onCreateDebtsFromSplit: (newDebts, expenseTx) => {
+					onCreateDebtsFromSplit(newDebts, expenseTx);
+					setSubTab("debts");
+				},
+				onNotify
 			})
 		]
 	});
@@ -17308,13 +19756,27 @@ function renderHighlightedText(text, query) {
 	if (lastIndex < text.length) parts.push(text.slice(lastIndex));
 	return parts;
 }
-function HistoryView({ transactions, customCategories, lang, masked, initialTypeFilter = "all", onAddNew, onEdit, onRequestDelete }) {
+function HistoryView({ transactions, recurringRules, projects, customCategories, lang, masked, initialTypeFilter = "all", onAddNew, onEdit, onRequestDelete, onBulkDelete, onBulkUpdateCategory }) {
 	const t = TRANSLATIONS[lang];
+	const projectNameById = (0, import_react.useMemo)(() => {
+		const map = {};
+		for (const p of projects) map[p.id] = p.name;
+		return map;
+	}, [projects]);
+	const [viewMode, setViewMode] = (0, import_react.useState)("list");
 	const [search, setSearch] = (0, import_react.useState)("");
 	const [typeFilter, setTypeFilter] = (0, import_react.useState)(initialTypeFilter);
 	const [categoryFilter, setCategoryFilter] = (0, import_react.useState)("all");
 	const [walletFilter, setWalletFilter] = (0, import_react.useState)("all");
 	const [monthFilter, setMonthFilter] = (0, import_react.useState)("all");
+	const [selectMode, setSelectMode] = (0, import_react.useState)(false);
+	const [selectedIds, setSelectedIds] = (0, import_react.useState)([]);
+	const [bulkCategory, setBulkCategory] = (0, import_react.useState)("food");
+	const [calMonth, setCalMonth] = (0, import_react.useState)(() => {
+		const n = /* @__PURE__ */ new Date();
+		return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}`;
+	});
+	const [selectedDay, setSelectedDay] = (0, import_react.useState)(null);
 	(0, import_react.useEffect)(() => {
 		setTypeFilter(initialTypeFilter);
 	}, [initialTypeFilter]);
@@ -17372,6 +19834,68 @@ function HistoryView({ transactions, customCategories, lang, masked, initialType
 		setWalletFilter("all");
 		setMonthFilter("all");
 	};
+	const toggleSelectId = (id) => {
+		setSelectedIds((prev) => prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]);
+	};
+	const shiftCalendarMonth = (delta) => {
+		const [y, m] = calMonth.split("-").map(Number);
+		const d = new Date(y, m - 1 + delta, 1);
+		const nextYm = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+		setCalMonth(nextYm);
+		setSelectedDay(null);
+	};
+	const calendarGrid = (0, import_react.useMemo)(() => {
+		const [y, m] = calMonth.split("-").map(Number);
+		const firstOfMonth = new Date(y, m - 1, 1);
+		const daysInMonth = new Date(y, m, 0).getDate();
+		const startOffset = (firstOfMonth.getDay() + 6) % 7;
+		const txByDay = /* @__PURE__ */ new Map();
+		for (const tx of filtered) {
+			if (!tx.date.startsWith(calMonth)) continue;
+			const cur = txByDay.get(tx.date) ?? {
+				income: 0,
+				expense: 0,
+				count: 0
+			};
+			if (tx.type === "income") cur.income += tx.amount;
+			else cur.expense += tx.amount;
+			cur.count += 1;
+			txByDay.set(tx.date, cur);
+		}
+		const recurringByDay = /* @__PURE__ */ new Map();
+		for (const r of recurringRules) if (r.active && r.nextDueDate.startsWith(calMonth)) {
+			const arr = recurringByDay.get(r.nextDueDate) ?? [];
+			arr.push(r);
+			recurringByDay.set(r.nextDueDate, arr);
+		}
+		const cells = [];
+		for (let i = 0; i < startOffset; i++) cells.push(null);
+		for (let d = 1; d <= daysInMonth; d++) {
+			const iso = `${calMonth}-${String(d).padStart(2, "0")}`;
+			const stats = txByDay.get(iso);
+			cells.push({
+				iso,
+				day: d,
+				income: stats?.income ?? 0,
+				expense: stats?.expense ?? 0,
+				count: stats?.count ?? 0,
+				dueRules: recurringByDay.get(iso) ?? []
+			});
+		}
+		return cells;
+	}, [
+		calMonth,
+		filtered,
+		recurringRules
+	]);
+	const calendarSelectedItems = (0, import_react.useMemo)(() => {
+		if (!selectedDay) return [];
+		return filtered.filter((tx) => tx.date === selectedDay);
+	}, [filtered, selectedDay]);
+	const calendarSelectedRecurring = (0, import_react.useMemo)(() => {
+		if (!selectedDay) return [];
+		return recurringRules.filter((r) => r.active && r.nextDueDate === selectedDay);
+	}, [recurringRules, selectedDay]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-5",
 		children: [
@@ -17384,31 +19908,60 @@ function HistoryView({ transactions, customCategories, lang, masked, initialType
 					className: "mt-1 text-sm text-slate-500 dark:text-slate-400",
 					children: t.historySubtitle
 				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-4 text-sm",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-xs text-slate-500 dark:text-slate-400 block",
-							children: t.filteredTotal
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: `font-bold font-mono tabular-nums ${filteredNet >= 0 ? "text-[#0F3D91] dark:text-blue-400" : "text-orange-600 dark:text-orange-400"}`,
-							children: formatFCFA(filteredNet, lang, filteredNet > 0 ? "+" : filteredNet < 0 ? "-" : void 0, masked)
-						})] }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "h-8 w-px bg-slate-200 dark:bg-slate-800",
-							"aria-hidden": "true"
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "text-xs font-mono tabular-nums",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "block text-[#0F3D91] dark:text-blue-400 font-semibold",
-								children: formatFCFA(filteredIncome, lang, "+", masked)
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "block text-orange-600 dark:text-orange-400 font-semibold",
-								children: formatFCFA(filteredExpense, lang, "-", masked)
-							})]
-						})
-					]
+					className: "flex flex-wrap items-center gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "inline-grid grid-cols-2 gap-1 p-1 bg-slate-200/75 dark:bg-slate-800 rounded-xl",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setViewMode("list"),
+							className: `min-h-[38px] px-3 text-xs font-bold rounded-lg inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${viewMode === "list" ? "bg-[#0F3D91] text-white shadow-xs" : "text-slate-600 dark:text-slate-300"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(List, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Liste" : "List" })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => {
+								setViewMode("calendar");
+								setSelectMode(false);
+								setSelectedIds([]);
+							},
+							className: `min-h-[38px] px-3 text-xs font-bold rounded-lg inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${viewMode === "calendar" ? "bg-[#0F3D91] text-white shadow-xs" : "text-slate-600 dark:text-slate-300"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Calendrier" : "Calendar" })]
+						})]
+					}), viewMode === "list" && filtered.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => {
+							setSelectMode((v) => !v);
+							setSelectedIds([]);
+						},
+						className: `min-h-[40px] px-3 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${selectMode ? "bg-orange-50 dark:bg-orange-950/50 border-orange-400 text-orange-700 dark:text-orange-300" : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#1D4ED8]"}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquareCheckBig, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: selectMode ? lang === "fr" ? "Terminer" : "Done" : lang === "fr" ? "Sélectionner" : "Select" })]
+					})]
 				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-wrap items-center gap-4 text-sm px-1",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "text-xs text-slate-500 dark:text-slate-400 block",
+						children: t.filteredTotal
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: `font-bold font-mono tabular-nums ${filteredNet >= 0 ? "text-[#0F3D91] dark:text-blue-400" : "text-orange-600 dark:text-orange-400"}`,
+						children: formatFCFA(filteredNet, lang, filteredNet > 0 ? "+" : filteredNet < 0 ? "-" : void 0, masked)
+					})] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "h-8 w-px bg-slate-200 dark:bg-slate-800",
+						"aria-hidden": "true"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "text-xs font-mono tabular-nums",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "block text-[#0F3D91] dark:text-blue-400 font-semibold",
+							children: formatFCFA(filteredIncome, lang, "+", masked)
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "block text-orange-600 dark:text-orange-400 font-semibold",
+							children: formatFCFA(filteredExpense, lang, "-", masked)
+						})]
+					})
+				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 space-y-3",
@@ -17543,7 +20096,219 @@ function HistoryView({ transactions, customCategories, lang, masked, initialType
 					})
 				]
 			}),
-			transactions.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			selectMode && selectedIds.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2 text-xs font-bold text-[#0F3D91] dark:text-blue-200",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+						selectedIds.length,
+						" ",
+						lang === "fr" ? "sélectionnée(s)" : "selected"
+					] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setSelectedIds(selectedIds.length === filtered.length ? [] : filtered.map((tx) => tx.id)),
+						className: "underline font-semibold",
+						children: selectedIds.length === filtered.length ? lang === "fr" ? "Tout désélectionner" : "Deselect all" : lang === "fr" ? "Tout sélectionner" : "Select all"
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center gap-2",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+							"aria-label": t.categoryLabel,
+							value: bulkCategory,
+							onChange: (e) => setBulkCategory(e.target.value),
+							className: "h-9 px-2.5 text-xs font-semibold bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-lg",
+							children: allCategories.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+								value: c.id,
+								children: lang === "fr" ? c.labelFr : c.labelEn
+							}, c.id))
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								onBulkUpdateCategory(selectedIds, bulkCategory);
+								setSelectedIds([]);
+								setSelectMode(false);
+							},
+							className: "min-h-[36px] px-3 rounded-lg bg-[#0F3D91] hover:bg-[#1D4ED8] text-white text-xs font-bold whitespace-nowrap",
+							children: lang === "fr" ? "Appliquer catégorie" : "Apply category"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => {
+								onBulkDelete(selectedIds);
+								setSelectedIds([]);
+								setSelectMode(false);
+							},
+							className: "min-h-[36px] px-3 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.deleteBtn })]
+						})
+					]
+				})]
+			}),
+			viewMode === "calendar" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-4",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 space-y-4",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-2",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => shiftCalendarMonth(-1),
+									"aria-label": lang === "fr" ? "Mois précédent" : "Previous month",
+									className: "min-h-[40px] min-w-[40px] rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronLeft, { className: "w-4 h-4" })
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+									className: "text-base font-bold text-slate-900 dark:text-slate-100",
+									children: formatMonthLabel(calMonth, lang)
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => shiftCalendarMonth(1),
+									"aria-label": lang === "fr" ? "Mois suivant" : "Next month",
+									className: "min-h-[40px] min-w-[40px] rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-4 h-4" })
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-500 dark:text-slate-400",
+							children: (lang === "fr" ? [
+								"Lun",
+								"Mar",
+								"Mer",
+								"Jeu",
+								"Ven",
+								"Sam",
+								"Dim"
+							] : [
+								"Mon",
+								"Tue",
+								"Wed",
+								"Thu",
+								"Fri",
+								"Sat",
+								"Sun"
+							]).map((wd) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "py-1",
+								children: wd
+							}, wd))
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "grid grid-cols-7 gap-1.5",
+							children: calendarGrid.map((cell, idx) => {
+								if (!cell) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-14 sm:h-16" }, `empty-${idx}`);
+								const isSelected = selectedDay === cell.iso;
+								const hasActivity = cell.count > 0 || cell.dueRules.length > 0;
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => setSelectedDay(isSelected ? null : cell.iso),
+									className: `min-h-[56px] sm:min-h-[68px] p-1.5 rounded-xl border text-left flex flex-col justify-between transition-all ${isSelected ? "bg-blue-50 dark:bg-blue-950/60 border-[#1D4ED8]" : hasActivity ? "bg-slate-50/70 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 hover:border-[#1D4ED8]" : "bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800/70 hover:bg-slate-50 dark:hover:bg-slate-800/40"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center justify-between gap-1",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-xs font-bold text-slate-800 dark:text-slate-200",
+											children: cell.day
+										}), cell.dueRules.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0",
+											title: lang === "fr" ? "Échéance récurrente" : "Recurring due"
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-0.5 overflow-hidden",
+										children: [cell.income > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "block text-[9px] sm:text-[10px] font-mono font-bold text-[#0F3D91] dark:text-blue-400 truncate",
+											children: ["+", formatShortFCFA(cell.income, lang, masked)]
+										}), cell.expense > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "block text-[9px] sm:text-[10px] font-mono font-bold text-orange-600 dark:text-orange-400 truncate",
+											children: ["-", formatShortFCFA(cell.expense, lang, masked)]
+										})]
+									})]
+								}, cell.iso);
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap items-center gap-4 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-2 h-2 rounded-full bg-[#1D4ED8]" }), t.totalIncome]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-2 h-2 rounded-full bg-orange-500" }), t.totalExpenses]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-2 h-2 rounded-full bg-amber-500" }), lang === "fr" ? "Échéance récurrente prévue" : "Scheduled recurring"]
+								})
+							]
+						})
+					]
+				}), selectedDay && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "px-5 py-3 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+							className: "text-xs font-bold text-slate-800 dark:text-slate-100",
+							children: formatDateGroupHeader(selectedDay, lang)
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setSelectedDay(null),
+							className: "text-xs font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline",
+							children: lang === "fr" ? "Fermer" : "Close"
+						})]
+					}), calendarSelectedItems.length === 0 && calendarSelectedRecurring.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "px-5 py-8 text-center text-xs text-slate-500 dark:text-slate-400",
+						children: lang === "fr" ? "Aucune opération enregistrée ce jour-là." : "No transactions on this day."
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ul", {
+						className: "divide-y divide-slate-100 dark:divide-slate-800",
+						children: [calendarSelectedRecurring.map((r) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+							className: "px-5 py-3 bg-amber-50/40 dark:bg-amber-950/20 flex items-center justify-between gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs font-bold text-amber-800 dark:text-amber-300",
+									children: lang === "fr" ? "Échéance récurrente prévue" : "Scheduled recurring"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-sm font-semibold text-slate-900 dark:text-slate-100 truncate",
+									children: r.title
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-sm font-bold font-mono tabular-nums text-slate-800 dark:text-slate-200 shrink-0",
+								children: formatFCFA(r.amount, lang, r.type === "income" ? "+" : "-", masked)
+							})]
+						}, r.id)), calendarSelectedItems.map((tx) => {
+							const isIncome = tx.type === "income";
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+								className: "px-5 py-3 flex items-center justify-between gap-3 hover:bg-slate-50/60 dark:hover:bg-slate-800/40",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onEdit(tx),
+									className: "flex-1 min-w-0 text-left",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-sm font-semibold text-slate-900 dark:text-slate-100 truncate",
+										children: renderHighlightedText(tx.title, trimmedSearch)
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "text-xs text-slate-500 dark:text-slate-400 truncate",
+										children: [
+											getCategoryLabel(tx.category, lang, customCategories),
+											" ·",
+											" ",
+											getPaymentMethodLabel(tx.paymentMethod, lang)
+										]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: `text-sm font-bold font-mono tabular-nums shrink-0 ${isIncome ? "text-[#0F3D91] dark:text-blue-400" : "text-orange-600 dark:text-orange-400"}`,
+									children: formatFCFA(tx.amount, lang, isIncome ? "+" : "-", masked)
+								})]
+							}, tx.id);
+						})]
+					})]
+				})]
+			}) : transactions.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 px-6 py-16 text-center",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -17602,81 +20367,100 @@ function HistoryView({ transactions, customCategories, lang, masked, initialType
 							className: "divide-y divide-slate-100 dark:divide-slate-800",
 							children: group.items.map((tx) => {
 								const isIncome = tx.type === "income";
+								const isChecked = selectedIds.includes(tx.id);
 								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-									className: `px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 transition-colors ${trimmedSearch ? "bg-amber-50/45 dark:bg-amber-950/15 hover:bg-amber-50/80 dark:hover:bg-amber-950/25" : "hover:bg-slate-50/60 dark:hover:bg-slate-800/40"}`,
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										onClick: () => onEdit(tx),
-										className: "flex-1 min-w-0 flex items-center gap-3.5 text-left",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: `w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isIncome ? "bg-blue-50 dark:bg-blue-950/60 text-[#0F3D91] dark:text-blue-300" : "bg-orange-50 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400"}`,
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CategoryIcon, {
-												category: tx.category,
-												customCategories,
-												className: "w-5 h-5"
-											})
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "min-w-0",
-											children: [
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-													className: "text-sm font-semibold text-slate-900 dark:text-slate-100 truncate",
-													children: renderHighlightedText(tx.title, trimmedSearch)
-												}),
-												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-													className: "mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate",
-													children: [
-														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: getCategoryLabel(tx.category, lang, customCategories) }),
-														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-															"aria-hidden": "true",
-															className: "mx-1.5",
-															children: "·"
-														}),
-														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formatDateLocalized(tx.date, lang) }),
-														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-															"aria-hidden": "true",
-															className: "mx-1.5 hidden sm:inline",
-															children: "·"
-														}),
-														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-															className: "hidden sm:inline",
-															children: getPaymentMethodLabel(tx.paymentMethod, lang)
-														})
-													]
-												}),
-												tx.note && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-													className: "mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate",
-													children: renderHighlightedText(tx.note, trimmedSearch)
-												})
-											]
-										})]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center gap-1.5 sm:gap-3 shrink-0",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "text-right",
+									className: `px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 transition-colors ${isChecked ? "bg-blue-50/60 dark:bg-blue-950/35" : trimmedSearch ? "bg-amber-50/45 dark:bg-amber-950/15 hover:bg-amber-50/80 dark:hover:bg-amber-950/25" : "hover:bg-slate-50/60 dark:hover:bg-slate-800/40"}`,
+									children: [
+										selectMode && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => toggleSelectId(tx.id),
+											"aria-label": tx.title,
+											className: "min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-[#0F3D91] dark:text-blue-400 shrink-0",
+											children: isChecked ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SquareCheckBig, { className: "w-5 h-5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Square, { className: "w-5 h-5 text-slate-400" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => selectMode ? toggleSelectId(tx.id) : onEdit(tx),
+											className: "flex-1 min-w-0 flex items-center gap-3.5 text-left",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: `block text-sm font-bold font-mono tabular-nums ${isIncome ? "text-[#0F3D91] dark:text-blue-400" : "text-orange-600 dark:text-orange-400"}`,
-												children: formatFCFA(tx.amount, lang, isIncome ? "+" : "-", masked)
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "block text-[11px] text-slate-400 dark:text-slate-500",
-												children: isIncome ? t.typeIncome : t.typeExpense
+												className: `w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isIncome ? "bg-blue-50 dark:bg-blue-950/60 text-[#0F3D91] dark:text-blue-300" : "bg-orange-50 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400"}`,
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CategoryIcon, {
+													category: tx.category,
+													customCategories,
+													className: "w-5 h-5"
+												})
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "min-w-0",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+														className: "text-sm font-semibold text-slate-900 dark:text-slate-100 truncate",
+														children: renderHighlightedText(tx.title, trimmedSearch)
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+														className: "mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate",
+														children: [
+															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: getCategoryLabel(tx.category, lang, customCategories) }),
+															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																"aria-hidden": "true",
+																className: "mx-1.5",
+																children: "·"
+															}),
+															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formatDateLocalized(tx.date, lang) }),
+															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																"aria-hidden": "true",
+																className: "mx-1.5 hidden sm:inline",
+																children: "·"
+															}),
+															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																className: "hidden sm:inline",
+																children: getPaymentMethodLabel(tx.paymentMethod, lang)
+															}),
+															tx.projectId && projectNameById[tx.projectId] && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																"aria-hidden": "true",
+																className: "mx-1.5",
+																children: "·"
+															}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																className: "font-semibold text-[#0F3D91] dark:text-blue-400",
+																children: projectNameById[tx.projectId]
+															})] })
+														]
+													}),
+													tx.note && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+														className: "mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate",
+														children: renderHighlightedText(tx.note, trimmedSearch)
+													})
+												]
 											})]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "flex items-center gap-0.5",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-												type: "button",
-												onClick: () => onEdit(tx),
-												"aria-label": t.editTransactionTitle,
-												className: "min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-400 hover:text-[#0F3D91] dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors",
-												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "w-4 h-4" })
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-												type: "button",
-												onClick: () => onRequestDelete(tx),
-												"aria-label": t.deleteBtn,
-												className: "min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-400 hover:text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-950/40 transition-colors",
-												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-1.5 sm:gap-3 shrink-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "text-right",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: `block text-sm font-bold font-mono tabular-nums ${isIncome ? "text-[#0F3D91] dark:text-blue-400" : "text-orange-600 dark:text-orange-400"}`,
+													children: formatFCFA(tx.amount, lang, isIncome ? "+" : "-", masked)
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "block text-[11px] text-slate-400 dark:text-slate-500",
+													children: isIncome ? t.typeIncome : t.typeExpense
+												})]
+											}), !selectMode && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center gap-0.5",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => onEdit(tx),
+													"aria-label": t.editTransactionTitle,
+													className: "min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-400 hover:text-[#0F3D91] dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "w-4 h-4" })
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => onRequestDelete(tx),
+													"aria-label": t.deleteBtn,
+													className: "min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-400 hover:text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-950/40 transition-colors",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
+												})]
 											})]
-										})]
-									})]
+										})
+									]
 								}, tx.id);
 							})
 						})]
@@ -17686,52 +20470,661 @@ function HistoryView({ transactions, customCategories, lang, masked, initialType
 		]
 	});
 }
+// src/components/CashflowSimulator.tsx
+var PRESET_AMOUNTS = [
+	25e3,
+	5e4,
+	1e5,
+	25e4
+];
+function CashflowSimulator({ transactions, walletTransfers, recurringRules, debts, settings }) {
+	const lang = settings.language;
+	const masked = settings.privacyMode;
+	const todayISO = toISODate(/* @__PURE__ */ new Date());
+	const maxDateISO = (0, import_react.useMemo)(() => {
+		const d = /* @__PURE__ */ new Date();
+		d.setDate(d.getDate() + 30);
+		return toISODate(d);
+	}, []);
+	const [purchaseTitle, setPurchaseTitle] = (0, import_react.useState)("");
+	const [amountInput, setAmountInput] = (0, import_react.useState)("");
+	const [targetDate, setTargetDate] = (0, import_react.useState)(todayISO);
+	const [selectedDayIndex, setSelectedDayIndex] = (0, import_react.useState)(null);
+	const [hoveredDayIndex, setHoveredDayIndex] = (0, import_react.useState)(null);
+	const parsedAmount = Number(amountInput.replace(/\s+/g, "").replace(",", ".")) || 0;
+	const hasSimulation = parsedAmount > 0;
+	const result = (0, import_react.useMemo)(() => simulateCashflow30Days({
+		transactions,
+		walletTransfers,
+		recurringRules,
+		debts,
+		settings,
+		purchase: hasSimulation ? {
+			title: purchaseTitle.trim() || (lang === "fr" ? "Achat simulé" : "Planned purchase"),
+			amount: parsedAmount,
+			date: targetDate
+		} : null
+	}), [
+		transactions,
+		walletTransfers,
+		recurringRules,
+		debts,
+		settings,
+		hasSimulation,
+		purchaseTitle,
+		parsedAmount,
+		targetDate,
+		lang
+	]);
+	const chartGeometry = (0, import_react.useMemo)(() => {
+		const width = 640;
+		const height = 200;
+		const padX = 18;
+		const padTop = 18;
+		const padBottom = 26;
+		const plotW = 604;
+		const plotH = 156;
+		const allVals = result.days.flatMap((d) => [
+			d.baseBalance,
+			d.simulatedBalance,
+			0
+		]);
+		const minVal = Math.min(...allVals);
+		const maxVal = Math.max(...allVals);
+		const span = Math.max(maxVal - minVal, 1e3);
+		const xAt = (idx) => padX + idx / 30 * plotW;
+		const yAt = (val) => padTop + (1 - (val - minVal) / span) * plotH;
+		const basePath = result.days.map((d, i) => `${i === 0 ? "M" : "L"} ${xAt(i).toFixed(1)} ${yAt(d.baseBalance).toFixed(1)}`).join(" ");
+		const simPath = result.days.map((d, i) => `${i === 0 ? "M" : "L"} ${xAt(i).toFixed(1)} ${yAt(d.simulatedBalance).toFixed(1)}`).join(" ");
+		const zeroY = yAt(0);
+		return {
+			width,
+			height,
+			padX,
+			padTop,
+			padBottom,
+			xAt,
+			yAt,
+			basePath,
+			simPath,
+			areaPath: `${simPath} L ${xAt(30).toFixed(1)} ${Math.min(174, zeroY).toFixed(1)} L ${xAt(0).toFixed(1)} ${Math.min(174, zeroY).toFixed(1)} Z`,
+			zeroY
+		};
+	}, [result.days]);
+	const activeDayIndex = hoveredDayIndex ?? selectedDayIndex;
+	const activeDay = activeDayIndex !== null && result.days[activeDayIndex] ? result.days[activeDayIndex] : result.days.find((d) => d.date === targetDate) ?? result.days[0];
+	const tooltipDay = hoveredDayIndex !== null ? result.days[hoveredDayIndex] ?? null : null;
+	const verdictConfig = result.verdict === "safe" ? {
+		icon: CircleCheck,
+		bg: "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60",
+		titleColor: "text-emerald-800 dark:text-emerald-300",
+		label: lang === "fr" ? hasSimulation ? "Feu vert — Achat confortable" : "Trésorerie saine sur 30 jours" : hasSimulation ? "Green light — Comfortable purchase" : "Healthy 30-day cashflow",
+		desc: lang === "fr" ? hasSimulation ? "Votre solde reste au-dessus de votre marge de sécurité après toutes les échéances prévues." : "Aucune tension détectée sur vos prochains 30 jours avec vos échéances actuelles." : hasSimulation ? "Your balance stays above your safety buffer after all scheduled bills and due dates." : "No cashflow crunch projected over the next 30 days."
+	} : result.verdict === "caution" ? {
+		icon: TriangleAlert,
+		bg: "bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/60",
+		titleColor: "text-amber-800 dark:text-amber-300",
+		label: lang === "fr" ? "Feu orange — Faisable avec prudence" : "Caution — Tight safety margin",
+		desc: lang === "fr" ? result.monthlyLimitExceeded ? "Votre solde reste positif mais cet achat ferait dépasser votre plafond mensuel de dépenses." : "Votre solde reste positif mais descend sous votre marge de sécurité recommandée." : result.monthlyLimitExceeded ? "Your balance stays positive, but this purchase exceeds your monthly spending limit." : "Your balance stays positive, but dips below your recommended safety cushion."
+	} : {
+		icon: ShieldAlert,
+		bg: "bg-red-50 dark:bg-red-950/30 border-red-200 dark:border-red-800/60",
+		titleColor: "text-red-800 dark:text-red-300",
+		label: lang === "fr" ? "Feu rouge — Risque de découvert" : "Red alert — Overdraft risk",
+		desc: lang === "fr" ? "Avec vos factures récurrentes et dettes/tontines à venir, cet achat ferait passer votre solde en négatif." : "Combining upcoming recurring bills and debts/tontines, this purchase drives your balance negative."
+	};
+	const VerdictIcon = verdictConfig.icon;
+	const strokeColor = result.verdict === "danger" ? "#DC2626" : result.verdict === "caution" ? "#D97706" : "#0F3D91";
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+		className: "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+					className: "text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Compass, { className: "w-5 h-5 text-[#0F3D91] dark:text-blue-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Simulateur « Puis-je me le permettre ? » & Trésorerie 30 jours" : "“Can I Afford It?” Simulator & 30-Day Cashflow" })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-xs text-slate-500 dark:text-slate-400 mt-1",
+					children: lang === "fr" ? "Projette votre solde jour par jour en incluant vos règles récurrentes, dettes et tontines à échéance." : "Projects your daily balance including active recurring rules, debts, and upcoming tontines."
+				})] }), hasSimulation && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: () => {
+						setPurchaseTitle("");
+						setAmountInput("");
+						setTargetDate(todayISO);
+						setSelectedDayIndex(null);
+					},
+					className: "min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1.5 self-start whitespace-nowrap shrink-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Réinitialiser" : "Reset" })]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid grid-cols-1 md:grid-cols-12 gap-3 mb-4",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "md:col-span-5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+							className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+							children: lang === "fr" ? "Achat envisagé (optionnel)" : "Planned purchase (optional)"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							type: "text",
+							value: purchaseTitle,
+							onChange: (e) => setPurchaseTitle(e.target.value),
+							placeholder: lang === "fr" ? "Ex : Téléphone, Billet, Équipement…" : "e.g. Phone, Ticket, Laptop…",
+							className: "w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "md:col-span-4",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+							className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+							children: lang === "fr" ? "Montant à simuler (FCFA)" : "Amount to simulate (FCFA)"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							type: "number",
+							inputMode: "numeric",
+							min: 0,
+							value: amountInput,
+							onChange: (e) => setAmountInput(e.target.value),
+							placeholder: "0",
+							className: "w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm font-bold tabular-nums text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "md:col-span-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+							className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+							children: lang === "fr" ? "Date prévue" : "Target date"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							type: "date",
+							min: todayISO,
+							max: maxDateISO,
+							value: targetDate,
+							onChange: (e) => setTargetDate(e.target.value),
+							className: "w-full min-h-[44px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm tabular-nums text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+						})]
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-wrap items-center gap-2 mb-5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "text-xs text-slate-500 dark:text-slate-400",
+					children: lang === "fr" ? "Montants rapides :" : "Quick amounts:"
+				}), PRESET_AMOUNTS.map((amt) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setAmountInput(String(amt)),
+					className: `min-h-[34px] px-3 rounded-lg text-xs font-semibold tabular-nums transition-colors whitespace-nowrap ${parsedAmount === amt ? "bg-[#0F3D91] text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"}`,
+					children: formatShortFCFA(amt, lang)
+				}, amt))]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: `rounded-xl border p-4 mb-5 ${verdictConfig.bg}`,
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-start gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(VerdictIcon, { className: `w-5 h-5 mt-0.5 shrink-0 ${verdictConfig.titleColor}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: `text-sm font-bold ${verdictConfig.titleColor}`,
+								children: verdictConfig.label
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-slate-700 dark:text-slate-300 mt-0.5 leading-relaxed",
+								children: verdictConfig.desc
+							}),
+							result.recommendedDate && result.recommendedDate !== targetDate && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-800 dark:text-slate-200",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, { className: "w-3.5 h-3.5 shrink-0" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? `Meilleure date détectée : ${formatDateLocalized(result.recommendedDate, lang)}` : `Better date found: ${formatDateLocalized(result.recommendedDate, lang)}` }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => setTargetDate(result.recommendedDate),
+										className: "underline font-bold text-[#0F3D91] dark:text-blue-400 hover:opacity-80",
+										children: lang === "fr" ? "Tester cette date" : "Try this date"
+									})
+								]
+							})
+						] })]
+					})
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-slate-500 dark:text-slate-400",
+							children: lang === "fr" ? "Solde actuel" : "Current balance"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-sm sm:text-base font-extrabold tabular-nums text-slate-900 dark:text-white mt-1",
+							children: formatFCFA(result.startingBalance, lang, void 0, masked)
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-slate-500 dark:text-slate-400",
+								children: lang === "fr" ? "Point bas (30 j)" : "Lowest point (30d)"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: `text-sm sm:text-base font-extrabold tabular-nums mt-1 ${result.minSimulatedBalance < 0 ? "text-red-600 dark:text-red-400" : "text-slate-900 dark:text-white"}`,
+								children: formatFCFA(result.minSimulatedBalance, lang, void 0, masked)
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums",
+								children: formatDateLocalized(result.minSimulatedDate, lang)
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-slate-500 dark:text-slate-400",
+							children: lang === "fr" ? "Solde à J+30" : "Balance in 30d"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: `text-sm sm:text-base font-extrabold tabular-nums mt-1 ${result.endingSimulatedBalance < 0 ? "text-red-600 dark:text-red-400" : "text-emerald-700 dark:text-emerald-400"}`,
+							children: formatFCFA(result.endingSimulatedBalance, lang, void 0, masked)
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-slate-500 dark:text-slate-400",
+							children: lang === "fr" ? "Échéances (30 j)" : "Scheduled (30d)"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2 mt-1 text-xs font-bold tabular-nums",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-0.5",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingUp, { className: "w-3.5 h-3.5" }),
+										"+",
+										formatShortFCFA(result.scheduledInflows, lang, masked)
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-slate-400",
+									children: "·"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "text-orange-600 dark:text-orange-400 inline-flex items-center gap-0.5",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingDown, { className: "w-3.5 h-3.5" }),
+										"-",
+										formatShortFCFA(result.scheduledOutflows, lang, masked)
+									]
+								})
+							]
+						})]
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "border-t border-slate-100 dark:border-slate-800 pt-4",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center justify-between gap-2 mb-2 text-xs text-slate-500 dark:text-slate-400",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Courbe de trésorerie quotidienne (touchez un jour pour les détails)" : "Daily cashflow curve (tap a day for details)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "inline-flex items-center gap-1.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-4 h-0.5 bg-slate-400 inline-block border-t border-dashed border-slate-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Sans achat" : "Baseline" })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "inline-flex items-center gap-1.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "w-4 h-0.5 inline-block",
+									style: { backgroundColor: strokeColor }
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Avec simulation" : "Simulated" })]
+							})]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "relative w-full",
+						onMouseLeave: () => setHoveredDayIndex(null),
+						children: [tooltipDay && (() => {
+							const xPct = chartGeometry.xAt(tooltipDay.dayOffset) / chartGeometry.width * 100;
+							const clampedPct = Math.min(84, Math.max(16, xPct));
+							const diffFromBase = tooltipDay.simulatedBalance - tooltipDay.baseBalance;
+							const prevDay = tooltipDay.dayOffset > 0 ? result.days[tooltipDay.dayOffset - 1] : null;
+							const dailyDelta = prevDay ? tooltipDay.simulatedBalance - prevDay.simulatedBalance : 0;
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								role: "tooltip",
+								style: { left: `${clampedPct}%` },
+								className: "pointer-events-none absolute top-0 -translate-x-1/2 -translate-y-2 z-30 w-60 sm:w-64 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white shadow-xl border border-slate-700/80 p-3 text-xs animate-fade-in",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center justify-between gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "font-bold text-white",
+											children: formatDateLocalized(tooltipDay.date, lang)
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "font-mono tabular-nums text-[11px] text-blue-300 font-semibold",
+											children: tooltipDay.dayOffset === 0 ? lang === "fr" ? "Auj." : "Today" : `J+${tooltipDay.dayOffset}`
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "mt-1.5 space-y-1 font-mono tabular-nums",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center justify-between gap-2",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-slate-300 font-sans",
+													children: hasSimulation ? lang === "fr" ? "Avec simulation" : "Simulated" : lang === "fr" ? "Solde projeté" : "Projected"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: `font-extrabold ${tooltipDay.simulatedBalance < 0 ? "text-red-400" : "text-white"}`,
+													children: formatFCFA(tooltipDay.simulatedBalance, lang, void 0, masked)
+												})]
+											}),
+											hasSimulation && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center justify-between gap-2 text-[11px]",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-slate-400 font-sans",
+													children: lang === "fr" ? "Sans achat" : "Baseline"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-slate-200",
+													children: formatFCFA(tooltipDay.baseBalance, lang, void 0, masked)
+												})]
+											}),
+											hasSimulation && diffFromBase !== 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center justify-between gap-2 text-[11px]",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-slate-400 font-sans",
+													children: lang === "fr" ? "Impact achat" : "Impact"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-orange-400 font-bold",
+													children: formatFCFA(Math.abs(diffFromBase), lang, "-", masked)
+												})]
+											}),
+											dailyDelta !== 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center justify-between gap-2 text-[11px]",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-slate-400 font-sans",
+													children: lang === "fr" ? "Variation du jour" : "Day change"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: dailyDelta > 0 ? "text-emerald-400 font-semibold" : "text-orange-400 font-semibold",
+													children: formatFCFA(Math.abs(dailyDelta), lang, dailyDelta > 0 ? "+" : "-", masked)
+												})]
+											})
+										]
+									}),
+									tooltipDay.events.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "mt-2 pt-1.5 border-t border-slate-700/80 space-y-0.5 text-[11px]",
+										children: tooltipDay.events.slice(0, 3).map((ev, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center justify-between gap-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "truncate text-slate-300",
+												children: ev.title
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: `font-mono tabular-nums font-semibold shrink-0 ${ev.amount >= 0 ? "text-emerald-400" : "text-orange-400"}`,
+												children: [ev.amount >= 0 ? "+" : "-", formatShortFCFA(Math.abs(ev.amount), lang, masked)]
+											})]
+										}, `${ev.title}-${i}`))
+									})
+								]
+							});
+						})(), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "w-full overflow-x-auto",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+								viewBox: `0 0 ${chartGeometry.width} ${chartGeometry.height}`,
+								className: "w-full h-48 sm:h-52 select-none",
+								role: "img",
+								"aria-label": lang === "fr" ? "Projection de trésorerie 30 jours" : "30-day cashflow projection",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+										x1: chartGeometry.padX,
+										x2: chartGeometry.width - chartGeometry.padX,
+										y1: chartGeometry.zeroY,
+										y2: chartGeometry.zeroY,
+										stroke: "currentColor",
+										className: "text-slate-300 dark:text-slate-700",
+										strokeDasharray: "4 4",
+										strokeWidth: "1"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+										x: chartGeometry.padX + 2,
+										y: Math.max(12, chartGeometry.zeroY - 4),
+										fontSize: "10",
+										className: "fill-slate-400 dark:fill-slate-500",
+										children: "0 FCFA"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+										d: chartGeometry.areaPath,
+										fill: strokeColor,
+										opacity: "0.08"
+									}),
+									hasSimulation && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+										d: chartGeometry.basePath,
+										fill: "none",
+										stroke: "#94A3B8",
+										strokeWidth: "1.75",
+										strokeDasharray: "5 4"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+										d: chartGeometry.simPath,
+										fill: "none",
+										stroke: strokeColor,
+										strokeWidth: "2.5",
+										strokeLinecap: "round",
+										strokeLinejoin: "round"
+									}),
+									result.days.map((d, idx) => {
+										const cx = chartGeometry.xAt(idx);
+										const cy = chartGeometry.yAt(d.simulatedBalance);
+										const baseCy = chartGeometry.yAt(d.baseBalance);
+										const isSelected = activeDay?.dayOffset === idx;
+										const hasEvents = d.events.length > 0;
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+											onMouseEnter: () => setHoveredDayIndex(idx),
+											onClick: () => setSelectedDayIndex(idx),
+											className: "cursor-pointer",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+													x: cx - 10,
+													y: chartGeometry.padTop,
+													width: 20,
+													height: chartGeometry.height - chartGeometry.padTop - chartGeometry.padBottom,
+													fill: "transparent"
+												}),
+												isSelected && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+													x1: cx,
+													x2: cx,
+													y1: chartGeometry.padTop,
+													y2: chartGeometry.height - chartGeometry.padBottom,
+													stroke: strokeColor,
+													strokeOpacity: "0.4",
+													strokeWidth: "1.25",
+													strokeDasharray: "3 3"
+												}),
+												isSelected && hasSimulation && d.baseBalance !== d.simulatedBalance && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+													cx,
+													cy: baseCy,
+													r: 3.5,
+													fill: "#FFFFFF",
+													stroke: "#94A3B8",
+													strokeWidth: "2"
+												}),
+												(hasEvents || isSelected) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+													cx,
+													cy,
+													r: isSelected ? 5 : 3,
+													fill: isSelected ? strokeColor : "#FFFFFF",
+													stroke: strokeColor,
+													strokeWidth: "2"
+												})
+											]
+										}, d.date);
+									}),
+									[
+										0,
+										7,
+										15,
+										22,
+										30
+									].map((idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+										x: chartGeometry.xAt(idx),
+										y: chartGeometry.height - 6,
+										textAnchor: idx === 0 ? "start" : idx === 30 ? "end" : "middle",
+										fontSize: "10",
+										className: "fill-slate-500 dark:fill-slate-400",
+										children: idx === 0 ? lang === "fr" ? "Auj." : "Today" : `J+${idx}`
+									}, idx))
+								]
+							})
+						})]
+					}),
+					activeDay && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap items-center gap-2 text-slate-700 dark:text-slate-300",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "font-bold text-slate-900 dark:text-white",
+									children: formatDateLocalized(activeDay.date, lang)
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-slate-400",
+									children: "·"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "tabular-nums font-semibold",
+									children: [
+										lang === "fr" ? "Solde projeté :" : "Projected balance:",
+										" ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+											className: activeDay.simulatedBalance < 0 ? "text-red-600 dark:text-red-400" : "text-[#0F3D91] dark:text-blue-400",
+											children: formatFCFA(activeDay.simulatedBalance, lang, void 0, masked)
+										})
+									]
+								}),
+								hasSimulation && activeDay.baseBalance !== activeDay.simulatedBalance && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-slate-400",
+									children: "·"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "tabular-nums text-slate-500 dark:text-slate-400",
+									children: [
+										lang === "fr" ? "Sans achat :" : "Baseline:",
+										" ",
+										formatFCFA(activeDay.baseBalance, lang, void 0, masked)
+									]
+								})] })
+							]
+						}), activeDay.events.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex flex-wrap items-center gap-2 text-slate-600 dark:text-slate-300",
+							children: activeDay.events.map((ev, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "tabular-nums",
+								children: [
+									ev.title,
+									" (",
+									ev.amount >= 0 ? "+" : "",
+									formatShortFCFA(ev.amount, lang, masked),
+									")",
+									i < activeDay.events.length - 1 ? " ·" : ""
+								]
+							}, `${ev.title}-${i}`))
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-slate-400 dark:text-slate-500",
+							children: lang === "fr" ? "Aucune échéance ce jour" : "No scheduled events this day"
+						})]
+					})
+				]
+			})
+		]
+	});
+}
 // src/components/AnalyticsView.tsx
-function AnalyticsView({ transactions, walletTransfers, recurringRules, customCategories, localAIModel, settings, reportMonth, onChangeReportMonth, onExportPdf }) {
+function AnalyticsView({ transactions, walletTransfers, recurringRules, debts, customCategories, monthlyBudgets, localAIModel, settings, reportMonth, onChangeReportMonth, onExportPdf }) {
 	const lang = settings.language;
 	const masked = settings.privacyMode;
 	const t = TRANSLATIONS[lang];
 	const [breakdownType, setBreakdownType] = (0, import_react.useState)("expense");
 	const [periodMode, setPeriodMode] = (0, import_react.useState)("month");
 	const [hoveredMonth, setHoveredMonth] = (0, import_react.useState)(null);
+	const [selectedMonth, setSelectedMonth] = (0, import_react.useState)(null);
+	const [hoveredWallet, setHoveredWallet] = (0, import_react.useState)(null);
+	const [selectedWallet, setSelectedWallet] = (0, import_react.useState)(null);
 	const now = /* @__PURE__ */ new Date();
 	const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+	const activeReportYM = reportMonth || currentYearMonth;
 	const availableMonths = (0, import_react.useMemo)(() => {
 		const set = /* @__PURE__ */ new Set([currentYearMonth]);
 		for (const tx of transactions) if (tx.date.length >= 7) set.add(tx.date.slice(0, 7));
 		return Array.from(set).sort((a, b) => b.localeCompare(a));
 	}, [transactions, currentYearMonth]);
 	const last6Months = (0, import_react.useMemo)(() => {
-		const months = [];
-		for (let i = 5; i >= 0; i--) {
+		const raw = [];
+		for (let i = 6; i >= 0; i--) {
 			const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
 			const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 			const monthTx = transactions.filter((tx) => tx.date.startsWith(ym));
-			const income = monthTx.filter((tx) => tx.type === "income").reduce((s, tx) => s + tx.amount, 0);
-			const expense = monthTx.filter((tx) => tx.type === "expense").reduce((s, tx) => s + tx.amount, 0);
-			months.push({
+			let income = 0;
+			let expense = 0;
+			let incomeCount = 0;
+			let expenseCount = 0;
+			const catTotals = /* @__PURE__ */ new Map();
+			for (const tx of monthTx) if (tx.type === "income") {
+				income += tx.amount;
+				incomeCount++;
+			} else {
+				expense += tx.amount;
+				expenseCount++;
+				catTotals.set(tx.category, (catTotals.get(tx.category) ?? 0) + tx.amount);
+			}
+			let topCatId = null;
+			let topCategoryAmount = 0;
+			catTotals.forEach((amt, catId) => {
+				if (amt > topCategoryAmount) {
+					topCategoryAmount = amt;
+					topCatId = catId;
+				}
+			});
+			const net = income - expense;
+			const savingsRate = income > 0 ? Math.round(net / income * 100) : null;
+			const budgetLimit = monthlyBudgets[ym]?.monthlyLimit ?? (ym === currentYearMonth ? settings.monthlyExpenseLimit : 0);
+			raw.push({
 				ym,
 				income,
-				expense
+				expense,
+				net,
+				savingsRate,
+				txCount: monthTx.length,
+				incomeCount,
+				expenseCount,
+				topCategoryLabel: topCatId ? getCategoryLabel(topCatId, lang, customCategories) : null,
+				topCategoryAmount,
+				budgetLimit
 			});
 		}
-		return months;
+		return raw.slice(1).map((item, idx) => {
+			const prevExpense = raw[idx].expense;
+			const expenseDeltaPct = prevExpense > 0 ? Math.round((item.expense - prevExpense) / prevExpense * 100) : null;
+			return {
+				...item,
+				expenseDeltaPct
+			};
+		});
 	}, [
 		transactions,
 		now.getFullYear(),
-		now.getMonth()
+		now.getMonth(),
+		monthlyBudgets,
+		currentYearMonth,
+		settings.monthlyExpenseLimit,
+		lang,
+		customCategories
 	]);
 	const maxMonthlyValue = (0, import_react.useMemo)(() => {
 		return Math.max(...last6Months.map((m) => Math.max(m.income, m.expense)), 1);
 	}, [last6Months]);
 	const periodTx = (0, import_react.useMemo)(() => {
-		if (periodMode === "month") return transactions.filter((tx) => tx.date.startsWith(reportMonth || currentYearMonth));
+		if (periodMode === "month") return transactions.filter((tx) => tx.date.startsWith(activeReportYM));
 		return transactions;
 	}, [
 		transactions,
 		periodMode,
-		reportMonth,
-		currentYearMonth
+		activeReportYM
 	]);
 	const periodIncome = periodTx.filter((tx) => tx.type === "income").reduce((s, tx) => s + tx.amount, 0);
 	const periodExpenses = periodTx.filter((tx) => tx.type === "expense");
@@ -17741,17 +21134,45 @@ function AnalyticsView({ transactions, walletTransfers, recurringRules, customCa
 	const breakdownPool = periodTx.filter((tx) => tx.type === breakdownType);
 	const breakdownTotal = breakdownPool.reduce((s, tx) => s + tx.amount, 0);
 	const categorySlices = (0, import_react.useMemo)(() => {
-		const map = /* @__PURE__ */ new Map();
-		for (const tx of breakdownPool) map.set(tx.category, (map.get(tx.category) ?? 0) + tx.amount);
-		return Array.from(map.entries()).sort((a, b) => b[1] - a[1]).map(([id, total]) => ({
-			category: getCategoryById(id, customCategories),
-			total,
-			pct: breakdownTotal > 0 ? Math.round(total / breakdownTotal * 100) : 0
-		}));
+		const agg = /* @__PURE__ */ new Map();
+		for (const tx of breakdownPool) {
+			const prev = agg.get(tx.category) ?? {
+				total: 0,
+				count: 0,
+				largest: null
+			};
+			const nextLargest = !prev.largest || tx.amount > prev.largest.amount ? {
+				title: tx.title,
+				amount: tx.amount
+			} : prev.largest;
+			agg.set(tx.category, {
+				total: prev.total + tx.amount,
+				count: prev.count + 1,
+				largest: nextLargest
+			});
+		}
+		const monthCatBudgets = periodMode === "month" && breakdownType === "expense" ? monthlyBudgets[activeReportYM]?.categories : void 0;
+		return Array.from(agg.entries()).sort((a, b) => b[1].total - a[1].total).map(([id, stats]) => {
+			const exactPct = breakdownTotal > 0 ? stats.total / breakdownTotal * 100 : 0;
+			return {
+				category: getCategoryById(id, customCategories),
+				total: stats.total,
+				pct: Math.round(exactPct),
+				exactPct,
+				count: stats.count,
+				avg: stats.count > 0 ? Math.round(stats.total / stats.count) : 0,
+				largest: stats.largest ?? void 0,
+				budgetLimit: monthCatBudgets?.[id]
+			};
+		});
 	}, [
 		breakdownPool,
 		breakdownTotal,
-		customCategories
+		customCategories,
+		periodMode,
+		breakdownType,
+		monthlyBudgets,
+		activeReportYM
 	]);
 	const walletBalances = (0, import_react.useMemo)(() => computeWalletBalances(transactions, walletTransfers, settings.walletOpeningBalances), [
 		transactions,
@@ -17759,18 +21180,60 @@ function AnalyticsView({ transactions, walletTransfers, recurringRules, customCa
 		settings.walletOpeningBalances
 	]);
 	const positiveWalletsTotal = (0, import_react.useMemo)(() => PAYMENT_METHODS.reduce((sum, pm) => sum + Math.max(0, walletBalances[pm.id]), 0) || 1, [walletBalances]);
-	const activeMonthInfo = hoveredMonth ? last6Months.find((m) => m.ym === hoveredMonth) : last6Months[last6Months.length - 1];
-	const forecast = (0, import_react.useMemo)(() => computeLocalForecast(transactions, recurringRules, settings.monthlyExpenseLimit), [
+	const walletStats = (0, import_react.useMemo)(() => {
+		return PAYMENT_METHODS.map((pm) => {
+			let inflows = 0;
+			let outflows = 0;
+			let txCount = 0;
+			for (const tx of transactions) {
+				if (tx.paymentMethod !== pm.id) continue;
+				txCount++;
+				if (tx.type === "income") inflows += tx.amount;
+				else outflows += tx.amount;
+			}
+			let netTransfers = 0;
+			for (const tr of walletTransfers) {
+				if (tr.toWallet === pm.id) netTransfers += tr.amount;
+				if (tr.fromWallet === pm.id) netTransfers -= tr.amount;
+			}
+			const bal = walletBalances[pm.id];
+			const sharePct = bal > 0 ? Math.min(100, Math.round(bal / positiveWalletsTotal * 1e3) / 10) : 0;
+			return {
+				id: pm.id,
+				label: lang === "fr" ? pm.labelFr : pm.labelEn,
+				color: pm.color,
+				balance: bal,
+				openingBalance: settings.walletOpeningBalances[pm.id] ?? 0,
+				inflows,
+				outflows,
+				netTransfers,
+				txCount,
+				sharePct
+			};
+		});
+	}, [
+		transactions,
+		walletTransfers,
+		walletBalances,
+		positiveWalletsTotal,
+		settings.walletOpeningBalances,
+		lang
+	]);
+	const activeCashflowYM = hoveredMonth ?? selectedMonth ?? last6Months[last6Months.length - 1]?.ym;
+	const activeMonthInfo = last6Months.find((m) => m.ym === activeCashflowYM) ?? last6Months[last6Months.length - 1];
+	const activeWalletId = hoveredWallet ?? selectedWallet;
+	const activeWalletStat = activeWalletId ? walletStats.find((w) => w.id === activeWalletId) ?? null : null;
+	const currentMonthEffectiveLimit = monthlyBudgets[currentYearMonth]?.monthlyLimit ?? settings.monthlyExpenseLimit;
+	const forecast = (0, import_react.useMemo)(() => computeLocalForecast(transactions, recurringRules, currentMonthEffectiveLimit), [
 		transactions,
 		recurringRules,
-		settings.monthlyExpenseLimit
+		currentMonthEffectiveLimit
 	]);
-	const anomalies = (0, import_react.useMemo)(() => detectLocalAnomalies(transactions, localAIModel, periodMode === "month" ? reportMonth || currentYearMonth : void 0), [
+	const anomalies = (0, import_react.useMemo)(() => detectLocalAnomalies(transactions, localAIModel, periodMode === "month" ? activeReportYM : void 0), [
 		transactions,
 		localAIModel,
 		periodMode,
-		reportMonth,
-		currentYearMonth
+		activeReportYM
 	]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-6",
@@ -17802,7 +21265,7 @@ function AnalyticsView({ transactions, walletTransfers, recurringRules, customCa
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
 							"aria-label": t.monthlySummary,
-							value: reportMonth || currentYearMonth,
+							value: activeReportYM,
 							onChange: (e) => {
 								onChangeReportMonth(e.target.value);
 								setPeriodMode("month");
@@ -17821,6 +21284,16 @@ function AnalyticsView({ transactions, walletTransfers, recurringRules, customCa
 						})
 					]
 				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CashflowSimulator, {
+				transactions,
+				walletTransfers,
+				recurringRules,
+				debts,
+				settings: {
+					...settings,
+					monthlyExpenseLimit: currentMonthEffectiveLimit
+				}
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4",
@@ -17881,9 +21354,15 @@ function AnalyticsView({ transactions, walletTransfers, recurringRules, customCa
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						className: "text-base font-bold text-slate-900 dark:text-slate-100",
 						children: t.categoryBreakdown
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 						className: "text-xs text-slate-500 dark:text-slate-400 mt-0.5",
-						children: periodMode === "month" ? formatMonthLabel(reportMonth || currentYearMonth, lang) : t.allPeriods
+						children: [
+							periodMode === "month" ? formatMonthLabel(activeReportYM, lang) : t.allPeriods,
+							" ",
+							"·",
+							" ",
+							lang === "fr" ? "Survolez ou touchez un segment pour le détail" : "Hover or tap a slice for detailed numbers"
+						]
 					})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "inline-grid grid-cols-2 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl self-start sm:self-auto",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -17917,116 +21396,424 @@ function AnalyticsView({ transactions, walletTransfers, recurringRules, customCa
 				className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 					className: "lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 flex flex-col justify-between",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-							className: "text-base font-bold text-slate-900 dark:text-slate-100",
-							children: t.cashflow6Months
-						}), activeMonthInfo && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-							className: "mt-0.5 text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums",
-							children: [
-								formatMonthLabel(activeMonthInfo.ym, lang),
-								" ·",
-								" ",
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-[#0F3D91] dark:text-blue-400 font-semibold",
-									children: formatFCFA(activeMonthInfo.income, lang, "+", masked)
-								}),
-								" ",
-								"/",
-								" ",
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-orange-600 dark:text-orange-400 font-semibold",
-									children: formatFCFA(activeMonthInfo.expense, lang, "-", masked)
-								})
-							]
-						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-300",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "inline-flex items-center gap-1.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-3 h-3 rounded-xs bg-[#1D4ED8]" }), t.totalIncome]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "inline-flex items-center gap-1.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-3 h-3 rounded-xs bg-orange-500" }), t.totalExpenses]
-							})]
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "grid grid-cols-6 gap-2 sm:gap-3 items-end h-52 pt-4",
-						children: last6Months.map((item) => {
-							const incHeight = Math.round(item.income / maxMonthlyValue * 100);
-							const expHeight = Math.round(item.expense / maxMonthlyValue * 100);
-							const isSelected = activeMonthInfo?.ym === item.ym;
-							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onMouseEnter: () => setHoveredMonth(item.ym),
-								onFocus: () => setHoveredMonth(item.ym),
-								onClick: () => setHoveredMonth(item.ym),
-								className: `h-full flex flex-col items-center justify-end gap-2 rounded-xl px-1 py-2 transition-colors ${isSelected ? "bg-slate-100/80 dark:bg-slate-800" : "hover:bg-slate-50/80 dark:hover:bg-slate-800/50"}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "w-full flex-1 flex items-end justify-center gap-1 sm:gap-1.5",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "w-3 sm:w-4 h-full flex flex-col justify-end",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "w-full rounded-t-md bg-[#1D4ED8] transition-all duration-300",
-											style: { height: `${item.income > 0 ? Math.max(incHeight, 6) : 2}%` }
-										})
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "w-3 sm:w-4 h-full flex flex-col justify-end",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "w-full rounded-t-md bg-orange-500 transition-all duration-300",
-											style: { height: `${item.expense > 0 ? Math.max(expHeight, 6) : 2}%` }
-										})
-									})]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "text-center",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: `block text-[11px] sm:text-xs font-semibold ${isSelected ? "text-[#0F3D91] dark:text-blue-400" : "text-slate-500 dark:text-slate-400"}`,
-										children: formatShortMonth(item.ym, lang)
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "hidden sm:block text-[10px] font-mono tabular-nums text-slate-400 dark:text-slate-500",
-										children: formatShortFCFA(item.income - item.expense, lang, masked)
-									})]
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+								className: "text-base font-bold text-slate-900 dark:text-slate-100",
+								children: t.cashflow6Months
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-0.5 text-xs text-slate-500 dark:text-slate-400",
+								children: lang === "fr" ? "Survolez ou touchez un mois pour voir le bilan détaillé" : "Hover or tap a month for detailed breakdown"
+							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-300",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-3 h-3 rounded-xs bg-[#1D4ED8]" }), t.totalIncome]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-3 h-3 rounded-xs bg-orange-500" }), t.totalExpenses]
 								})]
-							}, item.ym);
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "grid grid-cols-6 gap-2 sm:gap-3 items-end h-56 pt-6",
+							onMouseLeave: () => setHoveredMonth(null),
+							children: last6Months.map((item, idx) => {
+								const incHeight = Math.round(item.income / maxMonthlyValue * 100);
+								const expHeight = Math.round(item.expense / maxMonthlyValue * 100);
+								const isSelected = activeMonthInfo?.ym === item.ym;
+								const showTooltip = hoveredMonth === item.ym;
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "relative h-full flex flex-col justify-end",
+									children: [showTooltip && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										role: "tooltip",
+										className: `pointer-events-none absolute -top-2 ${idx <= 1 ? "left-0" : idx >= 4 ? "right-0" : "left-1/2 -translate-x-1/2"} -translate-y-full z-30 w-60 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white shadow-xl border border-slate-700/80 p-3.5 text-xs text-left animate-fade-in`,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center justify-between gap-2 pb-1.5 border-b border-slate-700/80",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "font-bold text-white truncate",
+												children: formatMonthLabel(item.ym, lang)
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "font-mono tabular-nums text-[11px] text-slate-300 shrink-0",
+												children: [
+													item.txCount,
+													" ",
+													lang === "fr" ? "op." : "tx"
+												]
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "mt-2 space-y-1.5 font-mono tabular-nums",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center justify-between gap-2",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+														className: "font-sans text-slate-300 inline-flex items-center gap-1.5",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-2 h-2 rounded-xs bg-blue-400" }), t.totalIncome]
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-bold text-blue-300",
+														children: formatFCFA(item.income, lang, "+", masked)
+													})]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center justify-between gap-2",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+														className: "font-sans text-slate-300 inline-flex items-center gap-1.5",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-2 h-2 rounded-xs bg-orange-400" }), t.totalExpenses]
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-bold text-orange-300",
+														children: formatFCFA(item.expense, lang, "-", masked)
+													})]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "pt-1.5 border-t border-slate-700/80 flex items-center justify-between gap-2",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-sans text-slate-300",
+														children: lang === "fr" ? "Épargne nette" : "Net savings"
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: `font-extrabold ${item.net >= 0 ? "text-emerald-400" : "text-orange-400"}`,
+														children: formatFCFA(Math.abs(item.net), lang, item.net > 0 ? "+" : item.net < 0 ? "-" : void 0, masked)
+													})]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center justify-between gap-2 text-[11px] text-slate-300",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-sans",
+														children: lang === "fr" ? "Taux d'épargne" : "Savings rate"
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-bold text-white",
+														children: item.savingsRate !== null ? `${item.savingsRate}%` : "—"
+													})]
+												}),
+												item.expenseDeltaPct !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center justify-between gap-2 text-[11px]",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-sans text-slate-400",
+														children: lang === "fr" ? "Dépenses vs M-1" : "Expenses vs prev."
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+														className: `font-bold ${item.expenseDeltaPct > 0 ? "text-orange-400" : "text-emerald-400"}`,
+														children: [
+															item.expenseDeltaPct > 0 ? "+" : "",
+															item.expenseDeltaPct,
+															"%"
+														]
+													})]
+												}),
+												item.budgetLimit > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center justify-between gap-2 text-[11px]",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-sans text-slate-400",
+														children: lang === "fr" ? "Plafond mensuel" : "Monthly budget"
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+														className: `font-bold ${item.expense > item.budgetLimit ? "text-orange-400" : "text-emerald-400"}`,
+														children: [Math.round(item.expense / item.budgetLimit * 100), "%"]
+													})]
+												}),
+												item.topCategoryLabel && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "pt-1 border-t border-slate-700/80 flex items-center justify-between gap-2 text-[11px] text-slate-300",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+														className: "font-sans truncate",
+														children: [
+															lang === "fr" ? "1er poste :" : "Top:",
+															" ",
+															item.topCategoryLabel
+														]
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-semibold text-white shrink-0",
+														children: formatShortFCFA(item.topCategoryAmount, lang, masked)
+													})]
+												})
+											]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onMouseEnter: () => setHoveredMonth(item.ym),
+										onFocus: () => setHoveredMonth(item.ym),
+										onBlur: () => setHoveredMonth(null),
+										onClick: () => setSelectedMonth(item.ym),
+										className: `h-full w-full flex flex-col items-center justify-end gap-2 rounded-xl px-1 py-2 transition-colors ${isSelected ? "bg-slate-100/90 dark:bg-slate-800" : "hover:bg-slate-50/80 dark:hover:bg-slate-800/50"}`,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "w-full flex-1 flex items-end justify-center gap-1 sm:gap-1.5",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "w-3 sm:w-4 h-full flex flex-col justify-end",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+													className: `w-full rounded-t-md bg-[#1D4ED8] transition-all duration-300 ${isSelected ? "opacity-100" : "opacity-85"}`,
+													style: { height: `${item.income > 0 ? Math.max(incHeight, 6) : 2}%` }
+												})
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "w-3 sm:w-4 h-full flex flex-col justify-end",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+													className: `w-full rounded-t-md bg-orange-500 transition-all duration-300 ${isSelected ? "opacity-100" : "opacity-85"}`,
+													style: { height: `${item.expense > 0 ? Math.max(expHeight, 6) : 2}%` }
+												})
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "text-center",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: `block text-[11px] sm:text-xs font-semibold ${isSelected ? "text-[#0F3D91] dark:text-blue-400" : "text-slate-500 dark:text-slate-400"}`,
+												children: formatShortMonth(item.ym, lang)
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "hidden sm:block text-[10px] font-mono tabular-nums text-slate-400 dark:text-slate-500",
+												children: formatShortFCFA(item.net, lang, masked)
+											})]
+										})]
+									})]
+								}, item.ym);
+							})
+						}),
+						activeMonthInfo && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-slate-500 dark:text-slate-400 block",
+										children: formatMonthLabel(activeMonthInfo.ym, lang)
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "mt-0.5 font-bold font-mono tabular-nums text-[#0F3D91] dark:text-blue-400 block",
+										children: formatFCFA(activeMonthInfo.income, lang, "+", masked)
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "text-[11px] text-slate-400 dark:text-slate-500 font-mono tabular-nums",
+										children: [
+											activeMonthInfo.incomeCount,
+											" ",
+											lang === "fr" ? "entrées" : "inflows"
+										]
+									})
+								] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-slate-500 dark:text-slate-400 block",
+										children: t.totalExpenses
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "mt-0.5 font-bold font-mono tabular-nums text-orange-600 dark:text-orange-400 block",
+										children: formatFCFA(activeMonthInfo.expense, lang, "-", masked)
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "text-[11px] text-slate-400 dark:text-slate-500 font-mono tabular-nums",
+										children: [
+											activeMonthInfo.expenseCount,
+											" ",
+											lang === "fr" ? "sorties" : "outflows",
+											activeMonthInfo.expenseDeltaPct !== null ? ` · ${activeMonthInfo.expenseDeltaPct > 0 ? "+" : ""}${activeMonthInfo.expenseDeltaPct}%` : ""
+										]
+									})
+								] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-slate-500 dark:text-slate-400 block",
+										children: lang === "fr" ? "Solde net" : "Net balance"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: `mt-0.5 font-bold font-mono tabular-nums block ${activeMonthInfo.net >= 0 ? "text-emerald-700 dark:text-emerald-400" : "text-orange-600 dark:text-orange-400"}`,
+										children: formatFCFA(Math.abs(activeMonthInfo.net), lang, activeMonthInfo.net > 0 ? "+" : activeMonthInfo.net < 0 ? "-" : void 0, masked)
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "text-[11px] text-slate-400 dark:text-slate-500 font-mono tabular-nums",
+										children: [
+											lang === "fr" ? "Épargne" : "Saved",
+											":",
+											" ",
+											activeMonthInfo.savingsRate !== null ? `${activeMonthInfo.savingsRate}%` : "—"
+										]
+									})
+								] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-slate-500 dark:text-slate-400 block",
+										children: lang === "fr" ? "Poste principal" : "Top category"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "mt-0.5 font-bold text-slate-900 dark:text-slate-100 block truncate",
+										children: activeMonthInfo.topCategoryLabel ?? "—"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-[11px] text-slate-400 dark:text-slate-500 font-mono tabular-nums",
+										children: activeMonthInfo.topCategoryAmount > 0 ? formatShortFCFA(activeMonthInfo.topCategoryAmount, lang, masked) : "0 FCFA"
+									})
+								] })
+							]
 						})
-					})]
+					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 					className: "lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 flex flex-col justify-between",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "mb-4",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-							className: "text-base font-bold text-slate-900 dark:text-slate-100",
-							children: t.walletBreakdown
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs text-slate-500 dark:text-slate-400 mt-0.5",
-							children: t.allTimeBalance
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "space-y-4",
-						children: PAYMENT_METHODS.map((pm) => {
-							const bal = walletBalances[pm.id];
-							const pct = bal > 0 ? Math.min(100, Math.round(bal / positiveWalletsTotal * 100)) : 0;
-							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between gap-2 text-xs sm:text-sm",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "font-semibold text-slate-800 dark:text-slate-200",
-									children: lang === "fr" ? pm.labelFr : pm.labelEn
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mb-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+								className: "text-base font-bold text-slate-900 dark:text-slate-100",
+								children: t.walletBreakdown
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "text-xs text-slate-500 dark:text-slate-400 mt-0.5",
+								children: [
+									t.allTimeBalance,
+									" ·",
+									" ",
+									lang === "fr" ? "Survolez ou touchez un compte" : "Hover or tap a wallet"
+								]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "space-y-2.5",
+							onMouseLeave: () => setHoveredWallet(null),
+							children: walletStats.map((w) => {
+								const isActive = activeWalletId === w.id;
+								const showTooltip = hoveredWallet === w.id;
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "relative",
+									children: [showTooltip && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										role: "tooltip",
+										className: "pointer-events-none absolute -top-2 right-0 -translate-y-full z-30 w-64 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white shadow-xl border border-slate-700/80 p-3.5 text-xs animate-fade-in",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center justify-between gap-2 pb-1.5 border-b border-slate-700/80",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "font-bold inline-flex items-center gap-2 truncate",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "w-2.5 h-2.5 rounded-full shrink-0",
+													style: { backgroundColor: w.color }
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "truncate",
+													children: w.label
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "font-mono tabular-nums font-bold text-blue-300 shrink-0",
+												children: [w.sharePct.toFixed(1), "%"]
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "mt-2 space-y-1 font-mono tabular-nums text-[11px]",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center justify-between gap-2",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-sans text-slate-400",
+														children: lang === "fr" ? "Solde initial" : "Opening balance"
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "text-slate-200",
+														children: formatFCFA(w.openingBalance, lang, void 0, masked)
+													})]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center justify-between gap-2",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-sans text-slate-300",
+														children: lang === "fr" ? "Total entrées" : "Total inflows"
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "text-blue-300 font-semibold",
+														children: formatFCFA(w.inflows, lang, "+", masked)
+													})]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center justify-between gap-2",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-sans text-slate-300",
+														children: lang === "fr" ? "Total sorties" : "Total outflows"
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "text-orange-300 font-semibold",
+														children: formatFCFA(w.outflows, lang, "-", masked)
+													})]
+												}),
+												w.netTransfers !== 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center justify-between gap-2",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-sans text-slate-300",
+														children: lang === "fr" ? "Transferts nets" : "Net transfers"
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: w.netTransfers > 0 ? "text-emerald-400 font-semibold" : "text-orange-300 font-semibold",
+														children: formatFCFA(Math.abs(w.netTransfers), lang, w.netTransfers > 0 ? "+" : "-", masked)
+													})]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "pt-1.5 border-t border-slate-700/80 flex items-center justify-between gap-2",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-sans text-slate-300",
+														children: lang === "fr" ? "Volume" : "Activity"
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+														className: "text-white font-semibold",
+														children: [
+															w.txCount,
+															" ",
+															lang === "fr" ? w.txCount > 1 ? "opérations" : "opération" : w.txCount > 1 ? "transactions" : "transaction"
+														]
+													})]
+												})
+											]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onMouseEnter: () => setHoveredWallet(w.id),
+										onFocus: () => setHoveredWallet(w.id),
+										onBlur: () => setHoveredWallet(null),
+										onClick: () => setSelectedWallet((prev) => prev === w.id ? null : w.id),
+										className: `w-full text-left rounded-xl px-3 py-2.5 transition-colors border ${isActive ? "bg-slate-100/90 dark:bg-slate-800 border-slate-200 dark:border-slate-700" : "border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/60"}`,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center justify-between gap-2 text-xs sm:text-sm",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2 min-w-0",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "w-2.5 h-2.5 rounded-full shrink-0",
+													style: { backgroundColor: w.color }
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "truncate",
+													children: w.label
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "text-right shrink-0",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: `font-bold font-mono tabular-nums ${w.balance < 0 ? "text-orange-600 dark:text-orange-400" : "text-slate-900 dark:text-slate-100"}`,
+													children: formatFCFA(w.balance, lang, void 0, masked)
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "ml-1.5 text-[11px] font-mono tabular-nums text-slate-400 dark:text-slate-500",
+													children: [w.sharePct.toFixed(0), "%"]
+												})]
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "mt-1.5 h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "h-full rounded-full transition-all duration-300",
+												style: {
+													width: `${Math.max(w.sharePct, w.balance > 0 ? 4 : 0)}%`,
+													backgroundColor: w.color
+												}
+											})
+										})]
+									})]
+								}, w.id);
+							})
+						}),
+						activeWalletStat && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 grid grid-cols-3 gap-2 text-xs animate-fade-in",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[11px] text-slate-500 dark:text-slate-400 block",
+									children: lang === "fr" ? "Entrées" : "Inflows"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: `font-bold font-mono tabular-nums ${bal < 0 ? "text-orange-600 dark:text-orange-400" : "text-slate-900 dark:text-slate-100"}`,
-									children: formatFCFA(bal, lang, void 0, masked)
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "mt-1.5 h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "h-full rounded-full transition-all duration-300",
-									style: {
-										width: `${Math.max(pct, bal > 0 ? 4 : 0)}%`,
-										backgroundColor: pm.color
-									}
-								})
-							})] }, pm.id);
+									className: "font-bold font-mono tabular-nums text-[#0F3D91] dark:text-blue-400",
+									children: formatShortFCFA(activeWalletStat.inflows, lang, masked)
+								})] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[11px] text-slate-500 dark:text-slate-400 block",
+									children: lang === "fr" ? "Sorties" : "Outflows"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "font-bold font-mono tabular-nums text-orange-600 dark:text-orange-400",
+									children: formatShortFCFA(activeWalletStat.outflows, lang, masked)
+								})] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[11px] text-slate-500 dark:text-slate-400 block",
+									children: lang === "fr" ? "Opérations" : "Entries"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100",
+									children: [
+										activeWalletStat.txCount,
+										" (",
+										activeWalletStat.sharePct.toFixed(1),
+										"%)"
+									]
+								})] })
+							]
 						})
-					})]
+					]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
@@ -18111,7 +21898,7 @@ function AnalyticsView({ transactions, walletTransfers, recurringRules, customCa
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "mt-0.5 text-[11px] text-slate-500 dark:text-slate-400",
-										children: settings.monthlyExpenseLimit > 0 ? lang === "fr" ? "Basé sur votre plafond mensuel" : "Based on monthly limit" : lang === "fr" ? "Basé sur vos revenus du mois" : "Based on monthly income"
+										children: currentMonthEffectiveLimit > 0 ? lang === "fr" ? "Basé sur votre plafond mensuel" : "Based on monthly limit" : lang === "fr" ? "Basé sur vos revenus du mois" : "Based on monthly income"
 									})
 								]
 							})
@@ -18172,6 +21959,110 @@ function AnalyticsView({ transactions, walletTransfers, recurringRules, customCa
 			})
 		]
 	});
+}
+// src/utils/cryptoBackup.ts
+var ENCRYPTED_FORMAT = "mybudget-encrypted-v1";
+var PBKDF2_ITERATIONS = 15e4;
+function bytesToBase64(bytes) {
+	let binary = "";
+	const chunkSize = 32768;
+	for (let i = 0; i < bytes.length; i += chunkSize) binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+	return btoa(binary);
+}
+function base64ToBytes(b64) {
+	const binary = atob(b64);
+	const bytes = new Uint8Array(binary.length);
+	for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+	return bytes;
+}
+async function deriveAesKey(password, salt, iterations) {
+	if (typeof crypto === "undefined" || !crypto.subtle) throw new Error("Web Crypto API unavailable");
+	const encoder = new TextEncoder();
+	const baseKey = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveKey"]);
+	return crypto.subtle.deriveKey({
+		name: "PBKDF2",
+		salt: salt.buffer,
+		iterations,
+		hash: "SHA-256"
+	}, baseKey, {
+		name: "AES-GCM",
+		length: 256
+	}, false, ["encrypt", "decrypt"]);
+}
+async function encryptBackupWithPassword(snapshot, password) {
+	const trimmed = password.trim();
+	if (trimmed.length < 4) throw new Error("Password too short");
+	const safeSettings = {
+		...snapshot.settings,
+		pinHash: null
+	};
+	const plainPayload = JSON.stringify({
+		app: "MyBudget",
+		version: 3,
+		exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
+		...snapshot,
+		settings: safeSettings
+	});
+	const salt = crypto.getRandomValues(/* @__PURE__ */ new Uint8Array(16));
+	const iv = crypto.getRandomValues(/* @__PURE__ */ new Uint8Array(12));
+	const key = await deriveAesKey(trimmed, salt, PBKDF2_ITERATIONS);
+	const encoded = new TextEncoder().encode(plainPayload);
+	const encryptedBuffer = await crypto.subtle.encrypt({
+		name: "AES-GCM",
+		iv: iv.buffer
+	}, key, encoded);
+	const envelope = {
+		app: "MyBudget",
+		format: ENCRYPTED_FORMAT,
+		alg: "AES-256-GCM",
+		kdf: "PBKDF2-SHA256",
+		iterations: PBKDF2_ITERATIONS,
+		salt: bytesToBase64(salt),
+		iv: bytesToBase64(iv),
+		ciphertext: bytesToBase64(new Uint8Array(encryptedBuffer)),
+		exportedAt: (/* @__PURE__ */ new Date()).toISOString()
+	};
+	return JSON.stringify(envelope, null, 2);
+}
+function isEncryptedBackupPayload(text) {
+	try {
+		const parsed = JSON.parse(text);
+		return Boolean(parsed) && parsed.format === ENCRYPTED_FORMAT && typeof parsed.salt === "string" && typeof parsed.iv === "string" && typeof parsed.ciphertext === "string";
+	} catch {
+		return false;
+	}
+}
+async function decryptBackupWithPassword(encryptedText, password) {
+	const parsed = JSON.parse(encryptedText);
+	if (parsed.format !== ENCRYPTED_FORMAT || !parsed.salt || !parsed.iv || !parsed.ciphertext) throw new Error("INVALID_FORMAT");
+	const salt = base64ToBytes(parsed.salt);
+	const iv = base64ToBytes(parsed.iv);
+	const ciphertext = base64ToBytes(parsed.ciphertext);
+	const iterations = typeof parsed.iterations === "number" && parsed.iterations >= 1e4 ? parsed.iterations : PBKDF2_ITERATIONS;
+	const key = await deriveAesKey(password.trim(), salt, iterations);
+	let decryptedBuffer;
+	try {
+		decryptedBuffer = await crypto.subtle.decrypt({
+			name: "AES-GCM",
+			iv: iv.buffer
+		}, key, ciphertext.buffer);
+	} catch {
+		throw new Error("WRONG_PASSWORD");
+	}
+	const imported = parseImportedBackupJSON(new TextDecoder().decode(decryptedBuffer));
+	if (!imported) throw new Error("INVALID_PAYLOAD");
+	return imported;
+}
+function downloadEncryptedBackupFile(encryptedJson) {
+	const blob = new Blob([encryptedJson], { type: "application/json" });
+	const url = URL.createObjectURL(blob);
+	const link = document.createElement("a");
+	link.href = url;
+	link.download = `mybudget-vault-${toISODate(/* @__PURE__ */ new Date())}.mybudget.json`;
+	document.body.appendChild(link);
+	link.click();
+	document.body.removeChild(link);
+	URL.revokeObjectURL(url);
 }
 // src/hooks/usePWAInstall.ts
 function usePWAInstall() {
@@ -18366,7 +22257,7 @@ function InstallGuideModal({ labels, onClose }) {
 	});
 }
 // src/components/SettingsView.tsx
-function SettingsView({ snapshot, localAIModel, onRetrainLocalAI, onImportLocalAI, onChangeLanguage, onChangeTheme, onTogglePrivacy, onOpenPinSetup, onDisablePin, onLockNow, onUpdateMonthlyLimit, onAddCustomCategory, onDeleteCustomCategory, onAddQuickPreset, onDeleteQuickPreset, onImportBackup, onExportPdf, onRequestResetAll, onLoadSampleData, onNotify }) {
+function SettingsView({ snapshot, localAIModel, onRetrainLocalAI, onImportLocalAI, onChangeLanguage, onChangeTheme, onTogglePrivacy, onOpenPinSetup, onDisablePin, onLockNow, onChangeAutoLockMinutes, onOpenSmartImport, onUpdateMonthlyLimit, onAddCustomCategory, onDeleteCustomCategory, onAddQuickPreset, onDeleteQuickPreset, onImportBackup, onExportPdf, onRequestResetAll, onLoadSampleData, onNotify }) {
 	const { transactions, settings, customCategories, quickPresets } = snapshot;
 	const lang = settings.language;
 	const t = TRANSLATIONS[lang];
@@ -18418,16 +22309,68 @@ function SettingsView({ snapshot, localAIModel, onRetrainLocalAI, onImportLocalA
 		setPresetTitle("");
 		setPresetAmount("");
 	};
+	const [vaultPassword, setVaultPassword] = (0, import_react.useState)("");
+	const [vaultConfirm, setVaultConfirm] = (0, import_react.useState)("");
+	const [vaultBusy, setVaultBusy] = (0, import_react.useState)(false);
+	const [pendingEncryptedText, setPendingEncryptedText] = (0, import_react.useState)(null);
+	const [unlockPassword, setUnlockPassword] = (0, import_react.useState)("");
+	const [unlockError, setUnlockError] = (0, import_react.useState)(null);
+	const handleExportEncrypted = async (e) => {
+		e.preventDefault();
+		if (vaultPassword.trim().length < 4) {
+			onNotify(lang === "fr" ? "Choisissez un mot de passe d’au moins 4 caractères." : "Choose a password of at least 4 characters.");
+			return;
+		}
+		if (vaultPassword !== vaultConfirm) {
+			onNotify(lang === "fr" ? "Les deux mots de passe ne correspondent pas." : "The two passwords do not match.");
+			return;
+		}
+		setVaultBusy(true);
+		try {
+			downloadEncryptedBackupFile(await encryptBackupWithPassword(snapshot, vaultPassword));
+			setVaultPassword("");
+			setVaultConfirm("");
+			onNotify(lang === "fr" ? "Sauvegarde chiffrée AES-256 téléchargée (.mybudget.json)." : "AES-256 encrypted backup downloaded (.mybudget.json).");
+		} catch {
+			onNotify(lang === "fr" ? "Impossible de chiffrer la sauvegarde sur ce navigateur." : "Unable to encrypt backup in this browser.");
+		} finally {
+			setVaultBusy(false);
+		}
+	};
+	const handleUnlockEncryptedBackup = async (e) => {
+		e.preventDefault();
+		if (!pendingEncryptedText || !unlockPassword.trim()) return;
+		setVaultBusy(true);
+		setUnlockError(null);
+		try {
+			onImportBackup(await decryptBackupWithPassword(pendingEncryptedText, unlockPassword));
+			setPendingEncryptedText(null);
+			setUnlockPassword("");
+			onNotify(lang === "fr" ? "Sauvegarde chiffrée déverrouillée et restaurée." : "Encrypted backup unlocked and restored.");
+		} catch (err) {
+			const code = err instanceof Error ? err.message : "";
+			setUnlockError(code === "WRONG_PASSWORD" ? lang === "fr" ? "Mot de passe incorrect. Veuillez réessayer." : "Incorrect password. Please try again." : t.importError);
+		} finally {
+			setVaultBusy(false);
+		}
+	};
 	const handleFileChange = (e) => {
 		const file = e.target.files?.[0];
 		if (!file) return;
 		const reader = new FileReader();
 		reader.onload = () => {
-			const imported = parseImportedBackupJSON(typeof reader.result === "string" ? reader.result : "");
-			if (!imported) onNotify(t.importError);
-			else {
-				onImportBackup(imported);
-				onNotify(t.importSuccess);
+			const content = typeof reader.result === "string" ? reader.result : "";
+			if (isEncryptedBackupPayload(content)) {
+				setPendingEncryptedText(content);
+				setUnlockPassword("");
+				setUnlockError(null);
+			} else {
+				const imported = parseImportedBackupJSON(content);
+				if (!imported) onNotify(t.importError);
+				else {
+					onImportBackup(imported);
+					onNotify(t.importSuccess);
+				}
 			}
 			if (fileInputRef.current) fileInputRef.current.value = "";
 		};
@@ -18583,6 +22526,37 @@ function SettingsView({ snapshot, localAIModel, onRetrainLocalAI, onImportLocalA
 								onClick: onTogglePrivacy,
 								className: "min-h-[40px] px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100 inline-flex items-center gap-2 whitespace-nowrap",
 								children: [settings.privacyMode ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EyeOff, { className: "w-4 h-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: settings.privacyMode ? t.privacyShow : t.privacyHide })]
+							})]
+						}),
+						settings.pinHash && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								htmlFor: "autolock-select",
+								className: "text-xs font-semibold text-slate-700 dark:text-slate-300",
+								children: lang === "fr" ? "Verrouillage auto (inactivité)" : "Auto-lock after inactivity"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+								id: "autolock-select",
+								value: settings.autoLockMinutes,
+								onChange: (e) => onChangeAutoLockMinutes(Number(e.target.value) || 0),
+								className: "h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+										value: 0,
+										children: lang === "fr" ? "Désactivé" : "Off"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+										value: 2,
+										children: "2 min"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+										value: 5,
+										children: "5 min"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+										value: 15,
+										children: "15 min"
+									})
+								]
 							})]
 						})
 					]
@@ -19092,9 +23066,105 @@ function SettingsView({ snapshot, localAIModel, onRetrainLocalAI, onImportLocalA
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
+									onClick: onOpenSmartImport,
+									className: "min-h-[48px] px-4 py-2.5 rounded-xl border border-orange-300 dark:border-orange-800 bg-orange-50/70 dark:bg-orange-950/40 hover:bg-orange-100 dark:hover:bg-orange-900/40 text-sm font-bold text-orange-800 dark:text-orange-300 flex items-center justify-center gap-2 transition-colors whitespace-nowrap",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Import SMS / CSV" : "SMS / CSV Import" })]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
 									onClick: onLoadSampleData,
 									className: "min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-2 transition-colors whitespace-nowrap",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4 text-slate-500" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.loadSampleBtn })]
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-5 pt-5 border-t border-slate-100 dark:border-slate-800 space-y-4",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-start gap-2.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shield, { className: "w-4 h-4 text-[#0F3D91] dark:text-blue-400 mt-0.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+										className: "text-sm font-bold text-slate-900 dark:text-slate-100",
+										children: lang === "fr" ? "Sauvegarde chiffrée par mot de passe (AES-256 local)" : "Password-Encrypted Backup (Local AES-256)"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs text-slate-500 dark:text-slate-400 mt-0.5",
+										children: lang === "fr" ? "Chiffrez vos finances avant de les envoyer sur WhatsApp, Drive ou par e-mail. Pour restaurer un fichier chiffré, utilisez le bouton Importer JSON ci-dessus." : "Encrypt your backup before saving it to Drive, WhatsApp, or email. Use the Import JSON button above to unlock and restore an encrypted file."
+									})] })]
+								}),
+								pendingEncryptedText && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+									onSubmit: handleUnlockEncryptedBackup,
+									className: "rounded-2xl border border-blue-200 dark:border-blue-800 bg-blue-50/60 dark:bg-blue-950/40 p-4 space-y-3",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs font-bold text-[#0F3D91] dark:text-blue-300",
+											children: lang === "fr" ? "Fichier chiffré détecté — saisissez le mot de passe pour restaurer :" : "Encrypted vault detected — enter password to restore:"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex flex-col sm:flex-row gap-2.5",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "password",
+													required: true,
+													value: unlockPassword,
+													onChange: (e) => setUnlockPassword(e.target.value),
+													placeholder: lang === "fr" ? "Mot de passe du coffre…" : "Vault password…",
+													className: "flex-1 min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "submit",
+													disabled: vaultBusy,
+													className: "min-h-[44px] px-4 rounded-xl bg-[#0F3D91] hover:bg-[#1D4ED8] text-white text-sm font-bold whitespace-nowrap disabled:opacity-60",
+													children: lang === "fr" ? "Déverrouiller & Restaurer" : "Unlock & Restore"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => {
+														setPendingEncryptedText(null);
+														setUnlockPassword("");
+														setUnlockError(null);
+													},
+													className: "min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap",
+													children: t.cancelBtn
+												})
+											]
+										}),
+										unlockError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs font-semibold text-red-600 dark:text-red-400",
+											children: unlockError
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+									onSubmit: handleExportEncrypted,
+									className: "grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+											children: lang === "fr" ? "Mot de passe (min. 4 car.)" : "Password (min. 4 chars)"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "password",
+											value: vaultPassword,
+											onChange: (e) => setVaultPassword(e.target.value),
+											placeholder: "••••••••",
+											className: "w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm text-slate-900 dark:text-white"
+										})] }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1",
+											children: lang === "fr" ? "Confirmer le mot de passe" : "Confirm password"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "password",
+											value: vaultConfirm,
+											onChange: (e) => setVaultConfirm(e.target.value),
+											placeholder: "••••••••",
+											className: "w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm text-slate-900 dark:text-white"
+										})] }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "submit",
+											disabled: vaultBusy || vaultPassword.length < 4,
+											className: "min-h-[44px] px-4 rounded-xl bg-[#0F3D91] hover:bg-[#1D4ED8] disabled:opacity-50 text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 whitespace-nowrap",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Exporter chiffré (AES-256)" : "Export Encrypted (AES-256)" })]
+										})
+									]
 								})
 							]
 						}),
@@ -19158,7 +23228,7 @@ async function compressImageToBase64(file) {
 		reader.readAsDataURL(file);
 	});
 }
-function TransactionModal({ open, lang, initialType, editingTransaction, initialDraft = null, customCategories, localAIModel, autoTriggerScan = false, onClose, onSave, onRequestDelete, onNotify }) {
+function TransactionModal({ open, lang, initialType, editingTransaction, initialDraft = null, initialProjectId = "", projects, customCategories, localAIModel, autoTriggerScan = false, onClose, onSave, onRequestDelete, onNotify }) {
 	const t = TRANSLATIONS[lang];
 	const allCategories = (0, import_react.useMemo)(() => getAllCategories(customCategories), [customCategories]);
 	const [type, setType] = (0, import_react.useState)(initialType);
@@ -19167,14 +23237,20 @@ function TransactionModal({ open, lang, initialType, editingTransaction, initial
 	const [category, setCategory] = (0, import_react.useState)(initialType === "income" ? "salary" : "food");
 	const [date, setDate] = (0, import_react.useState)(toISODate(/* @__PURE__ */ new Date()));
 	const [paymentMethod, setPaymentMethod] = (0, import_react.useState)("mobile_money");
+	const [projectId, setProjectId] = (0, import_react.useState)("");
 	const [note, setNote] = (0, import_react.useState)("");
 	const [error, setError] = (0, import_react.useState)(null);
 	const [scanning, setScanning] = (0, import_react.useState)(false);
+	const [inputCurrency, setInputCurrency] = (0, import_react.useState)("FCFA");
+	const [foreignAmount, setForeignAmount] = (0, import_react.useState)("");
+	const [usdRate, setUsdRate] = (0, import_react.useState)(610);
 	const fileInputRef = (0, import_react.useRef)(null);
 	(0, import_react.useEffect)(() => {
 		if (!open) return;
 		setError(null);
 		setScanning(false);
+		setInputCurrency("FCFA");
+		setForeignAmount("");
 		if (editingTransaction) {
 			setType(editingTransaction.type);
 			setAmountInput(String(editingTransaction.amount));
@@ -19182,6 +23258,7 @@ function TransactionModal({ open, lang, initialType, editingTransaction, initial
 			setCategory(editingTransaction.category);
 			setDate(editingTransaction.date);
 			setPaymentMethod(editingTransaction.paymentMethod);
+			setProjectId(editingTransaction.projectId ?? "");
 			setNote(editingTransaction.note ?? "");
 		} else if (initialDraft) {
 			setType(initialDraft.type);
@@ -19190,6 +23267,7 @@ function TransactionModal({ open, lang, initialType, editingTransaction, initial
 			setCategory(initialDraft.category);
 			setDate(initialDraft.date);
 			setPaymentMethod(initialDraft.paymentMethod);
+			setProjectId(initialProjectId || "");
 			setNote("");
 		} else {
 			setType(initialType);
@@ -19198,6 +23276,7 @@ function TransactionModal({ open, lang, initialType, editingTransaction, initial
 			setCategory(initialType === "income" ? "salary" : "food");
 			setDate(toISODate(/* @__PURE__ */ new Date()));
 			setPaymentMethod("mobile_money");
+			setProjectId(initialProjectId || "");
 			setNote("");
 			if (autoTriggerScan) window.setTimeout(() => fileInputRef.current?.click(), 180);
 		}
@@ -19205,6 +23284,7 @@ function TransactionModal({ open, lang, initialType, editingTransaction, initial
 		open,
 		editingTransaction,
 		initialDraft,
+		initialProjectId,
 		initialType,
 		autoTriggerScan
 	]);
@@ -19297,6 +23377,7 @@ function TransactionModal({ open, lang, initialType, editingTransaction, initial
 			category,
 			date: date || toISODate(/* @__PURE__ */ new Date()),
 			paymentMethod,
+			projectId: projectId || void 0,
 			note: note.trim() || void 0
 		}, editingTransaction?.id);
 	};
@@ -19363,10 +23444,70 @@ function TransactionModal({ open, lang, initialType, editingTransaction, initial
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-								htmlFor: "tx-amount",
-								className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5",
-								children: t.amountLabel
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2 mb-1.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									htmlFor: "tx-amount",
+									className: "block text-xs font-semibold text-slate-600 dark:text-slate-300",
+									children: t.amountLabel
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "inline-flex items-center gap-0.5 p-0.5 bg-slate-100 dark:bg-slate-800 rounded-lg",
+									children: [
+										"FCFA",
+										"EUR",
+										"USD"
+									].map((cur) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => {
+											setInputCurrency(cur);
+											if (cur === "FCFA") setForeignAmount("");
+											else if (parsedAmount > 0) setForeignAmount((parsedAmount / (cur === "EUR" ? 655.957 : usdRate)).toFixed(2));
+										},
+										className: `px-2 py-0.5 text-[11px] font-bold rounded-md transition-colors ${inputCurrency === cur ? "bg-[#0F3D91] text-white" : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"}`,
+										children: cur
+									}, cur))
+								})]
+							}),
+							inputCurrency !== "FCFA" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mb-2.5 p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/35 border border-blue-200/70 dark:border-blue-800/60 space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										type: "text",
+										inputMode: "decimal",
+										value: foreignAmount,
+										onChange: (e) => {
+											const val = e.target.value.replace(/[^0-9.,]/g, "");
+											setForeignAmount(val);
+											const num = parseFloat(val.replace(",", ".")) || 0;
+											setAmountInput(num > 0 ? String(Math.round(num * (inputCurrency === "EUR" ? 655.957 : usdRate))) : "");
+											setError(null);
+										},
+										placeholder: inputCurrency === "EUR" ? "Ex: 14.99 EUR" : "Ex: 25.00 USD",
+										className: "flex-1 h-10 px-3 text-sm font-bold font-mono tabular-nums bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-[#1D4ED8]"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "text-xs font-bold text-[#0F3D91] dark:text-blue-300 shrink-0",
+										children: [inputCurrency, " → FCFA"]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: inputCurrency === "EUR" ? "1 EUR = 655,957 FCFA (fixe)" : `1 USD = ${usdRate} FCFA` }), inputCurrency === "USD" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+										className: "inline-flex items-center gap-1.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Taux :" : "Rate:" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "number",
+											min: 100,
+											max: 2e3,
+											value: usdRate,
+											onChange: (e) => {
+												const r = Math.max(100, Number(e.target.value) || 610);
+												setUsdRate(r);
+												const num = parseFloat(foreignAmount.replace(",", ".")) || 0;
+												if (num > 0) setAmountInput(String(Math.round(num * r)));
+											},
+											className: "w-16 h-7 px-1.5 text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md"
+										})]
+									})]
+								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "relative",
@@ -19379,6 +23520,7 @@ function TransactionModal({ open, lang, initialType, editingTransaction, initial
 									onChange: (e) => {
 										const digits = e.target.value.replace(/\D/g, "").slice(0, 11);
 										setAmountInput(digits);
+										setInputCurrency("FCFA");
 										setError(null);
 									},
 									placeholder: t.amountPlaceholder,
@@ -19510,6 +23652,23 @@ function TransactionModal({ open, lang, initialType, editingTransaction, initial
 								}, pm.id))
 							})] })]
 						}),
+						projects.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+							htmlFor: "tx-project",
+							className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5",
+							children: lang === "fr" ? "Projet / Événement (optionnel)" : "Project / Event (optional)"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+							id: "tx-project",
+							value: projectId,
+							onChange: (e) => setProjectId(e.target.value),
+							className: "w-full h-11 px-3.5 text-sm font-medium text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#1D4ED8]",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+								value: "",
+								children: lang === "fr" ? "— Aucun projet —" : "— No project —"
+							}), projects.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+								value: p.id,
+								children: p.name
+							}, p.id))]
+						})] }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
 							htmlFor: "tx-note",
 							className: "block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5",
@@ -19552,6 +23711,420 @@ function TransactionModal({ open, lang, initialType, editingTransaction, initial
 							]
 						})
 					]
+				})
+			]
+		})
+	});
+}
+// src/components/SmartImportModal.tsx
+var SAMPLE_SMS_FR = `Wave : Vous avez payé 12 500 FCFA chez Auchan Plateau le 04/12/2026. Frais: 0 FCFA. Nouveau solde: 84 500 FCFA. Réf: WV94821
+
+Orange Money : Vous avez reçu 45 000 FCFA de Client Design le 05/12/2026. Réf: OM20418`;
+var SAMPLE_SMS_EN = `Wave: You paid 12,500 FCFA to Auchan Supermarket on 04/12/2026. Balance: 84,500 FCFA. Ref: WV94821
+
+MTN MoMo: You received 45,000 FCFA from Freelance Client on 05/12/2026. Ref: MTN20418`;
+function SmartImportModal({ open, lang, customCategories, localAIModel, onClose, onImportTransactions }) {
+	const [mode, setMode] = (0, import_react.useState)("sms");
+	const [smsText, setSmsText] = (0, import_react.useState)("");
+	const [csvDrafts, setCsvDrafts] = (0, import_react.useState)([]);
+	const [removedIds, setRemovedIds] = (0, import_react.useState)({});
+	const [categoryOverrides, setCategoryOverrides] = (0, import_react.useState)({});
+	const [csvFileName, setCsvFileName] = (0, import_react.useState)("");
+	const csvInputRef = (0, import_react.useRef)(null);
+	const allCategories = (0, import_react.useMemo)(() => getAllCategories(customCategories), [customCategories]);
+	const smsDrafts = (0, import_react.useMemo)(() => {
+		if (mode !== "sms" || !smsText.trim()) return [];
+		return parseMobileMoneySms(smsText, localAIModel);
+	}, [
+		mode,
+		smsText,
+		localAIModel
+	]);
+	const activeDrafts = (0, import_react.useMemo)(() => {
+		return (mode === "sms" ? smsDrafts : csvDrafts).filter((d) => !removedIds[d.id]).map((d) => ({
+			...d,
+			category: categoryOverrides[d.id] || d.category
+		}));
+	}, [
+		mode,
+		smsDrafts,
+		csvDrafts,
+		removedIds,
+		categoryOverrides
+	]);
+	if (!open) return null;
+	const handleCsvFileChange = (e) => {
+		const file = e.target.files?.[0];
+		if (!file) return;
+		setCsvFileName(file.name);
+		const reader = new FileReader();
+		reader.onload = () => {
+			const parsed = parseImportedCSV(typeof reader.result === "string" ? reader.result : "", localAIModel);
+			setCsvDrafts(parsed);
+			setRemovedIds({});
+			setCategoryOverrides({});
+		};
+		reader.readAsText(file);
+		if (csvInputRef.current) csvInputRef.current.value = "";
+	};
+	const handleConfirmImport = () => {
+		if (activeDrafts.length === 0) return;
+		onImportTransactions(activeDrafts.map((d) => ({
+			type: d.type,
+			amount: d.amount,
+			title: d.title,
+			category: d.category,
+			date: d.date,
+			paymentMethod: d.paymentMethod,
+			note: d.note
+		})));
+		setSmsText("");
+		setCsvDrafts([]);
+		setCsvFileName("");
+		setRemovedIds({});
+		setCategoryOverrides({});
+		onClose();
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs sm:p-4 animate-fade-in",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-labelledby": "smart-import-title",
+		onClick: onClose,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "w-full sm:max-w-2xl bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden animate-sheet-in",
+			onClick: (e) => e.stopPropagation(),
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "sm:hidden pt-3 pb-1 flex justify-center",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-10 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700" })
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center justify-between gap-3 px-5 sm:px-6 pt-3 pb-4 border-b border-slate-100 dark:border-slate-800",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+						id: "smart-import-title",
+						className: "text-lg font-bold text-slate-900 dark:text-slate-100",
+						children: lang === "fr" ? "Import intelligent SMS & CSV" : "Smart SMS & CSV Import"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-slate-500 dark:text-slate-400",
+						children: lang === "fr" ? "Extraction 100 % hors ligne (Wave, Orange Money, MTN, Moov & relevés CSV)" : "100% offline parsing (Wave, Orange Money, MTN, Moov & CSV files)"
+					})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onClose,
+						"aria-label": lang === "fr" ? "Fermer" : "Close",
+						className: "min-h-[44px] min-w-[44px] -mr-2 flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-5 h-5" })
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "overflow-y-auto px-5 sm:px-6 py-5 space-y-5",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => setMode("sms"),
+								className: `min-h-[42px] px-3 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-all whitespace-nowrap ${mode === "sms" ? "bg-[#0F3D91] text-white shadow-xs" : "text-slate-600 dark:text-slate-300"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquareText, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "SMS Mobile Money" : "Mobile Money SMS" })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => setMode("csv"),
+								className: `min-h-[42px] px-3 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-all whitespace-nowrap ${mode === "csv" ? "bg-[#0F3D91] text-white shadow-xs" : "text-slate-600 dark:text-slate-300"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileSpreadsheet, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Fichier CSV" : "CSV File" })]
+							})]
+						}),
+						mode === "sms" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-2.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									htmlFor: "sms-paste-input",
+									className: "text-xs font-semibold text-slate-700 dark:text-slate-300",
+									children: lang === "fr" ? "Collez un ou plusieurs SMS de confirmation" : "Paste one or more confirmation SMS messages"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => {
+										setSmsText(lang === "fr" ? SAMPLE_SMS_FR : SAMPLE_SMS_EN);
+										setRemovedIds({});
+										setCategoryOverrides({});
+									},
+									className: "text-xs font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline whitespace-nowrap",
+									children: lang === "fr" ? "Essayer un exemple" : "Try sample SMS"
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+								id: "sms-paste-input",
+								rows: 4,
+								value: smsText,
+								onChange: (e) => {
+									setSmsText(e.target.value);
+									setRemovedIds({});
+								},
+								placeholder: lang === "fr" ? "Ex: Wave : Vous avez payé 12 500 FCFA chez Auchan Plateau..." : "e.g. Wave: You paid 12,500 FCFA to Auchan...",
+								className: "w-full p-3.5 text-sm text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#1D4ED8]"
+							})]
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => csvInputRef.current?.click(),
+								className: "w-full min-h-[96px] px-4 py-6 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-[#1D4ED8] bg-slate-50/70 dark:bg-slate-800/40 flex flex-col items-center justify-center gap-2 text-center transition-colors",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-6 h-6 text-[#0F3D91] dark:text-blue-400" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-sm font-bold text-slate-900 dark:text-slate-100",
+										children: csvFileName ? csvFileName : lang === "fr" ? "Sélectionner un fichier .CSV (relevé bancaire ou MyBudget)" : "Select a .CSV file (bank statement or MyBudget export)"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-xs text-slate-500 dark:text-slate-400",
+										children: lang === "fr" ? "Séparateurs virgule (,) ou point-virgule (;) détectés automatiquement" : "Comma (,) or semicolon (;) delimiters detected automatically"
+									})
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								ref: csvInputRef,
+								type: "file",
+								accept: ".csv,text/csv,text/plain",
+								onChange: handleCsvFileChange,
+								className: "hidden"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-2.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "flex items-center justify-between gap-2",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+									className: "text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400",
+									children: lang === "fr" ? `Opérations détectées (${activeDrafts.length})` : `Detected transactions (${activeDrafts.length})`
+								})
+							}), activeDrafts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-slate-500 dark:text-slate-400 py-6 text-center rounded-2xl bg-slate-50 dark:bg-slate-800/50",
+								children: lang === "fr" ? "Aucune opération détectée pour le moment." : "No transactions detected yet."
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+								className: "divide-y divide-slate-100 dark:divide-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden max-h-64 overflow-y-auto",
+								children: activeDrafts.map((item) => {
+									const catOptions = allCategories.filter((c) => c.type === item.type);
+									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+										className: "p-3.5 bg-white dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0 flex-1",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "text-sm font-bold text-slate-900 dark:text-slate-100 truncate",
+												children: item.title
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+												className: "text-xs text-slate-500 dark:text-slate-400",
+												children: [
+													formatDateLocalized(item.date, lang),
+													" ·",
+													" ",
+													getPaymentMethodLabel(item.paymentMethod, lang)
+												]
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 shrink-0",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+													"aria-label": lang === "fr" ? "Catégorie" : "Category",
+													value: item.category,
+													onChange: (e) => setCategoryOverrides((prev) => ({
+														...prev,
+														[item.id]: e.target.value
+													})),
+													className: "h-9 px-2.5 text-xs font-semibold bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-lg",
+													children: catOptions.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: c.id,
+														children: lang === "fr" ? c.labelFr : c.labelEn
+													}, c.id))
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: `text-sm font-extrabold font-mono tabular-nums whitespace-nowrap ${item.type === "income" ? "text-[#0F3D91] dark:text-blue-400" : "text-orange-600 dark:text-orange-400"}`,
+													children: formatFCFA(item.amount, lang, item.type === "income" ? "+" : "-")
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => setRemovedIds((prev) => ({
+														...prev,
+														[item.id]: true
+													})),
+													"aria-label": lang === "fr" ? "Retirer" : "Remove",
+													className: "min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-slate-400 hover:text-orange-600",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
+												})
+											]
+										})]
+									}, item.id);
+								})
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "px-5 sm:px-6 py-4 border-t border-slate-100 dark:border-slate-800 pb-safe flex items-center justify-end gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onClose,
+						className: "min-h-[44px] px-4 text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-xl",
+						children: lang === "fr" ? "Annuler" : "Cancel"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						disabled: activeDrafts.length === 0,
+						onClick: handleConfirmImport,
+						className: "min-h-[44px] px-5 text-sm font-bold text-white bg-orange-600 hover:bg-orange-700 disabled:opacity-45 rounded-xl inline-flex items-center gap-2 transition-colors whitespace-nowrap",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? `Importer (${activeDrafts.length})` : `Import (${activeDrafts.length})` })]
+					})]
+				})
+			]
+		})
+	});
+}
+// src/components/RemindersDrawer.tsx
+function RemindersDrawer({ open, reminders, lang, masked, onClose, onApplyRecurring, onOpenDebts, onNotify }) {
+	const [permission, setPermission] = (0, import_react.useState)(() => {
+		if (typeof window === "undefined" || !("Notification" in window)) return "unsupported";
+		return Notification.permission;
+	});
+	(0, import_react.useEffect)(() => {
+		if (!open) return;
+		const onKey = (e) => {
+			if (e.key === "Escape") onClose();
+		};
+		window.addEventListener("keydown", onKey);
+		return () => window.removeEventListener("keydown", onKey);
+	}, [open, onClose]);
+	if (!open) return null;
+	const handleEnableNotifications = async () => {
+		if (typeof window === "undefined" || !("Notification" in window)) {
+			onNotify(lang === "fr" ? "Notifications système non prises en charge sur ce navigateur." : "System notifications are not supported in this browser.");
+			return;
+		}
+		try {
+			const result = await Notification.requestPermission();
+			setPermission(result);
+			if (result === "granted") {
+				new Notification("MyBudget", { body: reminders.length > 0 ? lang === "fr" ? `${reminders.length} échéance(s) à venir dans les 3 prochains jours.` : `${reminders.length} upcoming due item(s) within the next 3 days.` : lang === "fr" ? "Rappels locaux activés : vous serez alerté 3 jours avant vos échéances." : "Local reminders enabled: you will be alerted 3 days before due dates." });
+				onNotify(lang === "fr" ? "Notifications locales activées." : "Local notifications enabled.");
+			} else onNotify(lang === "fr" ? "Autorisation refusée dans le navigateur." : "Notification permission denied.");
+		} catch {
+			onNotify(lang === "fr" ? "Impossible d’activer les notifications ici." : "Unable to enable notifications here.");
+		}
+	};
+	const formatCountdown = (daysUntil) => {
+		if (daysUntil < 0) {
+			const d = Math.abs(daysUntil);
+			return lang === "fr" ? `En retard de ${d} j` : `Overdue by ${d}d`;
+		}
+		if (daysUntil === 0) return lang === "fr" ? "Aujourd'hui" : "Today";
+		if (daysUntil === 1) return lang === "fr" ? "Demain" : "Tomorrow";
+		return lang === "fr" ? `Dans ${daysUntil} jours` : `In ${daysUntil} days`;
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex justify-end",
+		onClick: onClose,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			role: "dialog",
+			"aria-modal": "true",
+			"aria-label": lang === "fr" ? "Centre de rappels" : "Reminders center",
+			onClick: (e) => e.stopPropagation(),
+			className: "w-full max-w-md bg-white dark:bg-slate-900 h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+						className: "text-base font-bold text-slate-900 dark:text-white flex items-center gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "w-4 h-4 text-[#0F3D91] dark:text-blue-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Rappels & Échéances (J-3)" : "Reminders & Due Dates (3d)" })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-slate-500 dark:text-slate-400 mt-0.5",
+						children: lang === "fr" ? "Factures récurrentes, cotisations de tontine et dettes à venir." : "Upcoming recurring bills, tontines, and debt due dates."
+					})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onClose,
+						"aria-label": lang === "fr" ? "Fermer" : "Close",
+						className: "min-h-[40px] min-w-[40px] rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-5 h-5" })
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "min-w-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs font-bold text-slate-800 dark:text-slate-100",
+							children: lang === "fr" ? "Notifications locales" : "Local notifications"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-[11px] text-slate-500 dark:text-slate-400",
+							children: permission === "granted" ? lang === "fr" ? "Activées sur cet appareil" : "Enabled on this device" : permission === "denied" ? lang === "fr" ? "Bloquées dans les paramètres du navigateur" : "Blocked in browser settings" : permission === "unsupported" ? lang === "fr" ? "Rappels affichés directement dans l’application" : "Reminders shown directly inside the app" : lang === "fr" ? "Recevez une alerte locale à J-3" : "Get a local alert 3 days ahead"
+						})]
+					}), permission !== "unsupported" && permission !== "denied" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: handleEnableNotifications,
+						className: "min-h-[38px] px-3 rounded-xl bg-[#0F3D91] hover:bg-[#1D4ED8] text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BellRing, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: permission === "granted" ? lang === "fr" ? "Tester" : "Test" : lang === "fr" ? "Activer" : "Enable" })]
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "flex-1 overflow-y-auto p-5 space-y-3",
+					children: reminders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "py-12 text-center",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-10 h-10 text-emerald-500 mx-auto mb-2.5" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-sm font-bold text-slate-900 dark:text-white",
+								children: lang === "fr" ? "Tout est à jour !" : "All caught up!"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs mx-auto",
+								children: lang === "fr" ? "Aucune facture récurrente, dette ou tontine n’arrive à échéance dans les 3 prochains jours." : "No recurring bill, debt, or tontine is due within the next 3 days."
+							})
+						]
+					}) : reminders.map((item) => {
+						const urgent = item.daysUntil <= 0;
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-start justify-between gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-start gap-2.5 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0 mt-0.5",
+										children: item.kind === "recurring" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Repeat, { className: "w-4 h-4" }) : item.kind === "tontine" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, { className: "w-4 h-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CalendarClock, { className: "w-4 h-4" })
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-sm font-bold text-slate-900 dark:text-white truncate",
+											children: item.title
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: urgent ? "font-bold text-red-600 dark:text-red-400" : "font-semibold text-amber-700 dark:text-amber-400",
+													children: formatCountdown(item.daysUntil)
+												}),
+												" · ",
+												formatDateLocalized(item.dueDate, lang)
+											]
+										})]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: `text-sm font-extrabold tabular-nums whitespace-nowrap ${item.isIncome ? "text-emerald-700 dark:text-emerald-400" : "text-slate-900 dark:text-white"}`,
+									children: formatFCFA(item.amount, lang, item.isIncome ? "+" : "-", masked)
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "flex justify-end",
+								children: item.kind === "recurring" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => onApplyRecurring(item.sourceId),
+									className: "min-h-[38px] px-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold whitespace-nowrap",
+									children: lang === "fr" ? "Enregistrer maintenant" : "Record now"
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => {
+										onClose();
+										onOpenDebts();
+									},
+									className: "min-h-[38px] px-3.5 rounded-xl bg-[#0F3D91] hover:bg-[#1D4ED8] text-white text-xs font-bold whitespace-nowrap",
+									children: lang === "fr" ? "Gérer dans Dettes & Tontines" : "Manage in Debts & Tontines"
+								})
+							})]
+						}, item.id);
+					})
 				})
 			]
 		})
@@ -20089,9 +24662,12 @@ function App() {
 	const [isDemo, setIsDemo] = (0, import_react.useState)(initialData.isDemo);
 	const [settings, setSettings] = (0, import_react.useState)(() => loadSettings());
 	const [categoryBudgets, setCategoryBudgets] = (0, import_react.useState)(() => loadCategoryBudgets(initialData.isDemo));
+	const [monthlyBudgets, setMonthlyBudgets] = (0, import_react.useState)(() => loadMonthlyBudgets(initialData.isDemo, loadSettings().monthlyExpenseLimit, loadCategoryBudgets(initialData.isDemo)));
 	const [savingsGoals, setSavingsGoals] = (0, import_react.useState)(() => loadSavingsGoals(initialData.isDemo));
 	const [recurringRules, setRecurringRules] = (0, import_react.useState)(() => loadRecurringRules(initialData.isDemo));
 	const [walletTransfers, setWalletTransfers] = (0, import_react.useState)(() => loadWalletTransfers(initialData.isDemo));
+	const [debts, setDebts] = (0, import_react.useState)(() => loadDebts(initialData.isDemo));
+	const [projects, setProjects] = (0, import_react.useState)(() => loadProjects(initialData.isDemo));
 	const [customCategories, setCustomCategories] = (0, import_react.useState)(() => loadCustomCategories());
 	const [quickPresets, setQuickPresets] = (0, import_react.useState)(() => loadQuickPresets());
 	const [activeTab, setActiveTab] = (0, import_react.useState)("dashboard");
@@ -20110,20 +24686,53 @@ function App() {
 	const [modalAutoScan, setModalAutoScan] = (0, import_react.useState)(false);
 	const [editingTx, setEditingTx] = (0, import_react.useState)(null);
 	const [modalDraft, setModalDraft] = (0, import_react.useState)(null);
+	const [modalInitialProjectId, setModalInitialProjectId] = (0, import_react.useState)("");
+	const [smartImportOpen, setSmartImportOpen] = (0, import_react.useState)(false);
+	const [remindersOpen, setRemindersOpen] = (0, import_react.useState)(false);
 	const [deleteTarget, setDeleteTarget] = (0, import_react.useState)(null);
 	const [resetConfirmOpen, setResetConfirmOpen] = (0, import_react.useState)(false);
 	const [toast, setToast] = (0, import_react.useState)(null);
+	const [undoSnapshot, setUndoSnapshot] = (0, import_react.useState)(null);
 	const autoAppliedOnceRef = (0, import_react.useRef)(false);
 	const lang = settings.language;
 	const t = TRANSLATIONS[lang];
-	const notify = (message) => {
+	const notify = (message, undoState = null) => {
+		setUndoSnapshot(undoState);
 		setToast(message);
 	};
 	(0, import_react.useEffect)(() => {
 		if (!toast) return;
-		const timer = window.setTimeout(() => setToast(null), 2600);
+		const duration = undoSnapshot ? 5e3 : 2600;
+		const timer = window.setTimeout(() => {
+			setToast(null);
+			setUndoSnapshot(null);
+		}, duration);
 		return () => window.clearTimeout(timer);
-	}, [toast]);
+	}, [toast, undoSnapshot]);
+	(0, import_react.useEffect)(() => {
+		if (!settings.pinHash || settings.autoLockMinutes <= 0 || isLocked) return;
+		const timeoutMs = settings.autoLockMinutes * 6e4;
+		let timerId = window.setTimeout(() => setIsLocked(true), timeoutMs);
+		const resetTimer = () => {
+			window.clearTimeout(timerId);
+			timerId = window.setTimeout(() => setIsLocked(true), timeoutMs);
+		};
+		const events = [
+			"pointerdown",
+			"keydown",
+			"touchstart",
+			"scroll"
+		];
+		events.forEach((evt) => window.addEventListener(evt, resetTimer, { passive: true }));
+		return () => {
+			window.clearTimeout(timerId);
+			events.forEach((evt) => window.removeEventListener(evt, resetTimer));
+		};
+	}, [
+		settings.pinHash,
+		settings.autoLockMinutes,
+		isLocked
+	]);
 	(0, import_react.useEffect)(() => {
 		document.documentElement.lang = lang;
 	}, [lang]);
@@ -20189,16 +24798,33 @@ function App() {
 		transactions,
 		t.toastRecurringApplied
 	]);
+	const upcomingReminders = (0, import_react.useMemo)(() => computeUpcomingReminders(recurringRules, debts, 3), [recurringRules, debts]);
+	(0, import_react.useEffect)(() => {
+		if (upcomingReminders.length === 0 || typeof window === "undefined" || !("Notification" in window) || Notification.permission !== "granted") return;
+		const todayISO = toISODate(/* @__PURE__ */ new Date());
+		try {
+			const lastKey = "mybudget_last_reminder_notif_v1";
+			if (localStorage.getItem(lastKey) === todayISO) return;
+			localStorage.setItem(lastKey, todayISO);
+			const first = upcomingReminders[0];
+			new Notification("MyBudget", { body: lang === "fr" ? `${upcomingReminders.length} échéance(s) à venir — ex : ${first.title}.` : `${upcomingReminders.length} upcoming due item(s) — e.g. ${first.title}.` });
+		} catch {}
+	}, [upcomingReminders, lang]);
 	(0, import_react.useEffect)(() => {
 		const onStorage = () => {
 			const latest = loadInitialTransactions();
 			setTransactions(latest.transactions);
 			setIsDemo(latest.isDemo);
-			setSettings(loadSettings());
-			setCategoryBudgets(loadCategoryBudgets(latest.isDemo));
+			const latestSettings = loadSettings();
+			const latestCatBudgets = loadCategoryBudgets(latest.isDemo);
+			setSettings(latestSettings);
+			setCategoryBudgets(latestCatBudgets);
+			setMonthlyBudgets(loadMonthlyBudgets(latest.isDemo, latestSettings.monthlyExpenseLimit, latestCatBudgets));
 			setSavingsGoals(loadSavingsGoals(latest.isDemo));
 			setRecurringRules(loadRecurringRules(latest.isDemo));
 			setWalletTransfers(loadWalletTransfers(latest.isDemo));
+			setDebts(loadDebts(latest.isDemo));
+			setProjects(loadProjects(latest.isDemo));
 			setCustomCategories(loadCustomCategories());
 			setQuickPresets(loadQuickPresets());
 		};
@@ -20232,8 +24858,35 @@ function App() {
 	const handleTogglePrivacy = () => {
 		updateSettings({ privacyMode: !settings.privacyMode });
 	};
+	const currentYM = getYearMonthKey();
+	const currentMonthBudgetRecord = monthlyBudgets[currentYM];
+	const effectiveCurrentCategoryBudgets = currentMonthBudgetRecord?.categories ?? categoryBudgets;
+	const effectiveCurrentSettings = currentMonthBudgetRecord !== void 0 ? {
+		...settings,
+		monthlyExpenseLimit: currentMonthBudgetRecord.monthlyLimit
+	} : settings;
+	const handleUpdateMonthlyGlobalLimit = (ym, limit) => {
+		const cleanLimit = Math.max(0, Math.round(limit));
+		setMonthlyBudgets((prev) => {
+			const existing = prev[ym] ?? {
+				monthlyLimit: 0,
+				categories: {}
+			};
+			const next = {
+				...prev,
+				[ym]: {
+					...existing,
+					monthlyLimit: cleanLimit
+				}
+			};
+			saveMonthlyBudgets(next);
+			return next;
+		});
+		if (ym === currentYM) updateSettings({ monthlyExpenseLimit: cleanLimit });
+		notify(t.limitSaved);
+	};
 	const handleUpdateMonthlyLimit = (limit) => {
-		updateSettings({ monthlyExpenseLimit: limit });
+		handleUpdateMonthlyGlobalLimit(currentYM, limit);
 	};
 	const handlePinSaved = (pinHash) => {
 		updateSettings({ pinHash });
@@ -20244,9 +24897,10 @@ function App() {
 		setIsLocked(false);
 		notify(lang === "fr" ? "Code PIN désactivé." : "PIN lock disabled.");
 	};
-	const openAddModal = (type = "expense", autoScan = false) => {
+	const openAddModal = (type = "expense", autoScan = false, projectId = "") => {
 		setEditingTx(null);
 		setModalDraft(null);
+		setModalInitialProjectId(projectId);
 		setModalInitialType(type);
 		setModalAutoScan(autoScan);
 		setModalOpen(true);
@@ -20254,6 +24908,7 @@ function App() {
 	const openEditModal = (tx) => {
 		setEditingTx(tx);
 		setModalDraft(null);
+		setModalInitialProjectId("");
 		setModalInitialType(tx.type);
 		setModalAutoScan(false);
 		setModalOpen(true);
@@ -20328,20 +24983,106 @@ function App() {
 	};
 	const handleConfirmDelete = () => {
 		if (!deleteTarget) return;
+		const previous = transactions;
 		const next = transactions.filter((tx) => tx.id !== deleteTarget.id);
 		persistTransactions(next, true);
 		setDeleteTarget(null);
 		setModalOpen(false);
 		setEditingTx(null);
-		notify(t.toastDeleted);
+		notify(t.toastDeleted, previous);
 	};
-	const handleUpdateCategoryBudget = (categoryId, limit) => {
-		const next = { ...categoryBudgets };
-		if (limit <= 0) delete next[categoryId];
-		else next[categoryId] = limit;
-		setCategoryBudgets(next);
-		saveCategoryBudgets(next);
+	const handleUndoDelete = () => {
+		if (!undoSnapshot) return;
+		persistTransactions(undoSnapshot, true);
+		setUndoSnapshot(null);
+		notify(lang === "fr" ? "Suppression annulée." : "Deletion undone.");
+	};
+	const handleBulkDelete = (ids) => {
+		if (ids.length === 0) return;
+		const idSet = new Set(ids);
+		const previous = transactions;
+		const next = transactions.filter((tx) => !idSet.has(tx.id));
+		persistTransactions(next, true);
+		notify(lang === "fr" ? `${ids.length} opération${ids.length > 1 ? "s" : ""} supprimée${ids.length > 1 ? "s" : ""}.` : `${ids.length} transaction${ids.length > 1 ? "s" : ""} deleted.`, previous);
+	};
+	const handleBulkUpdateCategory = (ids, category) => {
+		if (ids.length === 0) return;
+		const idSet = new Set(ids);
+		const next = transactions.map((tx) => idSet.has(tx.id) ? {
+			...tx,
+			category
+		} : tx);
+		persistTransactions(next, true);
+		notify(lang === "fr" ? `${ids.length} opération${ids.length > 1 ? "s" : ""} recatégorisée${ids.length > 1 ? "s" : ""}.` : `${ids.length} transaction${ids.length > 1 ? "s" : ""} updated.`);
+	};
+	const handleSmartImportTransactions = (items) => {
+		if (items.length === 0) return;
+		const now = Date.now();
+		const created = items.map((item, idx) => ({
+			...item,
+			id: makeId(`imp-${idx}`),
+			createdAt: now + idx
+		}));
+		persistTransactions([...created, ...transactions], true);
+		setSmartImportOpen(false);
+		notify(lang === "fr" ? `${created.length} opération${created.length > 1 ? "s" : ""} importée${created.length > 1 ? "s" : ""}.` : `${created.length} transaction${created.length > 1 ? "s" : ""} imported.`);
+	};
+	const handleUpdateMonthlyCategoryBudget = (ym, categoryId, limit) => {
+		const cleanLimit = Math.max(0, Math.round(limit));
+		setMonthlyBudgets((prev) => {
+			const existing = prev[ym] ?? {
+				monthlyLimit: ym === currentYM ? settings.monthlyExpenseLimit : 0,
+				categories: {}
+			};
+			const nextCats = { ...existing.categories };
+			if (cleanLimit <= 0) delete nextCats[categoryId];
+			else nextCats[categoryId] = cleanLimit;
+			const next = {
+				...prev,
+				[ym]: {
+					...existing,
+					categories: nextCats
+				}
+			};
+			saveMonthlyBudgets(next);
+			return next;
+		});
+		if (ym === currentYM) {
+			const next = { ...effectiveCurrentCategoryBudgets };
+			if (cleanLimit <= 0) delete next[categoryId];
+			else next[categoryId] = cleanLimit;
+			setCategoryBudgets(next);
+			saveCategoryBudgets(next);
+		}
 		notify(t.limitSaved);
+	};
+	const handleCopyPreviousMonthBudget = (targetYM) => {
+		const directPrevYM = shiftYearMonth(targetYM, -1);
+		let sourceYM = null;
+		const direct = monthlyBudgets[directPrevYM];
+		if (direct && (direct.monthlyLimit > 0 || Object.keys(direct.categories).length > 0)) sourceYM = directPrevYM;
+		else sourceYM = Object.keys(monthlyBudgets).filter((ym) => ym < targetYM && (monthlyBudgets[ym].monthlyLimit > 0 || Object.keys(monthlyBudgets[ym].categories).length > 0)).sort((a, b) => b.localeCompare(a))[0] ?? null;
+		if (!sourceYM) {
+			notify(lang === "fr" ? "Aucun budget précédent à reconduire." : "No previous budget found to copy.");
+			return;
+		}
+		const source = monthlyBudgets[sourceYM];
+		const copiedCategories = { ...source.categories };
+		const nextMap = {
+			...monthlyBudgets,
+			[targetYM]: {
+				monthlyLimit: source.monthlyLimit,
+				categories: copiedCategories
+			}
+		};
+		setMonthlyBudgets(nextMap);
+		saveMonthlyBudgets(nextMap);
+		if (targetYM === currentYM) {
+			setCategoryBudgets(copiedCategories);
+			saveCategoryBudgets(copiedCategories);
+			updateSettings({ monthlyExpenseLimit: source.monthlyLimit });
+		}
+		notify(lang === "fr" ? `Budget de ${formatMonthLabel(sourceYM, lang)} reconduit sur ${formatMonthLabel(targetYM, lang)}.` : `Copied ${formatMonthLabel(sourceYM, lang)} budget into ${formatMonthLabel(targetYM, lang)}.`);
 	};
 	const handleSaveGoal = (payload, existingId) => {
 		if (existingId) {
@@ -20522,16 +25263,122 @@ function App() {
 		setQuickPresets(next);
 		saveQuickPresets(next);
 	};
+	const handleSaveDebt = (payload, existingId) => {
+		if (existingId) {
+			const next = debts.map((d) => d.id === existingId ? {
+				...d,
+				...payload
+			} : d);
+			setDebts(next);
+			saveDebts(next);
+			notify(lang === "fr" ? "Suivi mis à jour." : "Record updated.");
+		} else {
+			const next = [{
+				...payload,
+				id: makeId("debt"),
+				createdAt: Date.now()
+			}, ...debts];
+			setDebts(next);
+			saveDebts(next);
+			notify(lang === "fr" ? "Suivi ajouté." : "Record added.");
+		}
+	};
+	const handleRecordDebtPayment = (debtId, amount, createTransaction) => {
+		const target = debts.find((d) => d.id === debtId);
+		if (!target || amount <= 0) return;
+		const nextDebts = debts.map((d) => d.id === debtId ? {
+			...d,
+			paidAmount: Math.min(d.totalAmount, d.paidAmount + amount)
+		} : d);
+		setDebts(nextDebts);
+		saveDebts(nextDebts);
+		if (createTransaction) {
+			const isIncome = target.kind === "lent";
+			const prefix = target.kind === "tontine" ? lang === "fr" ? "Tontine" : "Tontine" : lang === "fr" ? "Remboursement" : "Repayment";
+			const createdTx = {
+				id: makeId("debt-tx"),
+				type: isIncome ? "income" : "expense",
+				amount,
+				title: `${prefix} — ${target.personName}`,
+				category: isIncome ? "gift" : "other_expense",
+				date: toISODate(/* @__PURE__ */ new Date()),
+				paymentMethod: target.paymentMethod,
+				note: target.note,
+				createdAt: Date.now()
+			};
+			persistTransactions([createdTx, ...transactions], true);
+		}
+		notify(createTransaction ? lang === "fr" ? "Versement et opération enregistrés." : "Payment and transaction recorded." : lang === "fr" ? "Versement enregistré." : "Payment recorded.");
+	};
+	const handleDeleteDebt = (debtId) => {
+		const next = debts.filter((d) => d.id !== debtId);
+		setDebts(next);
+		saveDebts(next);
+		notify(lang === "fr" ? "Entrée supprimée." : "Entry deleted.");
+	};
+	const handleSaveProject = (payload, existingId) => {
+		if (existingId) {
+			const next = projects.map((p) => p.id === existingId ? {
+				...p,
+				...payload
+			} : p);
+			setProjects(next);
+			saveProjects(next);
+			notify(lang === "fr" ? "Projet mis à jour." : "Project updated.");
+		} else {
+			const next = [{
+				...payload,
+				id: makeId("proj"),
+				createdAt: Date.now()
+			}, ...projects];
+			setProjects(next);
+			saveProjects(next);
+			notify(lang === "fr" ? "Projet créé." : "Project created.");
+		}
+	};
+	const handleDeleteProject = (projectId) => {
+		const next = projects.filter((p) => p.id !== projectId);
+		setProjects(next);
+		saveProjects(next);
+		notify(lang === "fr" ? "Projet supprimé." : "Project deleted.");
+	};
+	const handleCreateDebtsFromSplit = (newDebts, expenseTx) => {
+		const now = Date.now();
+		if (newDebts.length > 0) {
+			const nextDebts = [...newDebts.map((d, idx) => ({
+				...d,
+				id: makeId(`split-debt-${idx}`),
+				createdAt: now + idx
+			})), ...debts];
+			setDebts(nextDebts);
+			saveDebts(nextDebts);
+		}
+		if (expenseTx) {
+			const createdTx = {
+				...expenseTx,
+				id: makeId("split-tx"),
+				createdAt: now
+			};
+			persistTransactions([createdTx, ...transactions], true);
+		}
+		notify(lang === "fr" ? `Partage enregistré (${newDebts.length} créance${newDebts.length > 1 ? "s" : ""} ajoutée${newDebts.length > 1 ? "s" : ""}).` : `Split recorded (${newDebts.length} debt record${newDebts.length !== 1 ? "s" : ""} added).`);
+	};
 	const handleConfirmResetAll = () => {
 		persistTransactions([], true);
 		setCategoryBudgets({});
 		saveCategoryBudgets({});
+		setMonthlyBudgets({});
+		saveMonthlyBudgets({});
 		setSavingsGoals([]);
 		saveSavingsGoals([]);
 		setRecurringRules([]);
 		saveRecurringRules([]);
 		setWalletTransfers([]);
 		saveWalletTransfers([]);
+		setDebts([]);
+		saveDebts([]);
+		setProjects([]);
+		saveProjects([]);
 		setResetConfirmOpen(false);
 		notify(t.toastCleared);
 	};
@@ -20544,20 +25391,29 @@ function App() {
 	const handleLoadSampleData = () => {
 		const sampleTx = buildSampleTransactions();
 		const sampleBudgets = buildSampleCategoryBudgets();
+		const sampleMonthlyBudgets = buildSampleMonthlyBudgets();
 		const sampleGoals = buildSampleSavingsGoals();
 		const sampleRec = buildSampleRecurringRules();
 		const sampleTransfers = buildSampleTransfers();
+		const sampleDebts = buildSampleDebts();
+		const sampleProjects = buildSampleProjects();
 		const samplePresets = buildDefaultQuickPresets();
 		setTransactions(sampleTx);
 		saveTransactions(sampleTx, false);
 		setCategoryBudgets(sampleBudgets);
 		saveCategoryBudgets(sampleBudgets);
+		setMonthlyBudgets(sampleMonthlyBudgets);
+		saveMonthlyBudgets(sampleMonthlyBudgets);
 		setSavingsGoals(sampleGoals);
 		saveSavingsGoals(sampleGoals);
 		setRecurringRules(sampleRec);
 		saveRecurringRules(sampleRec);
 		setWalletTransfers(sampleTransfers);
 		saveWalletTransfers(sampleTransfers);
+		setDebts(sampleDebts);
+		saveDebts(sampleDebts);
+		setProjects(sampleProjects);
+		saveProjects(sampleProjects);
 		setQuickPresets(samplePresets);
 		saveQuickPresets(samplePresets);
 		setDemoFlag(true);
@@ -20570,6 +25426,10 @@ function App() {
 			setCategoryBudgets(payload.categoryBudgets);
 			saveCategoryBudgets(payload.categoryBudgets);
 		}
+		if (payload.monthlyBudgets) {
+			setMonthlyBudgets(payload.monthlyBudgets);
+			saveMonthlyBudgets(payload.monthlyBudgets);
+		}
 		if (payload.savingsGoals) {
 			setSavingsGoals(payload.savingsGoals);
 			saveSavingsGoals(payload.savingsGoals);
@@ -20581,6 +25441,14 @@ function App() {
 		if (payload.walletTransfers) {
 			setWalletTransfers(payload.walletTransfers);
 			saveWalletTransfers(payload.walletTransfers);
+		}
+		if (payload.debts) {
+			setDebts(payload.debts);
+			saveDebts(payload.debts);
+		}
+		if (payload.projects) {
+			setProjects(payload.projects);
+			saveProjects(payload.projects);
 		}
 		if (payload.customCategories) {
 			setCustomCategories(payload.customCategories);
@@ -20674,6 +25542,16 @@ function App() {
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-1.5 shrink-0",
 					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setRemindersOpen(true),
+							"aria-label": lang === "fr" ? "Rappels et échéances" : "Reminders and due dates",
+							className: "relative min-h-[40px] min-w-[40px] rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "w-4 h-4" }), upcomingReminders.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-orange-600 text-white text-[10px] font-extrabold tabular-nums flex items-center justify-center",
+								children: upcomingReminders.length
+							})]
+						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: handleTogglePrivacy,
@@ -20727,6 +25605,24 @@ function App() {
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
+									onClick: () => setRemindersOpen(true),
+									"aria-label": lang === "fr" ? "Rappels et échéances" : "Reminders and due dates",
+									className: "min-h-[36px] px-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "w-3.5 h-3.5" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Rappels" : "Reminders" }),
+										upcomingReminders.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "font-mono tabular-nums font-extrabold text-orange-600 dark:text-orange-400",
+											children: [
+												"(",
+												upcomingReminders.length,
+												")"
+											]
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
 									onClick: handleTogglePrivacy,
 									"aria-label": settings.privacyMode ? t.privacyShow : t.privacyHide,
 									title: settings.privacyMode ? t.privacyShow : t.privacyHide,
@@ -20777,15 +25673,16 @@ function App() {
 						transactions,
 						walletTransfers,
 						recurringRules,
-						categoryBudgets,
+						categoryBudgets: effectiveCurrentCategoryBudgets,
 						savingsGoals,
 						quickPresets,
 						customCategories,
 						localAIModel,
-						settings,
+						settings: effectiveCurrentSettings,
 						isDemo,
 						onQuickAdd: (type) => openAddModal(type, false),
 						onQuickScanReceipt: () => openAddModal("expense", true),
+						onOpenSmartImport: () => setSmartImportOpen(true),
 						onApplyQuickPreset: handleApplyQuickPreset,
 						onSaveNaturalEntry: handleSaveNaturalEntry,
 						onEditNaturalEntry: handleEditNaturalEntry,
@@ -20818,14 +25715,19 @@ function App() {
 					}),
 					activeTab === "planning" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlanningView, {
 						transactions,
-						settings,
-						categoryBudgets,
+						settings: effectiveCurrentSettings,
+						categoryBudgets: effectiveCurrentCategoryBudgets,
+						monthlyBudgets,
 						savingsGoals,
 						recurringRules,
 						walletTransfers,
+						debts,
+						projects,
 						customCategories,
 						initialSubTab: planningSubTab,
-						onUpdateCategoryBudget: handleUpdateCategoryBudget,
+						onUpdateMonthlyCategoryBudget: handleUpdateMonthlyCategoryBudget,
+						onUpdateMonthlyGlobalLimit: handleUpdateMonthlyGlobalLimit,
+						onCopyPreviousMonthBudget: handleCopyPreviousMonthBudget,
 						onSaveGoal: handleSaveGoal,
 						onAdjustGoalAmount: handleAdjustGoalAmount,
 						onDeleteGoal: handleDeleteGoal,
@@ -20837,25 +25739,40 @@ function App() {
 						onToggleAutoApplyRecurring: (enabled) => updateSettings({ autoApplyRecurring: enabled }),
 						onAddTransfer: handleAddTransfer,
 						onDeleteTransfer: handleDeleteTransfer,
-						onUpdateOpeningBalance: handleUpdateOpeningBalance
+						onUpdateOpeningBalance: handleUpdateOpeningBalance,
+						onSaveDebt: handleSaveDebt,
+						onRecordDebtPayment: handleRecordDebtPayment,
+						onDeleteDebt: handleDeleteDebt,
+						onSaveProject: handleSaveProject,
+						onDeleteProject: handleDeleteProject,
+						onAddTransactionForProject: (projectId) => openAddModal("expense", false, projectId),
+						onEditTransaction: openEditModal,
+						onCreateDebtsFromSplit: handleCreateDebtsFromSplit,
+						onNotify: notify
 					}),
 					activeTab === "history" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HistoryView, {
 						transactions,
+						recurringRules,
+						projects,
 						customCategories,
 						lang,
 						masked: settings.privacyMode,
 						initialTypeFilter: historyInitialType,
 						onAddNew: (type) => openAddModal(type, false),
 						onEdit: openEditModal,
-						onRequestDelete: (tx) => setDeleteTarget(tx)
+						onRequestDelete: (tx) => setDeleteTarget(tx),
+						onBulkDelete: handleBulkDelete,
+						onBulkUpdateCategory: handleBulkUpdateCategory
 					}),
 					activeTab === "analytics" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnalyticsView, {
 						transactions,
 						walletTransfers,
 						recurringRules,
+						debts,
 						customCategories,
+						monthlyBudgets,
 						localAIModel,
-						settings,
+						settings: effectiveCurrentSettings,
 						reportMonth,
 						onChangeReportMonth: setReportMonth,
 						onExportPdf: handleExportPdf
@@ -20863,11 +25780,14 @@ function App() {
 					activeTab === "settings" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SettingsView, {
 						snapshot: {
 							transactions,
-							settings,
-							categoryBudgets,
+							settings: effectiveCurrentSettings,
+							categoryBudgets: effectiveCurrentCategoryBudgets,
+							monthlyBudgets,
 							savingsGoals,
 							recurringRules,
 							walletTransfers,
+							debts,
+							projects,
 							customCategories,
 							quickPresets
 						},
@@ -20880,6 +25800,8 @@ function App() {
 						onOpenPinSetup: () => setPinSetupOpen(true),
 						onDisablePin: handleDisablePin,
 						onLockNow: () => setIsLocked(true),
+						onChangeAutoLockMinutes: (minutes) => updateSettings({ autoLockMinutes: minutes }),
+						onOpenSmartImport: () => setSmartImportOpen(true),
 						onUpdateMonthlyLimit: handleUpdateMonthlyLimit,
 						onAddCustomCategory: handleAddCustomCategory,
 						onDeleteCustomCategory: handleDeleteCustomCategory,
@@ -20978,6 +25900,8 @@ function App() {
 				initialType: modalInitialType,
 				editingTransaction: editingTx,
 				initialDraft: modalDraft,
+				initialProjectId: modalInitialProjectId,
+				projects,
 				customCategories,
 				localAIModel,
 				autoTriggerScan: modalAutoScan,
@@ -20985,11 +25909,33 @@ function App() {
 					setModalOpen(false);
 					setEditingTx(null);
 					setModalDraft(null);
+					setModalInitialProjectId("");
 					setModalAutoScan(false);
 				},
 				onSave: handleSaveTransaction,
 				onRequestDelete: (tx) => setDeleteTarget(tx),
 				onNotify: notify
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RemindersDrawer, {
+				open: remindersOpen,
+				reminders: upcomingReminders,
+				lang,
+				masked: settings.privacyMode,
+				onClose: () => setRemindersOpen(false),
+				onApplyRecurring: handleApplyRecurringRule,
+				onOpenDebts: () => {
+					setPlanningSubTab("debts");
+					setActiveTab("planning");
+				},
+				onNotify: notify
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SmartImportModal, {
+				open: smartImportOpen,
+				lang,
+				customCategories,
+				localAIModel,
+				onClose: () => setSmartImportOpen(false),
+				onImportTransactions: handleSmartImportTransactions
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PinSetupModal, {
 				open: pinSetupOpen,
@@ -21015,11 +25961,16 @@ function App() {
 				onConfirm: handleConfirmResetAll,
 				onCancel: () => setResetConfirmOpen(false)
 			}),
-			toast && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			toast && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				role: "status",
 				"aria-live": "polite",
-				className: "fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#0F3D91] dark:bg-blue-600 text-white text-xs font-semibold shadow-lg animate-fade-in whitespace-nowrap",
-				children: toast
+				className: "fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#0F3D91] dark:bg-blue-600 text-white text-xs font-semibold shadow-lg animate-fade-in whitespace-nowrap inline-flex items-center gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: toast }), undoSnapshot && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: handleUndoDelete,
+					className: "px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-bold inline-flex items-center gap-1 transition-colors whitespace-nowrap",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Annuler" : "Undo" })]
+				})]
 			})
 		]
 	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MonthlyPrintReport, {

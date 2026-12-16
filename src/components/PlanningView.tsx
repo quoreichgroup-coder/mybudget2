@@ -3,8 +3,12 @@ import {
   ArrowLeftRight,
   Banknote,
   Building2,
+  Calendar,
   CalendarClock,
   Check,
+  ChevronLeft,
+  ChevronRight,
+  Copy,
   CreditCard,
   Pause,
   Pencil,
@@ -15,15 +19,20 @@ import {
   Smartphone,
   Target,
   Trash2,
+  Users,
   Wallet,
   X,
 } from 'lucide-react';
 import {
+  BudgetProject,
   BudgetSettings,
   CategoryBudgets,
   CategoryConfig,
   CategoryId,
   CustomIconName,
+  DebtKind,
+  DebtRecord,
+  MonthlyBudgetsMap,
   PaymentMethod,
   RecurringFrequency,
   RecurringRule,
@@ -45,26 +54,40 @@ import {
   getPaymentMethodLabel,
   toISODate,
 } from '../i18n';
-import { computeWalletBalances } from '../utils/storage';
+import { computeWalletBalances, shiftYearMonth } from '../utils/storage';
 import {
   CUSTOM_COLOR_OPTIONS,
   CUSTOM_ICON_OPTIONS,
   CategoryIcon,
   IconByName,
 } from './CategoryIcon';
+import { ProjectsSection } from './ProjectsSection';
+import { GroupSplitSection } from './GroupSplitSection';
 
-export type PlanningSubTab = 'wallets' | 'budgets' | 'goals' | 'recurring';
+export type PlanningSubTab =
+  | 'wallets'
+  | 'budgets'
+  | 'goals'
+  | 'recurring'
+  | 'debts'
+  | 'projects'
+  | 'split';
 
 interface PlanningViewProps {
   transactions: Transaction[];
   settings: BudgetSettings;
   categoryBudgets: CategoryBudgets;
+  monthlyBudgets: MonthlyBudgetsMap;
   savingsGoals: SavingsGoal[];
   recurringRules: RecurringRule[];
   walletTransfers: WalletTransfer[];
+  debts: DebtRecord[];
+  projects: BudgetProject[];
   customCategories: CategoryConfig[];
   initialSubTab?: PlanningSubTab;
-  onUpdateCategoryBudget: (categoryId: CategoryId, limit: number) => void;
+  onUpdateMonthlyCategoryBudget: (ym: string, categoryId: CategoryId, limit: number) => void;
+  onUpdateMonthlyGlobalLimit: (ym: string, limit: number) => void;
+  onCopyPreviousMonthBudget: (targetYM: string) => void;
   onSaveGoal: (goal: Omit<SavingsGoal, 'id' | 'createdAt'>, existingId?: string) => void;
   onAdjustGoalAmount: (goalId: string, delta: number) => void;
   onDeleteGoal: (goalId: string) => void;
@@ -77,6 +100,18 @@ interface PlanningViewProps {
   onAddTransfer: (transfer: Omit<WalletTransfer, 'id' | 'createdAt'>) => void;
   onDeleteTransfer: (transferId: string) => void;
   onUpdateOpeningBalance: (wallet: PaymentMethod, amount: number) => void;
+  onSaveDebt: (debt: Omit<DebtRecord, 'id' | 'createdAt'>, existingId?: string) => void;
+  onRecordDebtPayment: (debtId: string, amount: number, createTransaction: boolean) => void;
+  onDeleteDebt: (debtId: string) => void;
+  onSaveProject: (project: Omit<BudgetProject, 'id' | 'createdAt'>, existingId?: string) => void;
+  onDeleteProject: (projectId: string) => void;
+  onAddTransactionForProject: (projectId: string) => void;
+  onEditTransaction: (tx: Transaction) => void;
+  onCreateDebtsFromSplit: (
+    debts: Omit<DebtRecord, 'id' | 'createdAt'>[],
+    expenseTx?: Omit<Transaction, 'id' | 'createdAt'>
+  ) => void;
+  onNotify: (message: string) => void;
 }
 
 function WalletIcon({ method, className = 'w-5 h-5' }: { method: PaymentMethod; className?: string }) {
@@ -97,12 +132,17 @@ export function PlanningView({
   transactions,
   settings,
   categoryBudgets,
+  monthlyBudgets,
   savingsGoals,
   recurringRules,
   walletTransfers,
+  debts,
+  projects,
   customCategories,
   initialSubTab = 'wallets',
-  onUpdateCategoryBudget,
+  onUpdateMonthlyCategoryBudget,
+  onUpdateMonthlyGlobalLimit,
+  onCopyPreviousMonthBudget,
   onSaveGoal,
   onAdjustGoalAmount,
   onDeleteGoal,
@@ -115,6 +155,15 @@ export function PlanningView({
   onAddTransfer,
   onDeleteTransfer,
   onUpdateOpeningBalance,
+  onSaveDebt,
+  onRecordDebtPayment,
+  onDeleteDebt,
+  onSaveProject,
+  onDeleteProject,
+  onAddTransactionForProject,
+  onEditTransaction,
+  onCreateDebtsFromSplit,
+  onNotify,
 }: PlanningViewProps) {
   const lang = settings.language;
   const masked = settings.privacyMode;
@@ -165,6 +214,20 @@ export function PlanningView({
   const [recNextDate, setRecNextDate] = useState(toISODate(new Date()));
   const [recNote, setRecNote] = useState('');
 
+  // Debts & Tontines state
+  const [debtFormOpen, setDebtFormOpen] = useState(false);
+  const [editingDebtId, setEditingDebtId] = useState<string | null>(null);
+  const [debtKind, setDebtKind] = useState<DebtKind>('lent');
+  const [debtName, setDebtName] = useState('');
+  const [debtTotal, setDebtTotal] = useState('');
+  const [debtPaid, setDebtPaid] = useState('');
+  const [debtDueDate, setDebtDueDate] = useState('');
+  const [debtWallet, setDebtWallet] = useState<PaymentMethod>('mobile_money');
+  const [debtNote, setDebtNote] = useState('');
+  const [activeDebtPayId, setActiveDebtPayId] = useState<string | null>(null);
+  const [debtPayInput, setDebtPayInput] = useState('');
+  const [debtCreateTx, setDebtCreateTx] = useState(true);
+
   const allCategories = useMemo(() => getAllCategories(customCategories), [customCategories]);
   const expenseCategories = useMemo(
     () => allCategories.filter((c) => c.type === 'expense'),
@@ -175,20 +238,86 @@ export function PlanningView({
     [allCategories, recType]
   );
 
-  // Current month expenses by category
+  // Current month reference
   const now = new Date();
   const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
   const todayStr = toISODate(now);
 
-  const monthExpenseByCategory = useMemo(() => {
+  // Per-month Budgets selector & inline edit state
+  const [selectedBudgetMonth, setSelectedBudgetMonth] = useState<string>(currentYearMonth);
+  const [editingGlobalLimit, setEditingGlobalLimit] = useState(false);
+  const [globalLimitInput, setGlobalLimitInput] = useState('');
+
+  const budgetMonthOptions = useMemo(() => {
+    const set = new Set<string>();
+    for (let offset = -12; offset <= 3; offset++) {
+      set.add(shiftYearMonth(currentYearMonth, offset));
+    }
+    Object.keys(monthlyBudgets).forEach((ym) => set.add(ym));
+    transactions.forEach((tx) => {
+      if (tx.date.length >= 7) set.add(tx.date.slice(0, 7));
+    });
+    return Array.from(set).sort((a, b) => b.localeCompare(a));
+  }, [currentYearMonth, monthlyBudgets, transactions]);
+
+  const selectedMonthExpenseByCategory = useMemo(() => {
     const map = new Map<string, number>();
     for (const tx of transactions) {
-      if (tx.type === 'expense' && tx.date.startsWith(currentYearMonth)) {
+      if (tx.type === 'expense' && tx.date.startsWith(selectedBudgetMonth)) {
         map.set(tx.category, (map.get(tx.category) ?? 0) + tx.amount);
       }
     }
     return map;
-  }, [transactions, currentYearMonth]);
+  }, [transactions, selectedBudgetMonth]);
+
+  const selectedMonthTotalExpense = useMemo(() => {
+    let sum = 0;
+    selectedMonthExpenseByCategory.forEach((v) => {
+      sum += v;
+    });
+    return sum;
+  }, [selectedMonthExpenseByCategory]);
+
+  const selectedMonthRecord = useMemo(() => {
+    const rec = monthlyBudgets[selectedBudgetMonth];
+    if (rec) return rec;
+    if (selectedBudgetMonth === currentYearMonth) {
+      return {
+        monthlyLimit: settings.monthlyExpenseLimit,
+        categories: categoryBudgets,
+      };
+    }
+    return { monthlyLimit: 0, categories: {} as CategoryBudgets };
+  }, [
+    monthlyBudgets,
+    selectedBudgetMonth,
+    currentYearMonth,
+    settings.monthlyExpenseLimit,
+    categoryBudgets,
+  ]);
+
+  const prevBudgetMonth = shiftYearMonth(selectedBudgetMonth, -1);
+  const hasPreviousMonthBudget = useMemo(() => {
+    const direct = monthlyBudgets[prevBudgetMonth];
+    if (direct && (direct.monthlyLimit > 0 || Object.keys(direct.categories).length > 0)) {
+      return true;
+    }
+    return Object.keys(monthlyBudgets).some(
+      (ym) =>
+        ym < selectedBudgetMonth &&
+        (monthlyBudgets[ym].monthlyLimit > 0 ||
+          Object.keys(monthlyBudgets[ym].categories).length > 0)
+    );
+  }, [monthlyBudgets, prevBudgetMonth, selectedBudgetMonth]);
+
+  const totalCategoryBudgetsSum = useMemo(
+    () =>
+      Object.values(selectedMonthRecord.categories).reduce(
+        (sum, val) => sum + (val && val > 0 ? val : 0),
+        0
+      ),
+    [selectedMonthRecord]
+  );
 
   const walletBalances = useMemo(
     () => computeWalletBalances(transactions, walletTransfers, settings.walletOpeningBalances),
@@ -316,11 +445,74 @@ export function PlanningView({
     resetRecForm();
   };
 
+  const resetDebtForm = () => {
+    setEditingDebtId(null);
+    setDebtKind('lent');
+    setDebtName('');
+    setDebtTotal('');
+    setDebtPaid('');
+    setDebtDueDate('');
+    setDebtWallet('mobile_money');
+    setDebtNote('');
+    setDebtFormOpen(false);
+  };
+
+  const startEditDebt = (d: DebtRecord) => {
+    setEditingDebtId(d.id);
+    setDebtKind(d.kind);
+    setDebtName(d.personName);
+    setDebtTotal(String(d.totalAmount));
+    setDebtPaid(String(d.paidAmount));
+    setDebtDueDate(d.dueDate || '');
+    setDebtWallet(d.paymentMethod);
+    setDebtNote(d.note || '');
+    setDebtFormOpen(true);
+  };
+
+  const handleDebtSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const totalAmount = Number(debtTotal.replace(/\D/g, '')) || 0;
+    const paidAmount = Number(debtPaid.replace(/\D/g, '')) || 0;
+    if (!debtName.trim() || totalAmount <= 0) return;
+    onSaveDebt(
+      {
+        kind: debtKind,
+        personName: debtName.trim(),
+        totalAmount,
+        paidAmount: Math.min(paidAmount, totalAmount),
+        dueDate: debtDueDate || undefined,
+        paymentMethod: debtWallet,
+        note: debtNote.trim() || undefined,
+      },
+      editingDebtId ?? undefined
+    );
+    resetDebtForm();
+  };
+
+  const activeDebtsCount = useMemo(
+    () => debts.filter((d) => d.paidAmount < d.totalAmount).length,
+    [debts]
+  );
+
   const subTabs: { id: PlanningSubTab; label: string; count?: number }[] = [
     { id: 'wallets', label: t.tabWallets },
     { id: 'budgets', label: t.tabCategoryBudgets },
     { id: 'goals', label: t.tabSavingsGoals, count: savingsGoals.length },
     { id: 'recurring', label: t.tabRecurring, count: dueRecurringCount > 0 ? dueRecurringCount : undefined },
+    {
+      id: 'debts',
+      label: lang === 'fr' ? 'Dettes & Tontine' : 'Debts & Tontine',
+      count: activeDebtsCount > 0 ? activeDebtsCount : undefined,
+    },
+    {
+      id: 'projects',
+      label: lang === 'fr' ? 'Projets' : 'Projects',
+      count: projects.length > 0 ? projects.length : undefined,
+    },
+    {
+      id: 'split',
+      label: lang === 'fr' ? 'Partage' : 'Split',
+    },
   ];
 
   return (
@@ -661,24 +853,260 @@ export function PlanningView({
         </div>
       )}
 
-      {/* SECTION 2: CATEGORY BUDGETS */}
+      {/* SECTION 2: PER-MONTH BUDGETS (GLOBAL + CATEGORIES) */}
       {subTab === 'budgets' && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
-                {t.categoryBudgetsTitle}
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                {formatMonthLabel(currentYearMonth, lang)} · {t.categoryBudgetsDesc}
-              </p>
+          {/* Header + Month Selector + Copy Previous Month */}
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 space-y-4">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                  <Calendar className="w-4 h-4 text-[#0F3D91] dark:text-blue-400 shrink-0" />
+                  <span>{t.categoryBudgetsTitle}</span>
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  {lang === 'fr'
+                    ? 'Définissez un budget indépendant pour chaque mois sans jamais modifier les mois passés.'
+                    : 'Set an independent budget for each month without ever overwriting past months.'}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 p-0.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedBudgetMonth((m) => shiftYearMonth(m, -1));
+                      setEditingBudgetCat(null);
+                      setEditingGlobalLimit(false);
+                    }}
+                    aria-label={lang === 'fr' ? 'Mois précédent' : 'Previous month'}
+                    className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition-colors"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+
+                  <select
+                    aria-label={lang === 'fr' ? 'Mois du budget' : 'Budget month'}
+                    value={selectedBudgetMonth}
+                    onChange={(e) => {
+                      setSelectedBudgetMonth(e.target.value);
+                      setEditingBudgetCat(null);
+                      setEditingGlobalLimit(false);
+                    }}
+                    className="min-h-[38px] bg-transparent px-2 text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 focus:outline-none cursor-pointer"
+                  >
+                    {budgetMonthOptions.map((ym) => (
+                      <option
+                        key={ym}
+                        value={ym}
+                        className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
+                      >
+                        {formatMonthLabel(ym, lang)}
+                        {ym === currentYearMonth
+                          ? lang === 'fr'
+                            ? ' (Actuel)'
+                            : ' (Current)'
+                          : ''}
+                      </option>
+                    ))}
+                  </select>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedBudgetMonth((m) => shiftYearMonth(m, 1));
+                      setEditingBudgetCat(null);
+                      setEditingGlobalLimit(false);
+                    }}
+                    aria-label={lang === 'fr' ? 'Mois suivant' : 'Next month'}
+                    className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition-colors"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {selectedBudgetMonth !== currentYearMonth && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedBudgetMonth(currentYearMonth);
+                      setEditingBudgetCat(null);
+                      setEditingGlobalLimit(false);
+                    }}
+                    className="min-h-[40px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#1D4ED8] hover:text-[#0F3D91] dark:hover:text-blue-400 transition-colors whitespace-nowrap"
+                  >
+                    {lang === 'fr' ? 'Mois actuel' : 'This month'}
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  disabled={!hasPreviousMonthBudget}
+                  onClick={() => onCopyPreviousMonthBudget(selectedBudgetMonth)}
+                  className="min-h-[40px] px-3.5 rounded-xl bg-[#0F3D91] hover:bg-[#1D4ED8] disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                >
+                  <Copy className="w-3.5 h-3.5" />
+                  <span>
+                    {lang === 'fr'
+                      ? 'Reconduire le mois précédent'
+                      : 'Copy previous month'}
+                  </span>
+                </button>
+              </div>
             </div>
+
+            {selectedBudgetMonth !== currentYearMonth && (
+              <p className="text-xs text-slate-600 dark:text-slate-300 pt-2 border-t border-slate-100 dark:border-slate-800">
+                {selectedBudgetMonth < currentYearMonth
+                  ? lang === 'fr'
+                    ? `Archive de ${formatMonthLabel(selectedBudgetMonth, lang)} — vos données et plafonds de ce mois sont conservés séparément.`
+                    : `${formatMonthLabel(selectedBudgetMonth, lang)} archive — this month’s spending and limits are stored independently.`
+                  : lang === 'fr'
+                    ? `Préparation du budget de ${formatMonthLabel(selectedBudgetMonth, lang)} — vos mois passés restent intacts.`
+                    : `Planning ${formatMonthLabel(selectedBudgetMonth, lang)} — all previous months remain untouched.`}
+              </p>
+            )}
+
+            {/* Editable Monthly Global Spending Limit Card */}
+            {(() => {
+              const globalLimit = selectedMonthRecord.monthlyLimit ?? 0;
+              const globalPct =
+                globalLimit > 0 ? Math.round((selectedMonthTotalExpense / globalLimit) * 100) : 0;
+              const isOverGlobal = globalLimit > 0 && selectedMonthTotalExpense > globalLimit;
+              const isNearGlobal = globalLimit > 0 && !isOverGlobal && globalPct >= 85;
+              const remainingGlobal = globalLimit - selectedMonthTotalExpense;
+
+              return (
+                <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                        {lang === 'fr'
+                          ? `Plafond global · ${formatMonthLabel(selectedBudgetMonth, lang)}`
+                          : `Global limit · ${formatMonthLabel(selectedBudgetMonth, lang)}`}
+                      </p>
+                      <p className="mt-1 text-base sm:text-lg font-extrabold font-mono tabular-nums text-slate-900 dark:text-slate-100">
+                        {formatFCFA(selectedMonthTotalExpense, lang, undefined, masked)}
+                        {globalLimit > 0 && (
+                          <span className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">
+                            {' '}
+                            / {formatFCFA(globalLimit, lang, undefined, masked)}
+                          </span>
+                        )}
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (editingGlobalLimit) {
+                          setEditingGlobalLimit(false);
+                        } else {
+                          setEditingGlobalLimit(true);
+                          setGlobalLimitInput(globalLimit > 0 ? String(globalLimit) : '');
+                        }
+                      }}
+                      className="min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#1D4ED8] hover:text-[#0F3D91] dark:hover:text-blue-400 transition-colors whitespace-nowrap"
+                    >
+                      {globalLimit > 0
+                        ? t.editLimit
+                        : lang === 'fr'
+                          ? 'Définir le plafond'
+                          : 'Set global limit'}
+                    </button>
+                  </div>
+
+                  {globalLimit > 0 ? (
+                    <div>
+                      <div className="h-2.5 w-full rounded-full bg-slate-200/80 dark:bg-slate-700 overflow-hidden">
+                        <div
+                          className={`h-full rounded-full transition-all duration-300 ${
+                            isOverGlobal
+                              ? 'bg-orange-600'
+                              : isNearGlobal
+                                ? 'bg-amber-500'
+                                : 'bg-[#0F3D91] dark:bg-blue-500'
+                          }`}
+                          style={{ width: `${Math.min(100, globalPct)}%` }}
+                        />
+                      </div>
+                      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span
+                          className={`font-semibold font-mono tabular-nums ${
+                            isOverGlobal
+                              ? 'text-orange-600 dark:text-orange-400'
+                              : isNearGlobal
+                                ? 'text-amber-600 dark:text-amber-400'
+                                : 'text-emerald-700 dark:text-emerald-400'
+                          }`}
+                        >
+                          {remainingGlobal >= 0
+                            ? `${lang === 'fr' ? 'Reste' : 'Remaining'} : ${formatFCFA(remainingGlobal, lang, undefined, masked)}`
+                            : `${lang === 'fr' ? 'Dépassement' : 'Over by'} : ${formatFCFA(Math.abs(remainingGlobal), lang, undefined, masked)}`}
+                        </span>
+                        <span className="font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                          <strong className="font-bold">{globalPct}%</strong>
+                          {totalCategoryBudgetsSum > 0 && (
+                            <span className="ml-2 text-slate-400 dark:text-slate-500">
+                              · {lang === 'fr' ? 'Enveloppes' : 'Categories'}:{' '}
+                              {formatFCFA(totalCategoryBudgetsSum, lang, undefined, masked)}
+                            </span>
+                          )}
+                        </span>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      {lang === 'fr'
+                        ? 'Aucun plafond global défini pour ce mois.'
+                        : 'No global spending limit set for this month.'}
+                      {totalCategoryBudgetsSum > 0 && (
+                        <span className="ml-2 font-mono tabular-nums">
+                          · {lang === 'fr' ? 'Total des catégories' : 'Categories total'}:{' '}
+                          {formatFCFA(totalCategoryBudgetsSum, lang, undefined, masked)}
+                        </span>
+                      )}
+                    </p>
+                  )}
+
+                  {editingGlobalLimit && (
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        const val = Number(globalLimitInput.replace(/\D/g, '')) || 0;
+                        onUpdateMonthlyGlobalLimit(selectedBudgetMonth, val);
+                        setEditingGlobalLimit(false);
+                      }}
+                      className="pt-3 border-t border-slate-200/70 dark:border-slate-700 flex items-center gap-2"
+                    >
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        value={globalLimitInput}
+                        onChange={(e) =>
+                          setGlobalLimitInput(e.target.value.replace(/\D/g, '').slice(0, 10))
+                        }
+                        placeholder="Ex: 350000"
+                        className="flex-1 min-w-0 h-10 px-3 text-sm font-mono tabular-nums bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-[#1D4ED8]"
+                      />
+                      <button
+                        type="submit"
+                        className="min-h-[40px] px-3.5 rounded-lg bg-[#0F3D91] text-white text-xs font-bold whitespace-nowrap"
+                      >
+                        {t.saveBtn}
+                      </button>
+                    </form>
+                  )}
+                </div>
+              );
+            })()}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {expenseCategories.map((cat) => {
-              const spent = monthExpenseByCategory.get(cat.id) ?? 0;
-              const limit = categoryBudgets[cat.id] ?? 0;
+              const spent = selectedMonthExpenseByCategory.get(cat.id) ?? 0;
+              const limit = selectedMonthRecord.categories[cat.id] ?? 0;
               const pct = limit > 0 ? Math.round((spent / limit) * 100) : 0;
               const isOver = limit > 0 && spent > limit;
               const isNear = limit > 0 && !isOver && pct >= 85;
@@ -772,7 +1200,7 @@ export function PlanningView({
                       onSubmit={(e) => {
                         e.preventDefault();
                         const val = Number(budgetLimitInput.replace(/\D/g, '')) || 0;
-                        onUpdateCategoryBudget(cat.id, val);
+                        onUpdateMonthlyCategoryBudget(selectedBudgetMonth, cat.id, val);
                         setEditingBudgetCat(null);
                       }}
                       className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2"
@@ -1440,6 +1868,439 @@ export function PlanningView({
             </div>
           )}
         </div>
+      )}
+
+      {/* SECTION 5: DEBTS, LOANS & TONTINES */}
+      {subTab === 'debts' && (
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+                {lang === 'fr' ? 'Dettes, Prêts & Tontines' : 'Debts, Loans & Tontines'}
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                {lang === 'fr'
+                  ? 'Suivez ce qu’on vous doit, vos emprunts et vos cotisations de tontine.'
+                  : 'Track money lent, borrowed, and group tontine contributions.'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                if (debtFormOpen && !editingDebtId) {
+                  resetDebtForm();
+                } else {
+                  setEditingDebtId(null);
+                  setDebtKind('lent');
+                  setDebtName('');
+                  setDebtTotal('');
+                  setDebtPaid('');
+                  setDebtDueDate('');
+                  setDebtWallet('mobile_money');
+                  setDebtNote('');
+                  setDebtFormOpen(true);
+                }
+              }}
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0F3D91] hover:bg-[#1D4ED8] text-white text-sm font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+            >
+              <Plus className="w-4 h-4" />
+              <span>{lang === 'fr' ? 'Nouvel engagement' : 'Add entry'}</span>
+            </button>
+          </div>
+
+          {/* Summary 3-Card Strip */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4">
+              <span className="text-xs text-slate-500 dark:text-slate-400 block">
+                {lang === 'fr' ? 'On me doit (restant)' : 'Owed to me (left)'}
+              </span>
+              <p className="mt-1 text-lg font-extrabold font-mono tabular-nums text-[#0F3D91] dark:text-blue-400">
+                {formatFCFA(
+                  debts
+                    .filter((d) => d.kind === 'lent')
+                    .reduce((s, d) => s + Math.max(0, d.totalAmount - d.paidAmount), 0),
+                  lang,
+                  undefined,
+                  masked
+                )}
+              </p>
+            </div>
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4">
+              <span className="text-xs text-slate-500 dark:text-slate-400 block">
+                {lang === 'fr' ? 'Je dois (restant)' : 'I owe (left)'}
+              </span>
+              <p className="mt-1 text-lg font-extrabold font-mono tabular-nums text-orange-600 dark:text-orange-400">
+                {formatFCFA(
+                  debts
+                    .filter((d) => d.kind === 'borrowed')
+                    .reduce((s, d) => s + Math.max(0, d.totalAmount - d.paidAmount), 0),
+                  lang,
+                  undefined,
+                  masked
+                )}
+              </p>
+            </div>
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4">
+              <span className="text-xs text-slate-500 dark:text-slate-400 block">
+                {lang === 'fr' ? 'Tontines cotisées' : 'Tontine contributed'}
+              </span>
+              <p className="mt-1 text-lg font-extrabold font-mono tabular-nums text-emerald-700 dark:text-emerald-400">
+                {formatFCFA(
+                  debts.filter((d) => d.kind === 'tontine').reduce((s, d) => s + d.paidAmount, 0),
+                  lang,
+                  undefined,
+                  masked
+                )}
+              </p>
+            </div>
+          </div>
+
+          {debtFormOpen && (
+            <form
+              onSubmit={handleDebtSubmit}
+              className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                    {lang === 'fr' ? 'Type' : 'Kind'}
+                  </label>
+                  <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl h-11">
+                    {([
+                      ['lent', lang === 'fr' ? 'Prêté' : 'Lent'],
+                      ['borrowed', lang === 'fr' ? 'Emprunt' : 'Borrowed'],
+                      ['tontine', 'Tontine'],
+                    ] as const).map(([k, lbl]) => (
+                      <button
+                        key={k}
+                        type="button"
+                        onClick={() => setDebtKind(k)}
+                        className={`rounded-lg text-xs font-bold transition-colors ${
+                          debtKind === k
+                            ? k === 'borrowed'
+                              ? 'bg-orange-600 text-white'
+                              : 'bg-[#0F3D91] text-white'
+                            : 'text-slate-600 dark:text-slate-300'
+                        }`}
+                      >
+                        {lbl}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                    {lang === 'fr' ? 'Personne / Groupe' : 'Person / Group'}
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    maxLength={70}
+                    value={debtName}
+                    onChange={(e) => setDebtName(e.target.value)}
+                    placeholder={
+                      lang === 'fr' ? 'Ex: Moussa, Tontine bureau...' : 'e.g. Alex, Office tontine...'
+                    }
+                    className="w-full h-11 px-3.5 text-sm bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                    {lang === 'fr' ? 'Montant total (FCFA)' : 'Total amount (FCFA)'}
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    required
+                    value={debtTotal}
+                    onChange={(e) => setDebtTotal(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                    placeholder="100000"
+                    className="w-full h-11 px-3.5 text-sm font-mono tabular-nums bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                    {lang === 'fr' ? 'Déjà remboursé / cotisé' : 'Already paid'}
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    value={debtPaid}
+                    onChange={(e) => setDebtPaid(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                    placeholder="0"
+                    className="w-full h-11 px-3.5 text-sm font-mono tabular-nums bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                    {lang === 'fr' ? 'Échéance (optionnel)' : 'Due date (optional)'}
+                  </label>
+                  <input
+                    type="date"
+                    value={debtDueDate}
+                    onChange={(e) => setDebtDueDate(e.target.value)}
+                    className="w-full h-11 px-3 text-sm bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                    {t.paymentMethodLabel}
+                  </label>
+                  <select
+                    value={debtWallet}
+                    onChange={(e) => setDebtWallet(e.target.value as PaymentMethod)}
+                    className="w-full h-11 px-3 text-sm bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl"
+                  >
+                    {PAYMENT_METHODS.map((pm) => (
+                      <option key={pm.id} value={pm.id}>
+                        {lang === 'fr' ? pm.labelFr : pm.labelEn}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="sm:col-span-2 lg:col-span-3">
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                    {t.noteLabel}
+                  </label>
+                  <input
+                    type="text"
+                    maxLength={100}
+                    value={debtNote}
+                    onChange={(e) => setDebtNote(e.target.value)}
+                    placeholder={t.notePlaceholder}
+                    className="w-full h-11 px-3.5 text-sm bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl"
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={resetDebtForm}
+                  className="min-h-[42px] px-4 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 rounded-xl"
+                >
+                  {t.cancelBtn}
+                </button>
+                <button
+                  type="submit"
+                  className="min-h-[42px] px-5 text-xs font-bold text-white bg-orange-600 hover:bg-orange-700 rounded-xl"
+                >
+                  {t.saveBtn}
+                </button>
+              </div>
+            </form>
+          )}
+
+          {debts.length === 0 ? (
+            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 px-6 py-14 text-center">
+              <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-400 flex items-center justify-center mx-auto mb-3">
+                <Users className="w-6 h-6" />
+              </div>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                {lang === 'fr' ? 'Aucune dette ni tontine en cours' : 'No active debts or tontines'}
+              </h3>
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto">
+                {lang === 'fr'
+                  ? 'Ajoutez un prêt, un emprunt ou une tontine pour suivre chaque versement.'
+                  : 'Add a loan, debt, or tontine to track every installment.'}
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {debts.map((item) => {
+                const pct =
+                  item.totalAmount > 0
+                    ? Math.min(100, Math.round((item.paidAmount / item.totalAmount) * 100))
+                    : 0;
+                const remaining = Math.max(0, item.totalAmount - item.paidAmount);
+                const isDone = remaining === 0;
+                const isPaying = activeDebtPayId === item.id;
+                const kindLabel =
+                  item.kind === 'lent'
+                    ? lang === 'fr'
+                      ? 'Prêté (on me doit)'
+                      : 'Lent (owed to me)'
+                    : item.kind === 'borrowed'
+                      ? lang === 'fr'
+                        ? 'Emprunt (je dois)'
+                        : 'Borrowed (I owe)'
+                      : 'Tontine';
+                const accentBar =
+                  item.kind === 'borrowed'
+                    ? 'bg-orange-600'
+                    : item.kind === 'tontine'
+                      ? 'bg-emerald-600'
+                      : 'bg-[#1D4ED8]';
+
+                return (
+                  <div
+                    key={item.id}
+                    className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col justify-between gap-4"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                          {kindLabel}
+                        </span>
+                        <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 truncate">
+                          {item.personName}
+                        </h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                          {getPaymentMethodLabel(item.paymentMethod, lang)}
+                          {item.dueDate ? ` · ${formatDateLocalized(item.dueDate, lang)}` : ''}
+                          {item.note ? ` · ${item.note}` : ''}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => startEditDebt(item)}
+                          aria-label={lang === 'fr' ? 'Modifier' : 'Edit'}
+                          className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-400 hover:text-[#0F3D91] dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40"
+                        >
+                          <Pencil className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onDeleteDebt(item.id)}
+                          aria-label={t.deleteBtn}
+                          className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-400 hover:text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-950/40"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="flex items-baseline justify-between gap-2 text-xs mb-2">
+                        <span className="font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100">
+                          {formatFCFA(item.paidAmount, lang, undefined, masked)} /{' '}
+                          {formatFCFA(item.totalAmount, lang, undefined, masked)}
+                        </span>
+                        <span className="font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                          {isDone
+                            ? lang === 'fr'
+                              ? 'Soldé (100%)'
+                              : 'Settled (100%)'
+                            : `${formatFCFA(remaining, lang, undefined, masked)} ${lang === 'fr' ? 'restants' : 'left'}`}
+                        </span>
+                      </div>
+                      <div className="h-2.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                        <div
+                          className={`h-full rounded-full transition-all duration-300 ${accentBar}`}
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    {!isDone &&
+                      (isPaying ? (
+                        <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+                          <div className="flex items-center gap-2">
+                            <input
+                              type="text"
+                              inputMode="numeric"
+                              value={debtPayInput}
+                              onChange={(e) =>
+                                setDebtPayInput(e.target.value.replace(/\D/g, '').slice(0, 10))
+                              }
+                              placeholder={String(remaining)}
+                              className="flex-1 min-w-0 h-10 px-3 text-sm font-mono tabular-nums bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-lg"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const val = Number(debtPayInput.replace(/\D/g, '')) || 0;
+                                if (val > 0) onRecordDebtPayment(item.id, val, debtCreateTx);
+                                setDebtPayInput('');
+                                setActiveDebtPayId(null);
+                              }}
+                              className="min-h-[40px] px-3.5 rounded-lg bg-[#0F3D91] text-white text-xs font-bold whitespace-nowrap"
+                            >
+                              {lang === 'fr' ? 'Valider' : 'Confirm'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setActiveDebtPayId(null)}
+                              aria-label={t.cancelBtn}
+                              className="min-h-[40px] min-w-[40px] rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center"
+                            >
+                              <X className="w-4 h-4" />
+                            </button>
+                          </div>
+                          <label className="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={debtCreateTx}
+                              onChange={(e) => setDebtCreateTx(e.target.checked)}
+                              className="w-4 h-4 rounded accent-[#0F3D91]"
+                            />
+                            <span>
+                              {lang === 'fr'
+                                ? 'Enregistrer aussi comme transaction dans le budget'
+                                : 'Also record as a budget transaction'}
+                            </span>
+                          </label>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setActiveDebtPayId(item.id);
+                            setDebtPayInput('');
+                          }}
+                          className="w-full min-h-[42px] px-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/60 text-slate-800 dark:text-slate-100 hover:text-[#0F3D91] dark:hover:text-blue-300 text-xs font-bold transition-colors whitespace-nowrap"
+                        >
+                          {item.kind === 'tontine'
+                            ? lang === 'fr'
+                              ? '+ Enregistrer une cotisation'
+                              : '+ Record contribution'
+                            : lang === 'fr'
+                              ? '+ Enregistrer un remboursement'
+                              : '+ Record repayment'}
+                        </button>
+                      ))}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* SECTION 6: EVENT & PROJECT BUDGETS */}
+      {subTab === 'projects' && (
+        <ProjectsSection
+          projects={projects}
+          transactions={transactions}
+          customCategories={customCategories}
+          lang={lang}
+          masked={masked}
+          onSaveProject={onSaveProject}
+          onDeleteProject={onDeleteProject}
+          onAddTransactionForProject={onAddTransactionForProject}
+          onEditTransaction={onEditTransaction}
+        />
+      )}
+
+      {/* SECTION 7: GROUP EXPENSE SPLIT */}
+      {subTab === 'split' && (
+        <GroupSplitSection
+          lang={lang}
+          masked={masked}
+          onCreateDebtsFromSplit={(newDebts, expenseTx) => {
+            onCreateDebtsFromSplit(newDebts, expenseTx);
+            setSubTab('debts');
+          }}
+          onNotify={onNotify}
+        />
       )}
     </div>
   );

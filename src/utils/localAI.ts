@@ -927,3 +927,258 @@ if __name__ == "__main__":
     'text/x-python;charset=utf-8'
   );
 }
+
+// ---------- Mobile Money SMS & Bank CSV Local AI Importers ----------
+
+export interface SmartImportDraft {
+  id: string;
+  type: TransactionType;
+  amount: number;
+  title: string;
+  category: CategoryId;
+  paymentMethod: PaymentMethod;
+  date: string;
+  note?: string;
+  source: 'sms' | 'csv';
+}
+
+function extractIsoDateFromText(text: string): string {
+  const today = toISODate(new Date());
+  // YYYY-MM-DD or YYYY/MM/DD
+  const isoMatch = text.match(/\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b/);
+  if (isoMatch) {
+    const [, y, m, d] = isoMatch;
+    return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+  }
+  // DD/MM/YYYY or DD-MM-YYYY or DD/MM/YY
+  const dmyMatch = text.match(/\b(\d{1,2})[-/](\d{1,2})[-/](20\d{2}|\d{2})\b/);
+  if (dmyMatch) {
+    const [, d, m, yRaw] = dmyMatch;
+    const y = yRaw.length === 2 ? `20${yRaw}` : yRaw;
+    const mNum = Number(m);
+    const dNum = Number(d);
+    if (mNum >= 1 && mNum <= 12 && dNum >= 1 && dNum <= 31) {
+      return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+    }
+  }
+  return today;
+}
+
+/**
+ * Parses one or multiple Mobile Money confirmation SMS messages
+ * (Wave, Orange Money, MTN MoMo, Moov/Flooz, Free Money / Mixx / Yas) 100% locally.
+ */
+export function parseMobileMoneySms(rawText: string, model: LocalAIModel): SmartImportDraft[] {
+  const blocks = rawText
+    .split(/\n{2,}|(?=(?:Vous avez|Transfert|Paiement|Retrait|Dépôt|Depot|Wave|Orange Money|MTN|Moov|You (?:sent|received|paid)))/gi)
+    .map((b) => b.trim())
+    .filter((b) => b.length >= 8);
+
+  const results: SmartImportDraft[] = [];
+
+  blocks.forEach((block, index) => {
+    const norm = normalizeText(block);
+
+    // 1. Extract main transaction amount (ignore "solde: ..." / "balance: ..." / "frais: ...")
+    const cleanedForAmount = block.replace(
+      /(?:nouveau\s+solde|solde|balance|frais|fees?)\s*[:de]*\s*\d[\d\s.,]*\s*(?:f\s*cfa|fcfa|xof|xaf|f\b)?/gi,
+      ' '
+    );
+
+    const amountPatterns = [
+      /(\d{1,3}(?:[\s.,]\d{3})+|\d{2,9})\s*(?:f\s*cfa|fcfa|cfa|xof|xaf|francs?|f\b)/i,
+      /(?:de|of|montant|amount|envoye|envoyé|recu|reçu|paye|payé|retrait|depot|dépôt)\s*[:]*\s*(\d{1,3}(?:[\s.,]\d{3})+|\d{2,9})/i,
+    ];
+
+    let amount = 0;
+    for (const pat of amountPatterns) {
+      const m = cleanedForAmount.match(pat);
+      if (m && m[1]) {
+        const val = Number(m[1].replace(/[^\d]/g, '')) || 0;
+        if (val > 0) {
+          amount = val;
+          break;
+        }
+      }
+    }
+    if (amount <= 0) return;
+
+    // 2. Detect income vs expense
+    const isIncome =
+      /\b(recu|reçu|depot|dépôt|credite|crédité|received|deposit|credited|encaisse|encaissé)\b/.test(
+        norm
+      ) && !/\b(envoye|envoyé|paye|payé|paiement|retrait|sent|paid|withdrawn|debite|débité)\b/.test(norm);
+
+    const type: TransactionType = isIncome ? 'income' : 'expense';
+
+    // 3. Detect operator & counterparty / merchant
+    let operator = 'Mobile Money';
+    if (/\bwave\b/.test(norm)) operator = 'Wave';
+    else if (/\b(orange money|om)\b/.test(norm)) operator = 'Orange Money';
+    else if (/\b(mtn|momo)\b/.test(norm)) operator = 'MTN MoMo';
+    else if (/\b(moov|flooz)\b/.test(norm)) operator = 'Moov Money';
+    else if (/\b(free money|mixx|yas)\b/.test(norm)) operator = 'Mixx / Yas';
+
+    const counterpartyMatch = block.match(
+      /(?:à|a|chez|vers|pour|de|from|to)\s+([A-ZÀ-ÿ0-9][A-Za-zÀ-ÿ0-9\s.'&-]{2,36}?)(?=\s*(?:\(|le\s+\d|au\s+\d|ref|id|frais|solde|nouveau|\.|\n|,|$))/i
+    );
+    const counterparty = counterpartyMatch?.[1]?.trim();
+
+    let title = '';
+    if (counterparty) {
+      title = `${isIncome ? 'Reçu' : 'Paiement'} ${counterparty}`;
+    } else if (/\bretrait\b/.test(norm)) {
+      title = `Retrait ${operator}`;
+    } else if (/\b(depot|dépôt)\b/.test(norm)) {
+      title = `Dépôt ${operator}`;
+    } else {
+      title = `${operator} (${isIncome ? 'Reçu' : 'Transfert'})`;
+    }
+
+    // 4. Date & AI category classification
+    const date = extractIsoDateFromText(block);
+    const prediction = predictWithLocalModel(model, `${title} ${block}`, type);
+    const category: CategoryId =
+      prediction?.category ?? (type === 'income' ? 'other_income' : 'other_expense');
+
+    // Detect if it looks like a bank/card SMS instead of mobile money
+    let paymentMethod: PaymentMethod = 'mobile_money';
+    if (/\b(visa|mastercard|carte|tpe|cb)\b/.test(norm)) paymentMethod = 'card';
+    else if (/\b(virement|banque|ecobank|sgbs|boa|uba|coris|bicis)\b/.test(norm)) {
+      paymentMethod = 'transfer';
+    }
+
+    const refMatch = block.match(/(?:ref|id|tx|code)\s*[:#.]?\s*([A-Z0-9-]{4,24})/i);
+    const note = refMatch ? `${operator} · Réf ${refMatch[1]}` : `${operator} SMS`;
+
+    results.push({
+      id: `sms-${Date.now()}-${index}`,
+      type,
+      amount,
+      title: title.slice(0, 72),
+      category,
+      paymentMethod,
+      date,
+      note,
+      source: 'sms',
+    });
+  });
+
+  return results;
+}
+
+function splitCsvLine(line: string, delimiter: string): string[] {
+  const out: string[] = [];
+  let current = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        current += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === delimiter && !inQuotes) {
+      out.push(current.trim());
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+  out.push(current.trim());
+  return out;
+}
+
+/**
+ * Parses exported MyBudget CSV or generic bank CSV files 100% locally and predicts categories.
+ */
+export function parseImportedCSV(csvText: string, model: LocalAIModel): SmartImportDraft[] {
+  const clean = csvText.replace(/^\uFEFF/, '').trim();
+  const lines = clean.split(/\r?\n/).filter((l) => l.trim().length > 0);
+  if (lines.length < 2) return [];
+
+  const firstLine = lines[0];
+  const delimiter = (firstLine.match(/;/g)?.length ?? 0) > (firstLine.match(/,/g)?.length ?? 0) ? ';' : ',';
+  const headers = splitCsvLine(firstLine, delimiter).map((h) => normalizeText(h));
+
+  const findCol = (keywords: string[]) =>
+    headers.findIndex((h) => keywords.some((kw) => h.includes(kw)));
+
+  const dateCol = findCol(['date', 'jour', 'day']);
+  const titleCol = findCol(['libelle', 'description', 'titre', 'title', 'label', 'motif', 'operation', 'merchant']);
+  const amountCol = findCol(['montant', 'amount', 'somme', 'valeur', 'fcfa', 'debit']);
+  const creditCol = findCol(['credit', 'entree', 'revenu']);
+  const typeCol = findCol(['type', 'sens']);
+  const walletCol = findCol(['portefeuille', 'wallet', 'compte', 'moyen', 'payment']);
+  const noteCol = findCol(['note', 'commentaire', 'remarque', 'memo']);
+
+  if (amountCol === -1 && creditCol === -1) return [];
+
+  const drafts: SmartImportDraft[] = [];
+
+  for (let i = 1; i < lines.length; i++) {
+    const cols = splitCsvLine(lines[i], delimiter);
+    if (cols.length < 2) continue;
+
+    const rawAmountStr = amountCol >= 0 ? cols[amountCol] || '' : '';
+    const rawCreditStr = creditCol >= 0 && creditCol !== amountCol ? cols[creditCol] || '' : '';
+
+    const parseNum = (s: string) => {
+      const cleaned = s.replace(/\s+/g, '').replace(/,/g, '.').replace(/[^\d.-]/g, '');
+      const n = parseFloat(cleaned);
+      return Number.isFinite(n) ? n : 0;
+    };
+
+    let signedVal = parseNum(rawAmountStr);
+    let type: TransactionType = signedVal >= 0 ? 'income' : 'expense';
+
+    if (rawCreditStr && parseNum(rawCreditStr) > 0 && signedVal === 0) {
+      signedVal = parseNum(rawCreditStr);
+      type = 'income';
+    } else if (typeCol >= 0) {
+      const tNorm = normalizeText(cols[typeCol] || '');
+      if (/(depense|expense|debit|sortie)/.test(tNorm)) type = 'expense';
+      else if (/(revenu|income|credit|entree)/.test(tNorm)) type = 'income';
+    } else if (signedVal > 0 && rawCreditStr !== '') {
+      // Separate debit column is positive -> expense
+      type = 'expense';
+    }
+
+    const amount = Math.round(Math.abs(signedVal));
+    if (amount <= 0) continue;
+
+    const title = (titleCol >= 0 ? cols[titleCol] : cols[1] || 'Transaction CSV').trim() || 'Transaction CSV';
+    const date = dateCol >= 0 ? extractIsoDateFromText(cols[dateCol] || '') : toISODate(new Date());
+    const note = noteCol >= 0 ? cols[noteCol]?.trim() || undefined : undefined;
+
+    let paymentMethod: PaymentMethod = 'transfer';
+    if (walletCol >= 0) {
+      const wNorm = normalizeText(cols[walletCol] || '');
+      if (/(wave|orange|mtn|moov|mobile)/.test(wNorm)) paymentMethod = 'mobile_money';
+      else if (/(espece|cash|liquide)/.test(wNorm)) paymentMethod = 'cash';
+      else if (/(carte|card|visa|mastercard)/.test(wNorm)) paymentMethod = 'card';
+      else if (/(banque|virement|transfer|bank)/.test(wNorm)) paymentMethod = 'transfer';
+    }
+
+    const prediction = predictWithLocalModel(model, `${title} ${note || ''}`, type);
+    const category: CategoryId =
+      prediction?.category ?? (type === 'income' ? 'other_income' : 'other_expense');
+
+    drafts.push({
+      id: `csv-${Date.now()}-${i}`,
+      type,
+      amount,
+      title: title.slice(0, 75),
+      category,
+      paymentMethod: walletCol >= 0 ? paymentMethod : prediction?.paymentMethod ?? 'transfer',
+      date,
+      note,
+      source: 'csv',
+    });
+  }
+
+  return drafts.slice(0, 200);
+}
+

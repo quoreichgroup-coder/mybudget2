@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BarChart3,
+  Bell,
   Clock,
   Eye,
   EyeOff,
@@ -9,15 +10,19 @@ import {
   Lock,
   Moon,
   Plus,
+  RotateCcw,
   SlidersHorizontal,
   Sun,
 } from 'lucide-react';
 import {
+  BudgetProject,
   BudgetSettings,
   CategoryBudgets,
   CategoryConfig,
   CategoryId,
+  DebtRecord,
   Language,
+  MonthlyBudgetsMap,
   PaymentMethod,
   QuickPreset,
   RecurringRule,
@@ -28,19 +33,26 @@ import {
   TransactionType,
   WalletTransfer,
 } from './types';
-import { TRANSLATIONS, toISODate } from './i18n';
+import { TRANSLATIONS, formatMonthLabel, toISODate } from './i18n';
 import {
   ImportedBackupPayload,
   advanceRecurringDate,
   buildDefaultQuickPresets,
   buildSampleCategoryBudgets,
+  buildSampleDebts,
+  buildSampleMonthlyBudgets,
+  buildSampleProjects,
   buildSampleRecurringRules,
   buildSampleSavingsGoals,
   buildSampleTransactions,
   buildSampleTransfers,
+  getYearMonthKey,
   loadCategoryBudgets,
   loadCustomCategories,
+  loadDebts,
   loadInitialTransactions,
+  loadMonthlyBudgets,
+  loadProjects,
   loadQuickPresets,
   loadRecurringRules,
   loadSavingsGoals,
@@ -48,6 +60,9 @@ import {
   loadWalletTransfers,
   saveCategoryBudgets,
   saveCustomCategories,
+  saveDebts,
+  saveMonthlyBudgets,
+  saveProjects,
   saveQuickPresets,
   saveRecurringRules,
   saveSavingsGoals,
@@ -55,13 +70,17 @@ import {
   saveTransactions,
   saveWalletTransfers,
   setDemoFlag,
+  shiftYearMonth,
 } from './utils/storage';
+import { computeUpcomingReminders } from './utils/cashflow';
 import { DashboardView } from './components/DashboardView';
 import { PlanningSubTab, PlanningView } from './components/PlanningView';
 import { HistoryView } from './components/HistoryView';
 import { AnalyticsView } from './components/AnalyticsView';
 import { SettingsView } from './components/SettingsView';
 import { TransactionModal } from './components/TransactionModal';
+import { SmartImportModal } from './components/SmartImportModal';
+import { RemindersDrawer } from './components/RemindersDrawer';
 import { ConfirmDialog } from './components/ConfirmDialog';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
@@ -91,6 +110,13 @@ export default function App() {
   const [categoryBudgets, setCategoryBudgets] = useState<CategoryBudgets>(() =>
     loadCategoryBudgets(initialData.isDemo)
   );
+  const [monthlyBudgets, setMonthlyBudgets] = useState<MonthlyBudgetsMap>(() =>
+    loadMonthlyBudgets(
+      initialData.isDemo,
+      loadSettings().monthlyExpenseLimit,
+      loadCategoryBudgets(initialData.isDemo)
+    )
+  );
   const [savingsGoals, setSavingsGoals] = useState<SavingsGoal[]>(() =>
     loadSavingsGoals(initialData.isDemo)
   );
@@ -100,6 +126,8 @@ export default function App() {
   const [walletTransfers, setWalletTransfers] = useState<WalletTransfer[]>(() =>
     loadWalletTransfers(initialData.isDemo)
   );
+  const [debts, setDebts] = useState<DebtRecord[]>(() => loadDebts(initialData.isDemo));
+  const [projects, setProjects] = useState<BudgetProject[]>(() => loadProjects(initialData.isDemo));
   const [customCategories, setCustomCategories] = useState<CategoryConfig[]>(() =>
     loadCustomCategories()
   );
@@ -123,33 +151,61 @@ export default function App() {
   );
   const usingImportedModelRef = useRef(false);
 
-  // Transaction Modal State
+  // Transaction, Smart Import & Reminders Modal State
   const [modalOpen, setModalOpen] = useState(false);
   const [modalInitialType, setModalInitialType] = useState<TransactionType>('expense');
   const [modalAutoScan, setModalAutoScan] = useState(false);
   const [editingTx, setEditingTx] = useState<Transaction | null>(null);
   const [modalDraft, setModalDraft] = useState<ParsedNaturalEntry | null>(null);
+  const [modalInitialProjectId, setModalInitialProjectId] = useState<string>('');
+  const [smartImportOpen, setSmartImportOpen] = useState(false);
+  const [remindersOpen, setRemindersOpen] = useState(false);
 
   // Confirmation Dialog State
   const [deleteTarget, setDeleteTarget] = useState<Transaction | null>(null);
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
 
-  // Subtle Toast Notification
+  // Subtle Toast Notification + 5s Undo Delete Snapshot
   const [toast, setToast] = useState<string | null>(null);
+  const [undoSnapshot, setUndoSnapshot] = useState<Transaction[] | null>(null);
   const autoAppliedOnceRef = useRef(false);
 
   const lang = settings.language;
   const t = TRANSLATIONS[lang];
 
-  const notify = (message: string) => {
+  const notify = (message: string, undoState: Transaction[] | null = null) => {
+    setUndoSnapshot(undoState);
     setToast(message);
   };
 
   useEffect(() => {
     if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 2600);
+    const duration = undoSnapshot ? 5000 : 2600;
+    const timer = window.setTimeout(() => {
+      setToast(null);
+      setUndoSnapshot(null);
+    }, duration);
     return () => window.clearTimeout(timer);
-  }, [toast]);
+  }, [toast, undoSnapshot]);
+
+  // Automatic PIN lock after configurable inactivity timeout
+  useEffect(() => {
+    if (!settings.pinHash || settings.autoLockMinutes <= 0 || isLocked) return;
+    const timeoutMs = settings.autoLockMinutes * 60_000;
+    let timerId = window.setTimeout(() => setIsLocked(true), timeoutMs);
+
+    const resetTimer = () => {
+      window.clearTimeout(timerId);
+      timerId = window.setTimeout(() => setIsLocked(true), timeoutMs);
+    };
+
+    const events: (keyof WindowEventMap)[] = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+    events.forEach((evt) => window.addEventListener(evt, resetTimer, { passive: true }));
+    return () => {
+      window.clearTimeout(timerId);
+      events.forEach((evt) => window.removeEventListener(evt, resetTimer));
+    };
+  }, [settings.pinHash, settings.autoLockMinutes, isLocked]);
 
   // Sync <html lang> and dark theme class + theme-color meta
   useEffect(() => {
@@ -219,17 +275,57 @@ export default function App() {
     }
   }, [settings.autoApplyRecurring, recurringRules, transactions, t.toastRecurringApplied]);
 
+  // Upcoming J-3 reminders (recurring bills, debts, tontines)
+  const upcomingReminders = useMemo(
+    () => computeUpcomingReminders(recurringRules, debts, 3),
+    [recurringRules, debts]
+  );
+
+  // Fire at most one local browser/PWA notification per day when reminders are due
+  useEffect(() => {
+    if (
+      upcomingReminders.length === 0 ||
+      typeof window === 'undefined' ||
+      !('Notification' in window) ||
+      Notification.permission !== 'granted'
+    ) {
+      return;
+    }
+    const todayISO = toISODate(new Date());
+    try {
+      const lastKey = 'mybudget_last_reminder_notif_v1';
+      if (localStorage.getItem(lastKey) === todayISO) return;
+      localStorage.setItem(lastKey, todayISO);
+      const first = upcomingReminders[0];
+      new Notification('MyBudget', {
+        body:
+          lang === 'fr'
+            ? `${upcomingReminders.length} échéance(s) à venir — ex : ${first.title}.`
+            : `${upcomingReminders.length} upcoming due item(s) — e.g. ${first.title}.`,
+      });
+    } catch {
+      // Ignore browser notification restrictions
+    }
+  }, [upcomingReminders, lang]);
+
   // Multi-tab localStorage sync
   useEffect(() => {
     const onStorage = () => {
       const latest = loadInitialTransactions();
       setTransactions(latest.transactions);
       setIsDemo(latest.isDemo);
-      setSettings(loadSettings());
-      setCategoryBudgets(loadCategoryBudgets(latest.isDemo));
+      const latestSettings = loadSettings();
+      const latestCatBudgets = loadCategoryBudgets(latest.isDemo);
+      setSettings(latestSettings);
+      setCategoryBudgets(latestCatBudgets);
+      setMonthlyBudgets(
+        loadMonthlyBudgets(latest.isDemo, latestSettings.monthlyExpenseLimit, latestCatBudgets)
+      );
       setSavingsGoals(loadSavingsGoals(latest.isDemo));
       setRecurringRules(loadRecurringRules(latest.isDemo));
       setWalletTransfers(loadWalletTransfers(latest.isDemo));
+      setDebts(loadDebts(latest.isDemo));
+      setProjects(loadProjects(latest.isDemo));
       setCustomCategories(loadCustomCategories());
       setQuickPresets(loadQuickPresets());
     };
@@ -269,8 +365,34 @@ export default function App() {
     updateSettings({ privacyMode: !settings.privacyMode });
   };
 
+  const currentYM = getYearMonthKey();
+  const currentMonthBudgetRecord = monthlyBudgets[currentYM];
+  const effectiveCurrentCategoryBudgets: CategoryBudgets =
+    currentMonthBudgetRecord?.categories ?? categoryBudgets;
+  const effectiveCurrentSettings: BudgetSettings =
+    currentMonthBudgetRecord !== undefined
+      ? { ...settings, monthlyExpenseLimit: currentMonthBudgetRecord.monthlyLimit }
+      : settings;
+
+  const handleUpdateMonthlyGlobalLimit = (ym: string, limit: number) => {
+    const cleanLimit = Math.max(0, Math.round(limit));
+    setMonthlyBudgets((prev) => {
+      const existing = prev[ym] ?? { monthlyLimit: 0, categories: {} };
+      const next: MonthlyBudgetsMap = {
+        ...prev,
+        [ym]: { ...existing, monthlyLimit: cleanLimit },
+      };
+      saveMonthlyBudgets(next);
+      return next;
+    });
+    if (ym === currentYM) {
+      updateSettings({ monthlyExpenseLimit: cleanLimit });
+    }
+    notify(t.limitSaved);
+  };
+
   const handleUpdateMonthlyLimit = (limit: number) => {
-    updateSettings({ monthlyExpenseLimit: limit });
+    handleUpdateMonthlyGlobalLimit(currentYM, limit);
   };
 
   const handlePinSaved = (pinHash: string) => {
@@ -284,9 +406,14 @@ export default function App() {
     notify(lang === 'fr' ? 'Code PIN désactivé.' : 'PIN lock disabled.');
   };
 
-  const openAddModal = (type: TransactionType = 'expense', autoScan = false) => {
+  const openAddModal = (
+    type: TransactionType = 'expense',
+    autoScan = false,
+    projectId = ''
+  ) => {
     setEditingTx(null);
     setModalDraft(null);
+    setModalInitialProjectId(projectId);
     setModalInitialType(type);
     setModalAutoScan(autoScan);
     setModalOpen(true);
@@ -295,6 +422,7 @@ export default function App() {
   const openEditModal = (tx: Transaction) => {
     setEditingTx(tx);
     setModalDraft(null);
+    setModalInitialProjectId('');
     setModalInitialType(tx.type);
     setModalAutoScan(false);
     setModalOpen(true);
@@ -386,25 +514,154 @@ export default function App() {
 
   const handleConfirmDelete = () => {
     if (!deleteTarget) return;
+    const previous = transactions;
     const next = transactions.filter((tx) => tx.id !== deleteTarget.id);
     persistTransactions(next, true);
     setDeleteTarget(null);
     setModalOpen(false);
     setEditingTx(null);
-    notify(t.toastDeleted);
+    notify(t.toastDeleted, previous);
   };
 
-  // Category Budgets
-  const handleUpdateCategoryBudget = (categoryId: CategoryId, limit: number) => {
-    const next = { ...categoryBudgets };
-    if (limit <= 0) {
-      delete next[categoryId];
-    } else {
-      next[categoryId] = limit;
+  const handleUndoDelete = () => {
+    if (!undoSnapshot) return;
+    persistTransactions(undoSnapshot, true);
+    setUndoSnapshot(null);
+    notify(lang === 'fr' ? 'Suppression annulée.' : 'Deletion undone.');
+  };
+
+  const handleBulkDelete = (ids: string[]) => {
+    if (ids.length === 0) return;
+    const idSet = new Set(ids);
+    const previous = transactions;
+    const next = transactions.filter((tx) => !idSet.has(tx.id));
+    persistTransactions(next, true);
+    notify(
+      lang === 'fr'
+        ? `${ids.length} opération${ids.length > 1 ? 's' : ''} supprimée${ids.length > 1 ? 's' : ''}.`
+        : `${ids.length} transaction${ids.length > 1 ? 's' : ''} deleted.`,
+      previous
+    );
+  };
+
+  const handleBulkUpdateCategory = (ids: string[], category: CategoryId) => {
+    if (ids.length === 0) return;
+    const idSet = new Set(ids);
+    const next = transactions.map((tx) => (idSet.has(tx.id) ? { ...tx, category } : tx));
+    persistTransactions(next, true);
+    notify(
+      lang === 'fr'
+        ? `${ids.length} opération${ids.length > 1 ? 's' : ''} recatégorisée${ids.length > 1 ? 's' : ''}.`
+        : `${ids.length} transaction${ids.length > 1 ? 's' : ''} updated.`
+    );
+  };
+
+  const handleSmartImportTransactions = (items: Omit<Transaction, 'id' | 'createdAt'>[]) => {
+    if (items.length === 0) return;
+    const now = Date.now();
+    const created: Transaction[] = items.map((item, idx) => ({
+      ...item,
+      id: makeId(`imp-${idx}`),
+      createdAt: now + idx,
+    }));
+    persistTransactions([...created, ...transactions], true);
+    setSmartImportOpen(false);
+    notify(
+      lang === 'fr'
+        ? `${created.length} opération${created.length > 1 ? 's' : ''} importée${created.length > 1 ? 's' : ''}.`
+        : `${created.length} transaction${created.length > 1 ? 's' : ''} imported.`
+    );
+  };
+
+  // Per-Month Category Budgets & Copy Previous Month
+  const handleUpdateMonthlyCategoryBudget = (
+    ym: string,
+    categoryId: CategoryId,
+    limit: number
+  ) => {
+    const cleanLimit = Math.max(0, Math.round(limit));
+    setMonthlyBudgets((prev) => {
+      const existing = prev[ym] ?? {
+        monthlyLimit: ym === currentYM ? settings.monthlyExpenseLimit : 0,
+        categories: {},
+      };
+      const nextCats = { ...existing.categories };
+      if (cleanLimit <= 0) {
+        delete nextCats[categoryId];
+      } else {
+        nextCats[categoryId] = cleanLimit;
+      }
+      const next: MonthlyBudgetsMap = {
+        ...prev,
+        [ym]: { ...existing, categories: nextCats },
+      };
+      saveMonthlyBudgets(next);
+      return next;
+    });
+
+    if (ym === currentYM) {
+      const next = { ...effectiveCurrentCategoryBudgets };
+      if (cleanLimit <= 0) {
+        delete next[categoryId];
+      } else {
+        next[categoryId] = cleanLimit;
+      }
+      setCategoryBudgets(next);
+      saveCategoryBudgets(next);
     }
-    setCategoryBudgets(next);
-    saveCategoryBudgets(next);
     notify(t.limitSaved);
+  };
+
+  const handleCopyPreviousMonthBudget = (targetYM: string) => {
+    const directPrevYM = shiftYearMonth(targetYM, -1);
+    let sourceYM: string | null = null;
+    const direct = monthlyBudgets[directPrevYM];
+    if (direct && (direct.monthlyLimit > 0 || Object.keys(direct.categories).length > 0)) {
+      sourceYM = directPrevYM;
+    } else {
+      const earlier = Object.keys(monthlyBudgets)
+        .filter(
+          (ym) =>
+            ym < targetYM &&
+            (monthlyBudgets[ym].monthlyLimit > 0 ||
+              Object.keys(monthlyBudgets[ym].categories).length > 0)
+        )
+        .sort((a, b) => b.localeCompare(a));
+      sourceYM = earlier[0] ?? null;
+    }
+
+    if (!sourceYM) {
+      notify(
+        lang === 'fr'
+          ? 'Aucun budget précédent à reconduire.'
+          : 'No previous budget found to copy.'
+      );
+      return;
+    }
+
+    const source = monthlyBudgets[sourceYM];
+    const copiedCategories = { ...source.categories };
+    const nextMap: MonthlyBudgetsMap = {
+      ...monthlyBudgets,
+      [targetYM]: {
+        monthlyLimit: source.monthlyLimit,
+        categories: copiedCategories,
+      },
+    };
+    setMonthlyBudgets(nextMap);
+    saveMonthlyBudgets(nextMap);
+
+    if (targetYM === currentYM) {
+      setCategoryBudgets(copiedCategories);
+      saveCategoryBudgets(copiedCategories);
+      updateSettings({ monthlyExpenseLimit: source.monthlyLimit });
+    }
+
+    notify(
+      lang === 'fr'
+        ? `Budget de ${formatMonthLabel(sourceYM, lang)} reconduit sur ${formatMonthLabel(targetYM, lang)}.`
+        : `Copied ${formatMonthLabel(sourceYM, lang)} budget into ${formatMonthLabel(targetYM, lang)}.`
+    );
   };
 
   // Savings Goals
@@ -620,17 +877,162 @@ export default function App() {
     saveQuickPresets(next);
   };
 
+  // Debts, Loans & Tontines
+  const handleSaveDebt = (payload: Omit<DebtRecord, 'id' | 'createdAt'>, existingId?: string) => {
+    if (existingId) {
+      const next = debts.map((d) => (d.id === existingId ? { ...d, ...payload } : d));
+      setDebts(next);
+      saveDebts(next);
+      notify(lang === 'fr' ? 'Suivi mis à jour.' : 'Record updated.');
+    } else {
+      const created: DebtRecord = {
+        ...payload,
+        id: makeId('debt'),
+        createdAt: Date.now(),
+      };
+      const next = [created, ...debts];
+      setDebts(next);
+      saveDebts(next);
+      notify(lang === 'fr' ? 'Suivi ajouté.' : 'Record added.');
+    }
+  };
+
+  const handleRecordDebtPayment = (
+    debtId: string,
+    amount: number,
+    createTransaction: boolean
+  ) => {
+    const target = debts.find((d) => d.id === debtId);
+    if (!target || amount <= 0) return;
+
+    const nextDebts = debts.map((d) =>
+      d.id === debtId
+        ? { ...d, paidAmount: Math.min(d.totalAmount, d.paidAmount + amount) }
+        : d
+    );
+    setDebts(nextDebts);
+    saveDebts(nextDebts);
+
+    if (createTransaction) {
+      const isIncome = target.kind === 'lent';
+      const prefix =
+        target.kind === 'tontine'
+          ? lang === 'fr'
+            ? 'Tontine'
+            : 'Tontine'
+          : lang === 'fr'
+            ? 'Remboursement'
+            : 'Repayment';
+      const createdTx: Transaction = {
+        id: makeId('debt-tx'),
+        type: isIncome ? 'income' : 'expense',
+        amount,
+        title: `${prefix} — ${target.personName}`,
+        category: isIncome ? 'gift' : 'other_expense',
+        date: toISODate(new Date()),
+        paymentMethod: target.paymentMethod,
+        note: target.note,
+        createdAt: Date.now(),
+      };
+      persistTransactions([createdTx, ...transactions], true);
+    }
+
+    notify(
+      createTransaction
+        ? lang === 'fr'
+          ? 'Versement et opération enregistrés.'
+          : 'Payment and transaction recorded.'
+        : lang === 'fr'
+          ? 'Versement enregistré.'
+          : 'Payment recorded.'
+    );
+  };
+
+  const handleDeleteDebt = (debtId: string) => {
+    const next = debts.filter((d) => d.id !== debtId);
+    setDebts(next);
+    saveDebts(next);
+    notify(lang === 'fr' ? 'Entrée supprimée.' : 'Entry deleted.');
+  };
+
+  // Event & Project Budgets
+  const handleSaveProject = (
+    payload: Omit<BudgetProject, 'id' | 'createdAt'>,
+    existingId?: string
+  ) => {
+    if (existingId) {
+      const next = projects.map((p) => (p.id === existingId ? { ...p, ...payload } : p));
+      setProjects(next);
+      saveProjects(next);
+      notify(lang === 'fr' ? 'Projet mis à jour.' : 'Project updated.');
+    } else {
+      const created: BudgetProject = {
+        ...payload,
+        id: makeId('proj'),
+        createdAt: Date.now(),
+      };
+      const next = [created, ...projects];
+      setProjects(next);
+      saveProjects(next);
+      notify(lang === 'fr' ? 'Projet créé.' : 'Project created.');
+    }
+  };
+
+  const handleDeleteProject = (projectId: string) => {
+    const next = projects.filter((p) => p.id !== projectId);
+    setProjects(next);
+    saveProjects(next);
+    notify(lang === 'fr' ? 'Projet supprimé.' : 'Project deleted.');
+  };
+
+  // Group Split -> Debts & Optional Expense Transaction
+  const handleCreateDebtsFromSplit = (
+    newDebts: Omit<DebtRecord, 'id' | 'createdAt'>[],
+    expenseTx?: Omit<Transaction, 'id' | 'createdAt'>
+  ) => {
+    const now = Date.now();
+    if (newDebts.length > 0) {
+      const createdDebts: DebtRecord[] = newDebts.map((d, idx) => ({
+        ...d,
+        id: makeId(`split-debt-${idx}`),
+        createdAt: now + idx,
+      }));
+      const nextDebts = [...createdDebts, ...debts];
+      setDebts(nextDebts);
+      saveDebts(nextDebts);
+    }
+    if (expenseTx) {
+      const createdTx: Transaction = {
+        ...expenseTx,
+        id: makeId('split-tx'),
+        createdAt: now,
+      };
+      persistTransactions([createdTx, ...transactions], true);
+    }
+    notify(
+      lang === 'fr'
+        ? `Partage enregistré (${newDebts.length} créance${newDebts.length > 1 ? 's' : ''} ajoutée${newDebts.length > 1 ? 's' : ''}).`
+        : `Split recorded (${newDebts.length} debt record${newDebts.length !== 1 ? 's' : ''} added).`
+    );
+  };
+
   // Reset / Sample / Backup Import / PDF Export
   const handleConfirmResetAll = () => {
     persistTransactions([], true);
     setCategoryBudgets({});
     saveCategoryBudgets({});
+    setMonthlyBudgets({});
+    saveMonthlyBudgets({});
     setSavingsGoals([]);
     saveSavingsGoals([]);
     setRecurringRules([]);
     saveRecurringRules([]);
     setWalletTransfers([]);
     saveWalletTransfers([]);
+    setDebts([]);
+    saveDebts([]);
+    setProjects([]);
+    saveProjects([]);
     setResetConfirmOpen(false);
     notify(t.toastCleared);
   };
@@ -645,21 +1047,30 @@ export default function App() {
   const handleLoadSampleData = () => {
     const sampleTx = buildSampleTransactions();
     const sampleBudgets = buildSampleCategoryBudgets();
+    const sampleMonthlyBudgets = buildSampleMonthlyBudgets();
     const sampleGoals = buildSampleSavingsGoals();
     const sampleRec = buildSampleRecurringRules();
     const sampleTransfers = buildSampleTransfers();
+    const sampleDebts = buildSampleDebts();
+    const sampleProjects = buildSampleProjects();
     const samplePresets = buildDefaultQuickPresets();
 
     setTransactions(sampleTx);
     saveTransactions(sampleTx, false);
     setCategoryBudgets(sampleBudgets);
     saveCategoryBudgets(sampleBudgets);
+    setMonthlyBudgets(sampleMonthlyBudgets);
+    saveMonthlyBudgets(sampleMonthlyBudgets);
     setSavingsGoals(sampleGoals);
     saveSavingsGoals(sampleGoals);
     setRecurringRules(sampleRec);
     saveRecurringRules(sampleRec);
     setWalletTransfers(sampleTransfers);
     saveWalletTransfers(sampleTransfers);
+    setDebts(sampleDebts);
+    saveDebts(sampleDebts);
+    setProjects(sampleProjects);
+    saveProjects(sampleProjects);
     setQuickPresets(samplePresets);
     saveQuickPresets(samplePresets);
     setDemoFlag(true);
@@ -673,6 +1084,10 @@ export default function App() {
       setCategoryBudgets(payload.categoryBudgets);
       saveCategoryBudgets(payload.categoryBudgets);
     }
+    if (payload.monthlyBudgets) {
+      setMonthlyBudgets(payload.monthlyBudgets);
+      saveMonthlyBudgets(payload.monthlyBudgets);
+    }
     if (payload.savingsGoals) {
       setSavingsGoals(payload.savingsGoals);
       saveSavingsGoals(payload.savingsGoals);
@@ -684,6 +1099,14 @@ export default function App() {
     if (payload.walletTransfers) {
       setWalletTransfers(payload.walletTransfers);
       saveWalletTransfers(payload.walletTransfers);
+    }
+    if (payload.debts) {
+      setDebts(payload.debts);
+      saveDebts(payload.debts);
+    }
+    if (payload.projects) {
+      setProjects(payload.projects);
+      saveProjects(payload.projects);
     }
     if (payload.customCategories) {
       setCustomCategories(payload.customCategories);
@@ -781,6 +1204,20 @@ export default function App() {
           <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
+              onClick={() => setRemindersOpen(true)}
+              aria-label={lang === 'fr' ? 'Rappels et échéances' : 'Reminders and due dates'}
+              className="relative min-h-[40px] min-w-[40px] rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center"
+            >
+              <Bell className="w-4 h-4" />
+              {upcomingReminders.length > 0 && (
+                <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-orange-600 text-white text-[10px] font-extrabold tabular-nums flex items-center justify-center">
+                  {upcomingReminders.length}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
               onClick={handleTogglePrivacy}
               aria-label={settings.privacyMode ? t.privacyShow : t.privacyHide}
               className="min-h-[40px] min-w-[40px] rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center"
@@ -845,6 +1282,21 @@ export default function App() {
                 : 'Currency: FCFA · Automatic local storage · Offline mode ready'}
             </p>
             <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setRemindersOpen(true)}
+                aria-label={lang === 'fr' ? 'Rappels et échéances' : 'Reminders and due dates'}
+                className="min-h-[36px] px-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap"
+              >
+                <Bell className="w-3.5 h-3.5" />
+                <span>{lang === 'fr' ? 'Rappels' : 'Reminders'}</span>
+                {upcomingReminders.length > 0 && (
+                  <span className="font-mono tabular-nums font-extrabold text-orange-600 dark:text-orange-400">
+                    ({upcomingReminders.length})
+                  </span>
+                )}
+              </button>
+
               <button
                 type="button"
                 onClick={handleTogglePrivacy}
@@ -926,15 +1378,16 @@ export default function App() {
               transactions={transactions}
               walletTransfers={walletTransfers}
               recurringRules={recurringRules}
-              categoryBudgets={categoryBudgets}
+              categoryBudgets={effectiveCurrentCategoryBudgets}
               savingsGoals={savingsGoals}
               quickPresets={quickPresets}
               customCategories={customCategories}
               localAIModel={localAIModel}
-              settings={settings}
+              settings={effectiveCurrentSettings}
               isDemo={isDemo}
               onQuickAdd={(type) => openAddModal(type, false)}
               onQuickScanReceipt={() => openAddModal('expense', true)}
+              onOpenSmartImport={() => setSmartImportOpen(true)}
               onApplyQuickPreset={handleApplyQuickPreset}
               onSaveNaturalEntry={handleSaveNaturalEntry}
               onEditNaturalEntry={handleEditNaturalEntry}
@@ -970,14 +1423,19 @@ export default function App() {
           {activeTab === 'planning' && (
             <PlanningView
               transactions={transactions}
-              settings={settings}
-              categoryBudgets={categoryBudgets}
+              settings={effectiveCurrentSettings}
+              categoryBudgets={effectiveCurrentCategoryBudgets}
+              monthlyBudgets={monthlyBudgets}
               savingsGoals={savingsGoals}
               recurringRules={recurringRules}
               walletTransfers={walletTransfers}
+              debts={debts}
+              projects={projects}
               customCategories={customCategories}
               initialSubTab={planningSubTab}
-              onUpdateCategoryBudget={handleUpdateCategoryBudget}
+              onUpdateMonthlyCategoryBudget={handleUpdateMonthlyCategoryBudget}
+              onUpdateMonthlyGlobalLimit={handleUpdateMonthlyGlobalLimit}
+              onCopyPreviousMonthBudget={handleCopyPreviousMonthBudget}
               onSaveGoal={handleSaveGoal}
               onAdjustGoalAmount={handleAdjustGoalAmount}
               onDeleteGoal={handleDeleteGoal}
@@ -992,12 +1450,23 @@ export default function App() {
               onAddTransfer={handleAddTransfer}
               onDeleteTransfer={handleDeleteTransfer}
               onUpdateOpeningBalance={handleUpdateOpeningBalance}
+              onSaveDebt={handleSaveDebt}
+              onRecordDebtPayment={handleRecordDebtPayment}
+              onDeleteDebt={handleDeleteDebt}
+              onSaveProject={handleSaveProject}
+              onDeleteProject={handleDeleteProject}
+              onAddTransactionForProject={(projectId) => openAddModal('expense', false, projectId)}
+              onEditTransaction={openEditModal}
+              onCreateDebtsFromSplit={handleCreateDebtsFromSplit}
+              onNotify={notify}
             />
           )}
 
           {activeTab === 'history' && (
             <HistoryView
               transactions={transactions}
+              recurringRules={recurringRules}
+              projects={projects}
               customCategories={customCategories}
               lang={lang}
               masked={settings.privacyMode}
@@ -1005,6 +1474,8 @@ export default function App() {
               onAddNew={(type) => openAddModal(type, false)}
               onEdit={openEditModal}
               onRequestDelete={(tx) => setDeleteTarget(tx)}
+              onBulkDelete={handleBulkDelete}
+              onBulkUpdateCategory={handleBulkUpdateCategory}
             />
           )}
 
@@ -1013,9 +1484,11 @@ export default function App() {
               transactions={transactions}
               walletTransfers={walletTransfers}
               recurringRules={recurringRules}
+              debts={debts}
               customCategories={customCategories}
+              monthlyBudgets={monthlyBudgets}
               localAIModel={localAIModel}
-              settings={settings}
+              settings={effectiveCurrentSettings}
               reportMonth={reportMonth}
               onChangeReportMonth={setReportMonth}
               onExportPdf={handleExportPdf}
@@ -1026,11 +1499,14 @@ export default function App() {
             <SettingsView
               snapshot={{
                 transactions,
-                settings,
-                categoryBudgets,
+                settings: effectiveCurrentSettings,
+                categoryBudgets: effectiveCurrentCategoryBudgets,
+                monthlyBudgets,
                 savingsGoals,
                 recurringRules,
                 walletTransfers,
+                debts,
+                projects,
                 customCategories,
                 quickPresets,
               }}
@@ -1043,6 +1519,8 @@ export default function App() {
               onOpenPinSetup={() => setPinSetupOpen(true)}
               onDisablePin={handleDisablePin}
               onLockNow={() => setIsLocked(true)}
+              onChangeAutoLockMinutes={(minutes) => updateSettings({ autoLockMinutes: minutes })}
+              onOpenSmartImport={() => setSmartImportOpen(true)}
               onUpdateMonthlyLimit={handleUpdateMonthlyLimit}
               onAddCustomCategory={handleAddCustomCategory}
               onDeleteCustomCategory={handleDeleteCustomCategory}
@@ -1150,6 +1628,8 @@ export default function App() {
           initialType={modalInitialType}
           editingTransaction={editingTx}
           initialDraft={modalDraft}
+          initialProjectId={modalInitialProjectId}
+          projects={projects}
           customCategories={customCategories}
           localAIModel={localAIModel}
           autoTriggerScan={modalAutoScan}
@@ -1157,11 +1637,37 @@ export default function App() {
             setModalOpen(false);
             setEditingTx(null);
             setModalDraft(null);
+            setModalInitialProjectId('');
             setModalAutoScan(false);
           }}
           onSave={handleSaveTransaction}
           onRequestDelete={(tx) => setDeleteTarget(tx)}
           onNotify={notify}
+        />
+
+        {/* Reminders & J-3 Local Notifications Drawer */}
+        <RemindersDrawer
+          open={remindersOpen}
+          reminders={upcomingReminders}
+          lang={lang}
+          masked={settings.privacyMode}
+          onClose={() => setRemindersOpen(false)}
+          onApplyRecurring={handleApplyRecurringRule}
+          onOpenDebts={() => {
+            setPlanningSubTab('debts');
+            setActiveTab('planning');
+          }}
+          onNotify={notify}
+        />
+
+        {/* Smart Import SMS Mobile Money & Bank CSV Modal */}
+        <SmartImportModal
+          open={smartImportOpen}
+          lang={lang}
+          customCategories={customCategories}
+          localAIModel={localAIModel}
+          onClose={() => setSmartImportOpen(false)}
+          onImportTransactions={handleSmartImportTransactions}
         />
 
         {/* PIN Setup Modal */}
@@ -1194,14 +1700,24 @@ export default function App() {
           onCancel={() => setResetConfirmOpen(false)}
         />
 
-        {/* Toast Feedback */}
+        {/* Toast Feedback (with 5-second Undo Delete action) */}
         {toast && (
           <div
             role="status"
             aria-live="polite"
-            className="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#0F3D91] dark:bg-blue-600 text-white text-xs font-semibold shadow-lg animate-fade-in whitespace-nowrap"
+            className="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#0F3D91] dark:bg-blue-600 text-white text-xs font-semibold shadow-lg animate-fade-in whitespace-nowrap inline-flex items-center gap-3"
           >
-            {toast}
+            <span>{toast}</span>
+            {undoSnapshot && (
+              <button
+                type="button"
+                onClick={handleUndoDelete}
+                className="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-bold inline-flex items-center gap-1 transition-colors whitespace-nowrap"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>{lang === 'fr' ? 'Annuler' : 'Undo'}</span>
+              </button>
+            )}
           </div>
         )}
       </div>

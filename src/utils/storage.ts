@@ -1,9 +1,12 @@
 import {
   AppDataSnapshot,
+  BudgetProject,
   BudgetSettings,
   CategoryBudgets,
   CategoryConfig,
+  DebtRecord,
   Language,
+  MonthlyBudgetsMap,
   PaymentMethod,
   QuickPreset,
   RecurringFrequency,
@@ -19,9 +22,12 @@ const TRANSACTIONS_KEY = 'mybudget_transactions_v1';
 const SETTINGS_KEY = 'mybudget_settings_v1';
 const DEMO_FLAG_KEY = 'mybudget_is_demo_v1';
 const CATEGORY_BUDGETS_KEY = 'mybudget_category_budgets_v2';
+const MONTHLY_BUDGETS_KEY = 'mybudget_monthly_budgets_v3';
 const SAVINGS_GOALS_KEY = 'mybudget_savings_goals_v2';
 const RECURRING_KEY = 'mybudget_recurring_v2';
 const TRANSFERS_KEY = 'mybudget_transfers_v2';
+const DEBTS_KEY = 'mybudget_debts_v2';
+const PROJECTS_KEY = 'mybudget_projects_v2';
 const CUSTOM_CATEGORIES_KEY = 'mybudget_custom_categories_v2';
 const QUICK_PRESETS_KEY = 'mybudget_quick_presets_v2';
 
@@ -38,6 +44,7 @@ export const DEFAULT_SETTINGS: BudgetSettings = {
   monthlyExpenseLimit: 250000,
   privacyMode: false,
   pinHash: null,
+  autoLockMinutes: 0,
   autoApplyRecurring: false,
   walletOpeningBalances: { ...DEFAULT_OPENING_BALANCES },
 };
@@ -86,6 +93,37 @@ export function buildSampleCategoryBudgets(): CategoryBudgets {
     housing: 100000,
     health: 25000,
     leisure: 20000,
+  };
+}
+
+export function getYearMonthKey(date: Date = new Date()): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+}
+
+export function shiftYearMonth(ym: string, deltaMonths: number): string {
+  const [y, m] = ym.split('-').map(Number);
+  const d = new Date(y || new Date().getFullYear(), (m ? m - 1 : new Date().getMonth()) + deltaMonths, 1);
+  return getYearMonthKey(d);
+}
+
+export function buildSampleMonthlyBudgets(): MonthlyBudgetsMap {
+  const currentYM = getYearMonthKey();
+  const prevYM = shiftYearMonth(currentYM, -1);
+  return {
+    [prevYM]: {
+      monthlyLimit: 240000,
+      categories: {
+        food: 70000,
+        transport: 30000,
+        housing: 95000,
+        health: 25000,
+        leisure: 20000,
+      },
+    },
+    [currentYM]: {
+      monthlyLimit: 250000,
+      categories: buildSampleCategoryBudgets(),
+    },
   };
 }
 
@@ -327,6 +365,66 @@ export function buildSampleTransfers(): WalletTransfer[] {
   ];
 }
 
+export function buildSampleDebts(): DebtRecord[] {
+  const now = new Date();
+  const nextMonth = toISODate(new Date(now.getFullYear(), now.getMonth() + 1, 5));
+  const inTwoWeeks = toISODate(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 14));
+  return [
+    {
+      id: 'debt-sample-1',
+      kind: 'tontine',
+      personName: 'Tontine Collègues (25 000/mois)',
+      totalAmount: 300000,
+      paidAmount: 100000,
+      dueDate: nextMonth,
+      paymentMethod: 'mobile_money',
+      note: 'Tour prévu dans 4 mois',
+      createdAt: Date.now() - 86400000 * 20,
+    },
+    {
+      id: 'debt-sample-2',
+      kind: 'lent',
+      personName: 'Moussa D.',
+      totalAmount: 35000,
+      paidAmount: 15000,
+      dueDate: inTwoWeeks,
+      paymentMethod: 'mobile_money',
+      note: 'Avance dépannage',
+      createdAt: Date.now() - 86400000 * 12,
+    },
+  ];
+}
+
+export function buildSampleProjects(): BudgetProject[] {
+  const now = new Date();
+  const start = toISODate(new Date(now.getFullYear(), now.getMonth(), 1));
+  const end = toISODate(new Date(now.getFullYear(), now.getMonth() + 2, 28));
+  return [
+    {
+      id: 'proj-sample-1',
+      name: 'Fêtes & Cérémonie de fin d’année',
+      budget: 150000,
+      color: '#EA580C',
+      icon: 'sparkles',
+      startDate: start,
+      endDate: end,
+      note: 'Cadeaux, repas de famille et déplacements',
+      createdAt: Date.now() - 86400000 * 15,
+    },
+    {
+      id: 'proj-sample-2',
+      name: 'Formation & Équipement Pro',
+      budget: 120000,
+      color: '#0F3D91',
+      icon: 'graduation',
+      startDate: start,
+      endDate: end,
+      note: 'Cours en ligne et accessoires de travail',
+      createdAt: Date.now() - 86400000 * 10,
+    },
+  ];
+}
+
 function safeReadJSON<T>(key: string): T | null {
   try {
     const raw = localStorage.getItem(key);
@@ -397,6 +495,10 @@ export function loadSettings(): BudgetSettings {
         : 250000,
     privacyMode: Boolean(parsed.privacyMode),
     pinHash: typeof parsed.pinHash === 'string' && parsed.pinHash.length > 0 ? parsed.pinHash : null,
+    autoLockMinutes:
+      typeof parsed.autoLockMinutes === 'number' && parsed.autoLockMinutes >= 0
+        ? parsed.autoLockMinutes
+        : 0,
     autoApplyRecurring: Boolean(parsed.autoApplyRecurring),
     walletOpeningBalances: {
       mobile_money: Number(opening.mobile_money) || 0,
@@ -421,6 +523,32 @@ export function loadCategoryBudgets(isDemo: boolean): CategoryBudgets {
 
 export function saveCategoryBudgets(budgets: CategoryBudgets): void {
   safeWriteJSON(CATEGORY_BUDGETS_KEY, budgets);
+}
+
+export function loadMonthlyBudgets(
+  isDemo: boolean,
+  fallbackLimit: number,
+  fallbackCategories: CategoryBudgets
+): MonthlyBudgetsMap {
+  const existing = safeReadJSON<MonthlyBudgetsMap>(MONTHLY_BUDGETS_KEY);
+  if (existing && typeof existing === 'object' && !Array.isArray(existing) && Object.keys(existing).length > 0) {
+    return existing;
+  }
+  const currentYM = getYearMonthKey();
+  const seeded: MonthlyBudgetsMap = isDemo
+    ? buildSampleMonthlyBudgets()
+    : {
+        [currentYM]: {
+          monthlyLimit: fallbackLimit,
+          categories: { ...fallbackCategories },
+        },
+      };
+  safeWriteJSON(MONTHLY_BUDGETS_KEY, seeded);
+  return seeded;
+}
+
+export function saveMonthlyBudgets(map: MonthlyBudgetsMap): void {
+  safeWriteJSON(MONTHLY_BUDGETS_KEY, map);
 }
 
 export function loadSavingsGoals(isDemo: boolean): SavingsGoal[] {
@@ -457,6 +585,30 @@ export function loadWalletTransfers(isDemo: boolean): WalletTransfer[] {
 
 export function saveWalletTransfers(transfers: WalletTransfer[]): void {
   safeWriteJSON(TRANSFERS_KEY, transfers);
+}
+
+export function loadDebts(isDemo: boolean): DebtRecord[] {
+  const existing = safeReadJSON<DebtRecord[]>(DEBTS_KEY);
+  if (Array.isArray(existing)) return existing;
+  const seed = isDemo ? buildSampleDebts() : [];
+  safeWriteJSON(DEBTS_KEY, seed);
+  return seed;
+}
+
+export function saveDebts(debts: DebtRecord[]): void {
+  safeWriteJSON(DEBTS_KEY, debts);
+}
+
+export function loadProjects(isDemo: boolean): BudgetProject[] {
+  const existing = safeReadJSON<BudgetProject[]>(PROJECTS_KEY);
+  if (Array.isArray(existing)) return existing;
+  const seed = isDemo ? buildSampleProjects() : [];
+  safeWriteJSON(PROJECTS_KEY, seed);
+  return seed;
+}
+
+export function saveProjects(projects: BudgetProject[]): void {
+  safeWriteJSON(PROJECTS_KEY, projects);
 }
 
 export function loadCustomCategories(): CategoryConfig[] {
@@ -588,9 +740,12 @@ export function exportFullBackupToJSON(snapshot: AppDataSnapshot): void {
 export interface ImportedBackupPayload {
   transactions: Transaction[];
   categoryBudgets?: CategoryBudgets;
+  monthlyBudgets?: MonthlyBudgetsMap;
   savingsGoals?: SavingsGoal[];
   recurringRules?: RecurringRule[];
   walletTransfers?: WalletTransfer[];
+  debts?: DebtRecord[];
+  projects?: BudgetProject[];
   customCategories?: CategoryConfig[];
   quickPresets?: QuickPreset[];
 }
@@ -619,6 +774,8 @@ export function parseImportedBackupJSON(text: string): ImportedBackupPayload | n
           date: item.date,
           paymentMethod: item.paymentMethod || 'cash',
           note: typeof item.note === 'string' ? item.note : undefined,
+          recurringId: typeof item.recurringId === 'string' ? item.recurringId : undefined,
+          projectId: typeof item.projectId === 'string' ? item.projectId : undefined,
           createdAt: typeof item.createdAt === 'number' ? item.createdAt : Date.now(),
         });
       }
@@ -630,9 +787,15 @@ export function parseImportedBackupJSON(text: string): ImportedBackupPayload | n
         parsed && typeof parsed.categoryBudgets === 'object' && !Array.isArray(parsed.categoryBudgets)
           ? parsed.categoryBudgets
           : undefined,
+      monthlyBudgets:
+        parsed && typeof parsed.monthlyBudgets === 'object' && !Array.isArray(parsed.monthlyBudgets)
+          ? parsed.monthlyBudgets
+          : undefined,
       savingsGoals: Array.isArray(parsed?.savingsGoals) ? parsed.savingsGoals : undefined,
       recurringRules: Array.isArray(parsed?.recurringRules) ? parsed.recurringRules : undefined,
       walletTransfers: Array.isArray(parsed?.walletTransfers) ? parsed.walletTransfers : undefined,
+      debts: Array.isArray(parsed?.debts) ? parsed.debts : undefined,
+      projects: Array.isArray(parsed?.projects) ? parsed.projects : undefined,
       customCategories: Array.isArray(parsed?.customCategories) ? parsed.customCategories : undefined,
       quickPresets: Array.isArray(parsed?.quickPresets) ? parsed.quickPresets : undefined,
     };

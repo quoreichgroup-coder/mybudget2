@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDownLeft, ArrowUpRight, Camera, Cpu, Loader2, Trash2, X } from 'lucide-react';
 import {
+  BudgetProject,
   CategoryConfig,
   CategoryId,
   Language,
@@ -26,6 +27,8 @@ interface TransactionModalProps {
   initialType: TransactionType;
   editingTransaction: Transaction | null;
   initialDraft?: ParsedNaturalEntry | null;
+  initialProjectId?: string;
+  projects: BudgetProject[];
   customCategories: CategoryConfig[];
   localAIModel: LocalAIModel;
   autoTriggerScan?: boolean;
@@ -79,6 +82,8 @@ export function TransactionModal({
   initialType,
   editingTransaction,
   initialDraft = null,
+  initialProjectId = '',
+  projects,
   customCategories,
   localAIModel,
   autoTriggerScan = false,
@@ -98,9 +103,15 @@ export function TransactionModal({
   );
   const [date, setDate] = useState<string>(toISODate(new Date()));
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('mobile_money');
+  const [projectId, setProjectId] = useState<string>('');
   const [note, setNote] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
   const [scanning, setScanning] = useState(false);
+
+  // Offline Multi-Currency Converter (EUR fixed parity 655.957, USD customizable)
+  const [inputCurrency, setInputCurrency] = useState<'FCFA' | 'EUR' | 'USD'>('FCFA');
+  const [foreignAmount, setForeignAmount] = useState<string>('');
+  const [usdRate, setUsdRate] = useState<number>(610);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -108,6 +119,8 @@ export function TransactionModal({
     if (!open) return;
     setError(null);
     setScanning(false);
+    setInputCurrency('FCFA');
+    setForeignAmount('');
     if (editingTransaction) {
       setType(editingTransaction.type);
       setAmountInput(String(editingTransaction.amount));
@@ -115,6 +128,7 @@ export function TransactionModal({
       setCategory(editingTransaction.category);
       setDate(editingTransaction.date);
       setPaymentMethod(editingTransaction.paymentMethod);
+      setProjectId(editingTransaction.projectId ?? '');
       setNote(editingTransaction.note ?? '');
     } else if (initialDraft) {
       setType(initialDraft.type);
@@ -123,6 +137,7 @@ export function TransactionModal({
       setCategory(initialDraft.category);
       setDate(initialDraft.date);
       setPaymentMethod(initialDraft.paymentMethod);
+      setProjectId(initialProjectId || '');
       setNote('');
     } else {
       setType(initialType);
@@ -131,12 +146,13 @@ export function TransactionModal({
       setCategory(initialType === 'income' ? 'salary' : 'food');
       setDate(toISODate(new Date()));
       setPaymentMethod('mobile_money');
+      setProjectId(initialProjectId || '');
       setNote('');
       if (autoTriggerScan) {
         window.setTimeout(() => fileInputRef.current?.click(), 180);
       }
     }
-  }, [open, editingTransaction, initialDraft, initialType, autoTriggerScan]);
+  }, [open, editingTransaction, initialDraft, initialProjectId, initialType, autoTriggerScan]);
 
   useEffect(() => {
     if (!open) return;
@@ -258,6 +274,7 @@ export function TransactionModal({
         category,
         date: date || toISODate(new Date()),
         paymentMethod,
+        projectId: projectId || undefined,
         note: note.trim() || undefined,
       },
       editingTransaction?.id
@@ -353,14 +370,91 @@ export function TransactionModal({
             </button>
           </div>
 
-          {/* Amount Input */}
+          {/* Amount Input + Offline EUR/USD -> FCFA Converter */}
           <div>
-            <label
-              htmlFor="tx-amount"
-              className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5"
-            >
-              {t.amountLabel}
-            </label>
+            <div className="flex items-center justify-between gap-2 mb-1.5">
+              <label
+                htmlFor="tx-amount"
+                className="block text-xs font-semibold text-slate-600 dark:text-slate-300"
+              >
+                {t.amountLabel}
+              </label>
+              <div className="inline-flex items-center gap-0.5 p-0.5 bg-slate-100 dark:bg-slate-800 rounded-lg">
+                {(['FCFA', 'EUR', 'USD'] as const).map((cur) => (
+                  <button
+                    key={cur}
+                    type="button"
+                    onClick={() => {
+                      setInputCurrency(cur);
+                      if (cur === 'FCFA') {
+                        setForeignAmount('');
+                      } else if (parsedAmount > 0) {
+                        const rate = cur === 'EUR' ? 655.957 : usdRate;
+                        setForeignAmount((parsedAmount / rate).toFixed(2));
+                      }
+                    }}
+                    className={`px-2 py-0.5 text-[11px] font-bold rounded-md transition-colors ${
+                      inputCurrency === cur
+                        ? 'bg-[#0F3D91] text-white'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    {cur}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {inputCurrency !== 'FCFA' && (
+              <div className="mb-2.5 p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/35 border border-blue-200/70 dark:border-blue-800/60 space-y-2">
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    inputMode="decimal"
+                    value={foreignAmount}
+                    onChange={(e) => {
+                      const val = e.target.value.replace(/[^0-9.,]/g, '');
+                      setForeignAmount(val);
+                      const num = parseFloat(val.replace(',', '.')) || 0;
+                      const rate = inputCurrency === 'EUR' ? 655.957 : usdRate;
+                      setAmountInput(num > 0 ? String(Math.round(num * rate)) : '');
+                      setError(null);
+                    }}
+                    placeholder={inputCurrency === 'EUR' ? 'Ex: 14.99 EUR' : 'Ex: 25.00 USD'}
+                    className="flex-1 h-10 px-3 text-sm font-bold font-mono tabular-nums bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-[#1D4ED8]"
+                  />
+                  <span className="text-xs font-bold text-[#0F3D91] dark:text-blue-300 shrink-0">
+                    {inputCurrency} → FCFA
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
+                  <span>
+                    {inputCurrency === 'EUR'
+                      ? '1 EUR = 655,957 FCFA (fixe)'
+                      : `1 USD = ${usdRate} FCFA`}
+                  </span>
+                  {inputCurrency === 'USD' && (
+                    <label className="inline-flex items-center gap-1.5">
+                      <span>{lang === 'fr' ? 'Taux :' : 'Rate:'}</span>
+                      <input
+                        type="number"
+                        min={100}
+                        max={2000}
+                        value={usdRate}
+                        onChange={(e) => {
+                          const r = Math.max(100, Number(e.target.value) || 610);
+                          setUsdRate(r);
+                          const num = parseFloat(foreignAmount.replace(',', '.')) || 0;
+                          if (num > 0) setAmountInput(String(Math.round(num * r)));
+                        }}
+                        className="w-16 h-7 px-1.5 text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md"
+                      />
+                    </label>
+                  )}
+                </div>
+              </div>
+            )}
+
             <div className="relative">
               <input
                 id="tx-amount"
@@ -375,6 +469,7 @@ export function TransactionModal({
                 onChange={(e) => {
                   const digits = e.target.value.replace(/\D/g, '').slice(0, 11);
                   setAmountInput(digits);
+                  setInputCurrency('FCFA');
                   setError(null);
                 }}
                 placeholder={t.amountPlaceholder}
@@ -541,6 +636,33 @@ export function TransactionModal({
               </select>
             </div>
           </div>
+
+          {/* Optional Event / Project Tag */}
+          {projects.length > 0 && (
+            <div>
+              <label
+                htmlFor="tx-project"
+                className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5"
+              >
+                {lang === 'fr' ? 'Projet / Événement (optionnel)' : 'Project / Event (optional)'}
+              </label>
+              <select
+                id="tx-project"
+                value={projectId}
+                onChange={(e) => setProjectId(e.target.value)}
+                className="w-full h-11 px-3.5 text-sm font-medium text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#1D4ED8]"
+              >
+                <option value="">
+                  {lang === 'fr' ? '— Aucun projet —' : '— No project —'}
+                </option>
+                {projects.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
 
           {/* Note */}
           <div>

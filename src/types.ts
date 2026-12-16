@@ -70,6 +70,7 @@ export interface Transaction {
   paymentMethod: PaymentMethod;
   note?: string;
   recurringId?: string;
+  projectId?: string;
   createdAt: number;
 }
 
@@ -118,7 +119,51 @@ export interface QuickPreset {
   paymentMethod: PaymentMethod;
 }
 
+export type DebtKind = 'lent' | 'borrowed' | 'tontine';
+
+export interface DebtRecord {
+  id: string;
+  kind: DebtKind;
+  personName: string; // Person or tontine group name
+  totalAmount: number;
+  paidAmount: number;
+  dueDate?: string; // YYYY-MM-DD
+  paymentMethod: PaymentMethod;
+  note?: string;
+  createdAt: number;
+}
+
+export interface BudgetProject {
+  id: string;
+  name: string;
+  budget: number; // Target budget in FCFA
+  color: string;
+  icon: CustomIconName;
+  startDate?: string; // YYYY-MM-DD
+  endDate?: string; // YYYY-MM-DD
+  note?: string;
+  createdAt: number;
+}
+
+export interface ReminderItem {
+  id: string;
+  kind: 'recurring' | 'debt' | 'tontine';
+  title: string;
+  amount: number;
+  dueDate: string; // YYYY-MM-DD
+  daysUntil: number; // negative = overdue, 0 = today, 1..3 = upcoming
+  sourceId: string;
+  isIncome: boolean;
+}
+
 export type CategoryBudgets = Record<string, number>;
+
+export interface MonthlyBudgetRecord {
+  monthlyLimit: number; // Global monthly expense limit for YYYY-MM
+  categories: CategoryBudgets; // Category limits for YYYY-MM
+}
+
+export type MonthlyBudgetsMap = Record<string, MonthlyBudgetRecord>; // Keyed by YYYY-MM
 
 export type WalletOpeningBalances = Record<PaymentMethod, number>;
 
@@ -128,6 +173,7 @@ export interface BudgetSettings {
   monthlyExpenseLimit: number; // 0 means no limit set
   privacyMode: boolean;
   pinHash: string | null;
+  autoLockMinutes: number; // 0 = disabled, or 2 / 5 / 15 minutes
   autoApplyRecurring: boolean;
   walletOpeningBalances: WalletOpeningBalances;
 }
@@ -136,9 +182,12 @@ export interface AppDataSnapshot {
   transactions: Transaction[];
   settings: BudgetSettings;
   categoryBudgets: CategoryBudgets;
+  monthlyBudgets?: MonthlyBudgetsMap;
   savingsGoals: SavingsGoal[];
   recurringRules: RecurringRule[];
   walletTransfers: WalletTransfer[];
+  debts: DebtRecord[];
+  projects: BudgetProject[];
   customCategories: CategoryConfig[];
   quickPresets: QuickPreset[];
 }

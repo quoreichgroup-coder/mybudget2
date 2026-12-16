@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowDownLeft,
@@ -10,6 +10,9 @@ import {
   Cpu,
   Eye,
   EyeOff,
+  MessageSquareText,
+  Mic,
+  MicOff,
   Plus,
   Trash2,
   TrendingDown,
@@ -59,6 +62,7 @@ interface DashboardViewProps {
   isDemo: boolean;
   onQuickAdd: (type: TransactionType) => void;
   onQuickScanReceipt: () => void;
+  onOpenSmartImport: () => void;
   onApplyQuickPreset: (preset: QuickPreset) => void;
   onSaveNaturalEntry: (entry: ParsedNaturalEntry) => void;
   onEditNaturalEntry: (entry: ParsedNaturalEntry) => void;
@@ -88,6 +92,7 @@ export function DashboardView({
   isDemo,
   onQuickAdd,
   onQuickScanReceipt,
+  onOpenSmartImport,
   onApplyQuickPreset,
   onSaveNaturalEntry,
   onEditNaturalEntry,
@@ -108,6 +113,67 @@ export function DashboardView({
   const t = TRANSLATIONS[lang];
 
   const [aiQuery, setAiQuery] = useState('');
+  const [isListening, setIsListening] = useState(false);
+  const recognitionRef = useRef<{ stop: () => void } | null>(null);
+
+  const speechSupported =
+    typeof window !== 'undefined' &&
+    Boolean(
+      (window as unknown as { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown })
+        .SpeechRecognition ||
+        (window as unknown as { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown })
+          .webkitSpeechRecognition
+    );
+
+  const toggleVoiceInput = () => {
+    if (isListening) {
+      recognitionRef.current?.stop();
+      setIsListening(false);
+      return;
+    }
+    const win = window as unknown as {
+      SpeechRecognition?: new () => {
+        lang: string;
+        interimResults: boolean;
+        maxAlternatives: number;
+        onresult: ((ev: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+        onerror: (() => void) | null;
+        onend: (() => void) | null;
+        start: () => void;
+        stop: () => void;
+      };
+      webkitSpeechRecognition?: new () => {
+        lang: string;
+        interimResults: boolean;
+        maxAlternatives: number;
+        onresult: ((ev: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+        onerror: (() => void) | null;
+        onend: (() => void) | null;
+        start: () => void;
+        stop: () => void;
+      };
+    };
+    const SpeechCtor = win.SpeechRecognition || win.webkitSpeechRecognition;
+    if (!SpeechCtor) return;
+    try {
+      const rec = new SpeechCtor();
+      rec.lang = lang === 'fr' ? 'fr-FR' : 'en-US';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      rec.onresult = (ev) => {
+        const transcript = ev.results?.[0]?.[0]?.transcript;
+        if (transcript) setAiQuery(transcript);
+      };
+      rec.onerror = () => setIsListening(false);
+      rec.onend = () => setIsListening(false);
+      recognitionRef.current = rec;
+      setIsListening(true);
+      rec.start();
+    } catch {
+      setIsListening(false);
+    }
+  };
+
   const parsedNatural = useMemo(
     () => parseNaturalEntry(aiQuery, localAIModel),
     [aiQuery, localAIModel]
@@ -419,20 +485,27 @@ export function DashboardView({
             </button>
           </div>
 
-          {/* Scan Receipt Shortcut */}
-          <button
-            type="button"
-            onClick={onQuickScanReceipt}
-            className="min-h-[46px] px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#1D4ED8] text-slate-800 dark:text-slate-100 flex items-center justify-between gap-3 transition-colors"
-          >
-            <span className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold">
-              <Camera className="w-4 h-4 text-[#0F3D91] dark:text-blue-400" />
-              <span>{t.scanReceiptBtn}</span>
-            </span>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              {lang === 'fr' ? 'Photo / Reçu Mobile Money' : 'Photo / Receipt'}
-            </span>
-          </button>
+          {/* Scan Receipt & SMS/CSV Smart Import Shortcuts */}
+          <div className="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={onQuickScanReceipt}
+              className="min-h-[46px] px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#1D4ED8] text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+            >
+              <Camera className="w-4 h-4 text-[#0F3D91] dark:text-blue-400 shrink-0" />
+              <span className="text-xs font-bold truncate">{t.scanReceiptBtn}</span>
+            </button>
+            <button
+              type="button"
+              onClick={onOpenSmartImport}
+              className="min-h-[46px] px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-orange-500 text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+            >
+              <MessageSquareText className="w-4 h-4 text-orange-600 dark:text-orange-400 shrink-0" />
+              <span className="text-xs font-bold truncate">
+                {lang === 'fr' ? 'Import SMS / CSV' : 'SMS / CSV Import'}
+              </span>
+            </button>
+          </div>
 
           {/* Monthly Snapshot & Budget Utilization Card */}
           <section className="flex-1 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col justify-between">
@@ -550,17 +623,38 @@ export function DashboardView({
         </div>
 
         <form onSubmit={handleNaturalSubmit} className="flex flex-col sm:flex-row gap-2.5">
-          <input
-            type="text"
-            value={aiQuery}
-            onChange={(e) => setAiQuery(e.target.value)}
-            placeholder={
-              lang === 'fr'
-                ? 'Écrivez naturellement : montant + libellé + moyen...'
-                : 'Type naturally: amount + label + wallet...'
-            }
-            className="flex-1 min-w-0 h-11 px-4 text-sm text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-500/15"
-          />
+          <div className="flex-1 min-w-0 flex items-center gap-2">
+            <input
+              type="text"
+              value={aiQuery}
+              onChange={(e) => setAiQuery(e.target.value)}
+              placeholder={
+                isListening
+                  ? lang === 'fr'
+                    ? 'Écoute en cours… parlez maintenant'
+                    : 'Listening… speak now'
+                  : lang === 'fr'
+                    ? 'Écrivez ou dictez : montant + libellé + moyen...'
+                    : 'Type or speak: amount + label + wallet...'
+              }
+              className="flex-1 min-w-0 h-11 px-4 text-sm text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-500/15"
+            />
+            {speechSupported && (
+              <button
+                type="button"
+                onClick={toggleVoiceInput}
+                aria-label={lang === 'fr' ? 'Saisie vocale' : 'Voice dictation'}
+                title={lang === 'fr' ? 'Dicter au micro' : 'Voice dictation'}
+                className={`min-h-[44px] min-w-[44px] rounded-xl border flex items-center justify-center transition-colors shrink-0 ${
+                  isListening
+                    ? 'bg-orange-600 border-orange-600 text-white animate-pulse'
+                    : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#1D4ED8] hover:text-[#0F3D91]'
+                }`}
+              >
+                {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+              </button>
+            )}
+          </div>
           <button
             type="submit"
             disabled={!parsedNatural}

@@ -51,6 +51,12 @@ import {
   parseImportedBackupJSON,
 } from '../utils/storage';
 import {
+  decryptBackupWithPassword,
+  downloadEncryptedBackupFile,
+  encryptBackupWithPassword,
+  isEncryptedBackupPayload,
+} from '../utils/cryptoBackup';
+import {
   LocalAIModel,
   exportModelAsJSON,
   exportModelAsStandaloneJS,
@@ -77,6 +83,8 @@ interface SettingsViewProps {
   onOpenPinSetup: () => void;
   onDisablePin: () => void;
   onLockNow: () => void;
+  onChangeAutoLockMinutes: (minutes: number) => void;
+  onOpenSmartImport: () => void;
   onUpdateMonthlyLimit: (limit: number) => void;
   onAddCustomCategory: (cat: Omit<CategoryConfig, 'id' | 'isCustom'>) => void;
   onDeleteCustomCategory: (id: string) => void;
@@ -100,6 +108,8 @@ export function SettingsView({
   onOpenPinSetup,
   onDisablePin,
   onLockNow,
+  onChangeAutoLockMinutes,
+  onOpenSmartImport,
   onUpdateMonthlyLimit,
   onAddCustomCategory,
   onDeleteCustomCategory,
@@ -182,18 +192,101 @@ export function SettingsView({
     setPresetAmount('');
   };
 
+  // Encrypted Backup (AES-256-GCM) state
+  const [vaultPassword, setVaultPassword] = useState('');
+  const [vaultConfirm, setVaultConfirm] = useState('');
+  const [vaultBusy, setVaultBusy] = useState(false);
+  const [pendingEncryptedText, setPendingEncryptedText] = useState<string | null>(null);
+  const [unlockPassword, setUnlockPassword] = useState('');
+  const [unlockError, setUnlockError] = useState<string | null>(null);
+
+  const handleExportEncrypted = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (vaultPassword.trim().length < 4) {
+      onNotify(
+        lang === 'fr'
+          ? 'Choisissez un mot de passe d’au moins 4 caractères.'
+          : 'Choose a password of at least 4 characters.'
+      );
+      return;
+    }
+    if (vaultPassword !== vaultConfirm) {
+      onNotify(
+        lang === 'fr'
+          ? 'Les deux mots de passe ne correspondent pas.'
+          : 'The two passwords do not match.'
+      );
+      return;
+    }
+    setVaultBusy(true);
+    try {
+      const encrypted = await encryptBackupWithPassword(snapshot, vaultPassword);
+      downloadEncryptedBackupFile(encrypted);
+      setVaultPassword('');
+      setVaultConfirm('');
+      onNotify(
+        lang === 'fr'
+          ? 'Sauvegarde chiffrée AES-256 téléchargée (.mybudget.json).'
+          : 'AES-256 encrypted backup downloaded (.mybudget.json).'
+      );
+    } catch {
+      onNotify(
+        lang === 'fr'
+          ? 'Impossible de chiffrer la sauvegarde sur ce navigateur.'
+          : 'Unable to encrypt backup in this browser.'
+      );
+    } finally {
+      setVaultBusy(false);
+    }
+  };
+
+  const handleUnlockEncryptedBackup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!pendingEncryptedText || !unlockPassword.trim()) return;
+    setVaultBusy(true);
+    setUnlockError(null);
+    try {
+      const imported = await decryptBackupWithPassword(pendingEncryptedText, unlockPassword);
+      onImportBackup(imported);
+      setPendingEncryptedText(null);
+      setUnlockPassword('');
+      onNotify(
+        lang === 'fr'
+          ? 'Sauvegarde chiffrée déverrouillée et restaurée.'
+          : 'Encrypted backup unlocked and restored.'
+      );
+    } catch (err) {
+      const code = err instanceof Error ? err.message : '';
+      setUnlockError(
+        code === 'WRONG_PASSWORD'
+          ? lang === 'fr'
+            ? 'Mot de passe incorrect. Veuillez réessayer.'
+            : 'Incorrect password. Please try again.'
+          : t.importError
+      );
+    } finally {
+      setVaultBusy(false);
+    }
+  };
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       const content = typeof reader.result === 'string' ? reader.result : '';
-      const imported = parseImportedBackupJSON(content);
-      if (!imported) {
-        onNotify(t.importError);
+      if (isEncryptedBackupPayload(content)) {
+        setPendingEncryptedText(content);
+        setUnlockPassword('');
+        setUnlockError(null);
       } else {
-        onImportBackup(imported);
-        onNotify(t.importSuccess);
+        const imported = parseImportedBackupJSON(content);
+        if (!imported) {
+          onNotify(t.importError);
+        } else {
+          onImportBackup(imported);
+          onNotify(t.importSuccess);
+        }
       }
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
@@ -398,6 +491,28 @@ export function SettingsView({
               <span>{settings.privacyMode ? t.privacyShow : t.privacyHide}</span>
             </button>
           </div>
+
+          {settings.pinHash && (
+            <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+              <label
+                htmlFor="autolock-select"
+                className="text-xs font-semibold text-slate-700 dark:text-slate-300"
+              >
+                {lang === 'fr' ? 'Verrouillage auto (inactivité)' : 'Auto-lock after inactivity'}
+              </label>
+              <select
+                id="autolock-select"
+                value={settings.autoLockMinutes}
+                onChange={(e) => onChangeAutoLockMinutes(Number(e.target.value) || 0)}
+                className="h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100"
+              >
+                <option value={0}>{lang === 'fr' ? 'Désactivé' : 'Off'}</option>
+                <option value={2}>2 min</option>
+                <option value={5}>5 min</option>
+                <option value={15}>15 min</option>
+              </select>
+            </div>
+          )}
         </section>
 
         {/* Global Monthly Expense Limit */}
@@ -971,12 +1086,126 @@ export function SettingsView({
 
             <button
               type="button"
+              onClick={onOpenSmartImport}
+              className="min-h-[48px] px-4 py-2.5 rounded-xl border border-orange-300 dark:border-orange-800 bg-orange-50/70 dark:bg-orange-950/40 hover:bg-orange-100 dark:hover:bg-orange-900/40 text-sm font-bold text-orange-800 dark:text-orange-300 flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+            >
+              <Upload className="w-4 h-4" />
+              <span>{lang === 'fr' ? 'Import SMS / CSV' : 'SMS / CSV Import'}</span>
+            </button>
+
+            <button
+              type="button"
               onClick={onLoadSampleData}
               className="min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
             >
               <RotateCcw className="w-4 h-4 text-slate-500" />
               <span>{t.loadSampleBtn}</span>
             </button>
+          </div>
+
+          {/* Encrypted AES-256 Vault Export & Unlock Panel */}
+          <div className="mt-5 pt-5 border-t border-slate-100 dark:border-slate-800 space-y-4">
+            <div className="flex items-start gap-2.5">
+              <Shield className="w-4 h-4 text-[#0F3D91] dark:text-blue-400 mt-0.5 shrink-0" />
+              <div>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                  {lang === 'fr'
+                    ? 'Sauvegarde chiffrée par mot de passe (AES-256 local)'
+                    : 'Password-Encrypted Backup (Local AES-256)'}
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  {lang === 'fr'
+                    ? 'Chiffrez vos finances avant de les envoyer sur WhatsApp, Drive ou par e-mail. Pour restaurer un fichier chiffré, utilisez le bouton Importer JSON ci-dessus.'
+                    : 'Encrypt your backup before saving it to Drive, WhatsApp, or email. Use the Import JSON button above to unlock and restore an encrypted file.'}
+                </p>
+              </div>
+            </div>
+
+            {pendingEncryptedText && (
+              <form
+                onSubmit={handleUnlockEncryptedBackup}
+                className="rounded-2xl border border-blue-200 dark:border-blue-800 bg-blue-50/60 dark:bg-blue-950/40 p-4 space-y-3"
+              >
+                <p className="text-xs font-bold text-[#0F3D91] dark:text-blue-300">
+                  {lang === 'fr'
+                    ? 'Fichier chiffré détecté — saisissez le mot de passe pour restaurer :'
+                    : 'Encrypted vault detected — enter password to restore:'}
+                </p>
+                <div className="flex flex-col sm:flex-row gap-2.5">
+                  <input
+                    type="password"
+                    required
+                    value={unlockPassword}
+                    onChange={(e) => setUnlockPassword(e.target.value)}
+                    placeholder={lang === 'fr' ? 'Mot de passe du coffre…' : 'Vault password…'}
+                    className="flex-1 min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white"
+                  />
+                  <button
+                    type="submit"
+                    disabled={vaultBusy}
+                    className="min-h-[44px] px-4 rounded-xl bg-[#0F3D91] hover:bg-[#1D4ED8] text-white text-sm font-bold whitespace-nowrap disabled:opacity-60"
+                  >
+                    {lang === 'fr' ? 'Déverrouiller & Restaurer' : 'Unlock & Restore'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPendingEncryptedText(null);
+                      setUnlockPassword('');
+                      setUnlockError(null);
+                    }}
+                    className="min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap"
+                  >
+                    {t.cancelBtn}
+                  </button>
+                </div>
+                {unlockError && (
+                  <p className="text-xs font-semibold text-red-600 dark:text-red-400">
+                    {unlockError}
+                  </p>
+                )}
+              </form>
+            )}
+
+            <form
+              onSubmit={handleExportEncrypted}
+              className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end"
+            >
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                  {lang === 'fr' ? 'Mot de passe (min. 4 car.)' : 'Password (min. 4 chars)'}
+                </label>
+                <input
+                  type="password"
+                  value={vaultPassword}
+                  onChange={(e) => setVaultPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm text-slate-900 dark:text-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                  {lang === 'fr' ? 'Confirmer le mot de passe' : 'Confirm password'}
+                </label>
+                <input
+                  type="password"
+                  value={vaultConfirm}
+                  onChange={(e) => setVaultConfirm(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm text-slate-900 dark:text-white"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={vaultBusy || vaultPassword.length < 4}
+                className="min-h-[44px] px-4 rounded-xl bg-[#0F3D91] hover:bg-[#1D4ED8] disabled:opacity-50 text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 whitespace-nowrap"
+              >
+                <Lock className="w-4 h-4" />
+                <span>
+                  {lang === 'fr' ? 'Exporter chiffré (AES-256)' : 'Export Encrypted (AES-256)'}
+                </span>
+              </button>
+            </form>
           </div>
 
           <div className="mt-5 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
