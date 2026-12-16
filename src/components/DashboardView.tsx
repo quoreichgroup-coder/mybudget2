@@ -249,18 +249,25 @@ export function DashboardView({
 
   const expensePoolTotal = expensePool.reduce((sum, tx) => sum + tx.amount, 0);
 
-  const categoryTotalsMap = new Map<CategoryId, number>();
+  const categoryAggMap = new Map<CategoryId, { total: number; count: number }>();
   for (const tx of expensePool) {
-    categoryTotalsMap.set(tx.category, (categoryTotalsMap.get(tx.category) ?? 0) + tx.amount);
+    const prev = categoryAggMap.get(tx.category) ?? { total: 0, count: 0 };
+    categoryAggMap.set(tx.category, { total: prev.total + tx.amount, count: prev.count + 1 });
   }
 
-  const topCategories = Array.from(categoryTotalsMap.entries())
-    .sort((a, b) => b[1] - a[1])
-    .map(([categoryId, total]) => ({
-      category: getCategoryById(categoryId, customCategories),
-      total,
-      pct: expensePoolTotal > 0 ? Math.round((total / expensePoolTotal) * 100) : 0,
-    }));
+  const topCategories = Array.from(categoryAggMap.entries())
+    .sort((a, b) => b[1].total - a[1].total)
+    .map(([categoryId, stats]) => {
+      const exactPct = expensePoolTotal > 0 ? (stats.total / expensePoolTotal) * 100 : 0;
+      return {
+        category: getCategoryById(categoryId, customCategories),
+        total: stats.total,
+        pct: Math.round(exactPct),
+        exactPct,
+        count: stats.count,
+        avg: stats.count > 0 ? Math.round(stats.total / stats.count) : 0,
+      };
+    });
 
   return (
     <div className="space-y-6">
@@ -490,7 +497,7 @@ export function DashboardView({
             <button
               type="button"
               onClick={onQuickScanReceipt}
-              className="min-h-[46px] px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#1D4ED8] text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+              className="min-h-[46px] px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#1D4ED8] hover:bg-slate-50 dark:hover:bg-slate-800/80 text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 transition-all active:scale-[0.98] whitespace-nowrap"
             >
               <Camera className="w-4 h-4 text-[#0F3D91] dark:text-blue-400 shrink-0" />
               <span className="text-xs font-bold truncate">{t.scanReceiptBtn}</span>
@@ -498,7 +505,7 @@ export function DashboardView({
             <button
               type="button"
               onClick={onOpenSmartImport}
-              className="min-h-[46px] px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-orange-500 text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+              className="min-h-[46px] px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-orange-500 hover:bg-slate-50 dark:hover:bg-slate-800/80 text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 transition-all active:scale-[0.98] whitespace-nowrap"
             >
               <MessageSquareText className="w-4 h-4 text-orange-600 dark:text-orange-400 shrink-0" />
               <span className="text-xs font-bold truncate">
@@ -781,9 +788,9 @@ export function DashboardView({
       )}
 
       {/* Main Content Split: Recent Transactions + Expense Breakdown Donut */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Recent Transactions */}
-        <section className="lg:col-span-6 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+        <section className="lg:col-span-6 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col">
           <div className="px-5 sm:px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-4">
             <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
               {t.recentTransactions}
@@ -932,7 +939,7 @@ export function DashboardView({
 
       {/* Category Budgets & Savings Goals Overview Strip */}
       {(Object.keys(categoryBudgets).length > 0 || savingsGoals.length > 0) && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Top Category Budgets */}
           <section className="lg:col-span-6 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between gap-2">

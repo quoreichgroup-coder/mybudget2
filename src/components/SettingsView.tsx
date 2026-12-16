@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import {
   Check,
+  Cloud,
   Code2,
   Cpu,
   Database,
@@ -11,6 +12,8 @@ import {
   FileSpreadsheet,
   Globe,
   Lock,
+  LogIn,
+  LogOut,
   Moon,
   Plus,
   Printer,
@@ -23,8 +26,10 @@ import {
   Target,
   Trash2,
   Upload,
+  User as UserIcon,
   Zap,
 } from 'lucide-react';
+import type { User } from 'firebase/auth';
 import {
   AppDataSnapshot,
   BudgetSettings,
@@ -74,6 +79,12 @@ import { PWAInstallButton } from './PWAInstallButton';
 
 interface SettingsViewProps {
   snapshot: AppDataSnapshot;
+  authUser: User | null;
+  cloudSyncing: boolean;
+  canMigrateLocalToCloud: boolean;
+  onSignInWithGoogle: () => Promise<unknown>;
+  onSignOut: () => Promise<void>;
+  onMigrateLocalToCloud: () => Promise<void>;
   localAIModel: LocalAIModel;
   onRetrainLocalAI: () => void;
   onImportLocalAI: (model: LocalAIModel) => void;
@@ -99,6 +110,12 @@ interface SettingsViewProps {
 
 export function SettingsView({
   snapshot,
+  authUser,
+  cloudSyncing,
+  canMigrateLocalToCloud,
+  onSignInWithGoogle,
+  onSignOut,
+  onMigrateLocalToCloud,
   localAIModel,
   onRetrainLocalAI,
   onImportLocalAI,
@@ -326,6 +343,90 @@ export function SettingsView({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Account & Cloud Backend Sync */}
+        <section className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5 min-w-0">
+              {authUser?.photoURL ? (
+                <img
+                  src={authUser.photoURL}
+                  alt={authUser.displayName || 'Account'}
+                  referrerPolicy="no-referrer"
+                  className="w-12 h-12 rounded-2xl object-cover border border-slate-200 dark:border-slate-700 shrink-0"
+                />
+              ) : (
+                <span className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-[#0F3D91] dark:text-blue-300 flex items-center justify-center shrink-0">
+                  {authUser ? <UserIcon className="w-5 h-5" /> : <Cloud className="w-5 h-5" />}
+                </span>
+              )}
+
+              <div className="min-w-0">
+                <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 truncate">
+                  {authUser
+                    ? authUser.displayName || authUser.email || (lang === 'fr' ? 'Mon compte' : 'My account')
+                    : lang === 'fr'
+                      ? 'Compte & Synchronisation Cloud'
+                      : 'Account & Cloud Sync'}
+                </h2>
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate">
+                  {authUser
+                    ? `${authUser.email ?? ''} · ${
+                        lang === 'fr'
+                          ? 'Données synchronisées en temps réel'
+                          : 'Data synced in real time'
+                      }`
+                    : lang === 'fr'
+                      ? 'Mode local actif. Connectez-vous avec Google pour synchroniser vos données sur tous vos appareils.'
+                      : 'Local mode active. Sign in with Google to sync your budget across all your devices.'}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              {authUser ? (
+                <>
+                  {canMigrateLocalToCloud && (
+                    <button
+                      type="button"
+                      disabled={cloudSyncing}
+                      onClick={() => void onMigrateLocalToCloud()}
+                      className="min-h-[42px] px-4 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/50 border border-blue-200 dark:border-blue-800/70 text-xs font-bold text-[#0F3D91] dark:text-blue-300 inline-flex items-center gap-2 transition-colors whitespace-nowrap disabled:opacity-60"
+                    >
+                      <Upload className="w-4 h-4" />
+                      <span>
+                        {lang === 'fr'
+                          ? 'Importer données locales'
+                          : 'Import local data'}
+                      </span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    disabled={cloudSyncing}
+                    onClick={() => void onSignOut()}
+                    className="min-h-[42px] px-4 py-2 rounded-xl bg-orange-50 dark:bg-orange-950/40 hover:bg-orange-100 dark:hover:bg-orange-900/40 border border-orange-200 dark:border-orange-800/70 text-xs font-bold text-orange-700 dark:text-orange-300 inline-flex items-center gap-2 transition-colors whitespace-nowrap disabled:opacity-60"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    <span>{lang === 'fr' ? 'Se déconnecter' : 'Log out'}</span>
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  disabled={cloudSyncing}
+                  onClick={() => void onSignInWithGoogle()}
+                  className="min-h-[42px] px-4 py-2 rounded-xl bg-[#0F3D91] hover:bg-[#1D4ED8] text-white text-xs font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap disabled:opacity-60"
+                >
+                  <LogIn className="w-4 h-4" />
+                  <span>
+                    {lang === 'fr' ? 'Se connecter avec Google' : 'Sign in with Google'}
+                  </span>
+                </button>
+              )}
+            </div>
+          </div>
+        </section>
+
         {/* Appearance: Dark / Light Theme */}
         <section className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6">
           <div className="flex items-start gap-3">

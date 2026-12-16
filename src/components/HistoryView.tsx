@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import {
+  ArrowUpDown,
   Calendar,
   CheckSquare,
   ChevronLeft,
@@ -10,6 +11,7 @@ import {
   Plus,
   Search,
   Square,
+  Table2,
   Trash2,
   Wallet,
   X,
@@ -140,12 +142,23 @@ export function HistoryView({
     return map;
   }, [projects]);
 
-  const [viewMode, setViewMode] = useState<'list' | 'calendar'>('list');
+  const [viewMode, setViewMode] = useState<'list' | 'table' | 'calendar'>('list');
+  const [tableSortKey, setTableSortKey] = useState<'date' | 'title' | 'category' | 'amount'>('date');
+  const [tableSortDir, setTableSortDir] = useState<'asc' | 'desc'>('desc');
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState<'all' | TransactionType>(initialTypeFilter);
   const [categoryFilter, setCategoryFilter] = useState<'all' | CategoryId>('all');
   const [walletFilter, setWalletFilter] = useState<'all' | PaymentMethod>('all');
   const [monthFilter, setMonthFilter] = useState<string>('all');
+
+  const toggleTableSort = (key: 'date' | 'title' | 'category' | 'amount') => {
+    if (tableSortKey === key) {
+      setTableSortDir((d) => (d === 'desc' ? 'asc' : 'desc'));
+    } else {
+      setTableSortKey(key);
+      setTableSortDir(key === 'title' || key === 'category' ? 'asc' : 'desc');
+    }
+  };
 
   // Bulk selection state
   const [selectMode, setSelectMode] = useState(false);
@@ -202,6 +215,28 @@ export function HistoryView({
       })
       .sort((a, b) => (b.date !== a.date ? b.date.localeCompare(a.date) : b.createdAt - a.createdAt));
   }, [transactions, typeFilter, categoryFilter, walletFilter, monthFilter, trimmedSearch]);
+
+  const sortedForTable = useMemo(() => {
+    const copy = [...filtered];
+    copy.sort((a, b) => {
+      let cmp = 0;
+      if (tableSortKey === 'date') {
+        cmp = a.date !== b.date ? a.date.localeCompare(b.date) : a.createdAt - b.createdAt;
+      } else if (tableSortKey === 'title') {
+        cmp = a.title.localeCompare(b.title);
+      } else if (tableSortKey === 'category') {
+        cmp = getCategoryLabel(a.category, lang, customCategories).localeCompare(
+          getCategoryLabel(b.category, lang, customCategories)
+        );
+      } else {
+        const signedA = a.type === 'income' ? a.amount : -a.amount;
+        const signedB = b.type === 'income' ? b.amount : -b.amount;
+        cmp = signedA - signedB;
+      }
+      return tableSortDir === 'desc' ? -cmp : cmp;
+    });
+    return copy;
+  }, [filtered, tableSortKey, tableSortDir, lang, customCategories]);
 
   const groupedByDate = useMemo(() => {
     const groups: { date: string; items: Transaction[] }[] = [];
@@ -324,20 +359,32 @@ export function HistoryView({
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t.historySubtitle}</p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          {/* View Switcher: List vs Calendar */}
-          <div className="inline-grid grid-cols-2 gap-1 p-1 bg-slate-200/75 dark:bg-slate-800 rounded-xl">
+        <div className="flex flex-wrap items-center gap-2.5">
+          {/* View Switcher: List vs Table vs Calendar */}
+          <div className="inline-grid grid-cols-3 gap-1 p-1 bg-slate-200/75 dark:bg-slate-800 rounded-xl">
             <button
               type="button"
               onClick={() => setViewMode('list')}
-              className={`min-h-[38px] px-3 text-xs font-bold rounded-lg inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
+              className={`min-h-[40px] px-3 text-xs font-bold rounded-lg inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
                 viewMode === 'list'
                   ? 'bg-[#0F3D91] text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-300'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <List className="w-3.5 h-3.5" />
               <span>{lang === 'fr' ? 'Liste' : 'List'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('table')}
+              className={`min-h-[40px] px-3 text-xs font-bold rounded-lg inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
+                viewMode === 'table'
+                  ? 'bg-[#0F3D91] text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <Table2 className="w-3.5 h-3.5" />
+              <span>{lang === 'fr' ? 'Tableau' : 'Table'}</span>
             </button>
             <button
               type="button"
@@ -346,10 +393,10 @@ export function HistoryView({
                 setSelectMode(false);
                 setSelectedIds([]);
               }}
-              className={`min-h-[38px] px-3 text-xs font-bold rounded-lg inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
+              className={`min-h-[40px] px-3 text-xs font-bold rounded-lg inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
                 viewMode === 'calendar'
                   ? 'bg-[#0F3D91] text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-300'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <Calendar className="w-3.5 h-3.5" />
@@ -357,14 +404,14 @@ export function HistoryView({
             </button>
           </div>
 
-          {viewMode === 'list' && filtered.length > 0 && (
+          {(viewMode === 'list' || viewMode === 'table') && filtered.length > 0 && (
             <button
               type="button"
               onClick={() => {
                 setSelectMode((v) => !v);
                 setSelectedIds([]);
               }}
-              className={`min-h-[40px] px-3 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
+              className={`min-h-[42px] px-3.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
                 selectMode
                   ? 'bg-orange-50 dark:bg-orange-950/50 border-orange-400 text-orange-700 dark:text-orange-300'
                   : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#1D4ED8]'
@@ -843,6 +890,221 @@ export function HistoryView({
             </button>
           )}
         </div>
+      ) : viewMode === 'table' ? (
+        /* RESPONSIVE SORTABLE TABLE VIEW */
+        <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left border-collapse">
+              <thead>
+                <tr className="bg-slate-50/90 dark:bg-slate-800/70 border-b border-slate-200/80 dark:border-slate-800 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                  {selectMode && (
+                    <th className="py-3 pl-4 pr-2 w-11">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelectedIds(
+                            selectedIds.length === filtered.length
+                              ? []
+                              : filtered.map((tx) => tx.id)
+                          )
+                        }
+                        aria-label={lang === 'fr' ? 'Tout sélectionner' : 'Select all'}
+                        className="w-8 h-8 flex items-center justify-center rounded-lg text-[#0F3D91] dark:text-blue-400"
+                      >
+                        {selectedIds.length === filtered.length && filtered.length > 0 ? (
+                          <CheckSquare className="w-4 h-4" />
+                        ) : (
+                          <Square className="w-4 h-4 text-slate-400" />
+                        )}
+                      </button>
+                    </th>
+                  )}
+                  <th className="py-3 px-4">
+                    <button
+                      type="button"
+                      onClick={() => toggleTableSort('date')}
+                      className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white transition-colors"
+                    >
+                      <span>{t.dateLabel}</span>
+                      <ArrowUpDown className="w-3 h-3" />
+                    </button>
+                  </th>
+                  <th className="py-3 px-4">
+                    <button
+                      type="button"
+                      onClick={() => toggleTableSort('title')}
+                      className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white transition-colors"
+                    >
+                      <span>{t.titleLabel}</span>
+                      <ArrowUpDown className="w-3 h-3" />
+                    </button>
+                  </th>
+                  <th className="py-3 px-4">
+                    <button
+                      type="button"
+                      onClick={() => toggleTableSort('category')}
+                      className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white transition-colors"
+                    >
+                      <span>{t.categoryLabel}</span>
+                      <ArrowUpDown className="w-3 h-3" />
+                    </button>
+                  </th>
+                  <th className="py-3 px-4 hidden md:table-cell">{t.paymentMethodLabel}</th>
+                  <th className="py-3 px-4 text-right">
+                    <button
+                      type="button"
+                      onClick={() => toggleTableSort('amount')}
+                      className="inline-flex items-center gap-1 ml-auto hover:text-slate-900 dark:hover:text-white transition-colors"
+                    >
+                      <span>{t.amountLabel}</span>
+                      <ArrowUpDown className="w-3 h-3" />
+                    </button>
+                  </th>
+                  {!selectMode && (
+                    <th className="py-3 pl-2 pr-4 text-right w-24">
+                      {lang === 'fr' ? 'Actions' : 'Actions'}
+                    </th>
+                  )}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+                {sortedForTable.map((tx) => {
+                  const isIncome = tx.type === 'income';
+                  const isChecked = selectedIds.includes(tx.id);
+                  return (
+                    <tr
+                      key={tx.id}
+                      onClick={() => (selectMode ? toggleSelectId(tx.id) : onEdit(tx))}
+                      className={`cursor-pointer transition-colors ${
+                        isChecked
+                          ? 'bg-blue-50/70 dark:bg-blue-950/35'
+                          : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/45'
+                      }`}
+                    >
+                      {selectMode && (
+                        <td
+                          className="py-3 pl-4 pr-2"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleSelectId(tx.id);
+                          }}
+                        >
+                          <span className="w-8 h-8 flex items-center justify-center text-[#0F3D91] dark:text-blue-400">
+                            {isChecked ? (
+                              <CheckSquare className="w-4 h-4" />
+                            ) : (
+                              <Square className="w-4 h-4 text-slate-400" />
+                            )}
+                          </span>
+                        </td>
+                      )}
+                      <td className="py-3 px-4 font-mono tabular-nums text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                        {formatDateLocalized(tx.date, lang)}
+                      </td>
+                      <td className="py-3 px-4 max-w-[240px]">
+                        <p className="font-semibold text-slate-900 dark:text-slate-100 truncate">
+                          {renderHighlightedText(tx.title, trimmedSearch)}
+                        </p>
+                        {(tx.note || (tx.projectId && projectNameById[tx.projectId])) && (
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                            {tx.projectId && projectNameById[tx.projectId] && (
+                              <span className="font-semibold text-[#0F3D91] dark:text-blue-400 mr-1.5">
+                                {projectNameById[tx.projectId]}
+                              </span>
+                            )}
+                            {tx.note ? renderHighlightedText(tx.note, trimmedSearch) : null}
+                          </p>
+                        )}
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        <span className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200">
+                          <span
+                            className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${
+                              isIncome
+                                ? 'bg-blue-50 dark:bg-blue-950/60 text-[#0F3D91] dark:text-blue-300'
+                                : 'bg-orange-50 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400'
+                            }`}
+                          >
+                            <CategoryIcon
+                              category={tx.category}
+                              customCategories={customCategories}
+                              className="w-3.5 h-3.5"
+                            />
+                          </span>
+                          <span>{getCategoryLabel(tx.category, lang, customCategories)}</span>
+                        </span>
+                      </td>
+                      <td className="py-3 px-4 hidden md:table-cell text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                        {getPaymentMethodLabel(tx.paymentMethod, lang)}
+                      </td>
+                      <td
+                        className={`py-3 px-4 text-right font-bold font-mono tabular-nums whitespace-nowrap ${
+                          isIncome
+                            ? 'text-[#0F3D91] dark:text-blue-400'
+                            : 'text-orange-600 dark:text-orange-400'
+                        }`}
+                      >
+                        {formatFCFA(tx.amount, lang, isIncome ? '+' : '-', masked)}
+                      </td>
+                      {!selectMode && (
+                        <td
+                          className="py-2 pl-2 pr-4 text-right whitespace-nowrap"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <div className="inline-flex items-center gap-0.5">
+                            <button
+                              type="button"
+                              onClick={() => onEdit(tx)}
+                              aria-label={t.editTransactionTitle}
+                              className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center rounded-lg text-slate-400 hover:text-[#0F3D91] dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors"
+                            >
+                              <Pencil className="w-4 h-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onRequestDelete(tx)}
+                              aria-label={t.deleteBtn}
+                              className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center rounded-lg text-slate-400 hover:text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-950/40 transition-colors"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </td>
+                      )}
+                    </tr>
+                  );
+                })}
+              </tbody>
+              <tfoot>
+                <tr className="bg-slate-50/90 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-700 text-xs font-bold">
+                  <td
+                    colSpan={selectMode ? 4 : 3}
+                    className="py-3 px-4 text-slate-700 dark:text-slate-200"
+                  >
+                    {filtered.length}{' '}
+                    {filtered.length === 1 ? t.transactionSingular : t.transactionsCount}
+                  </td>
+                  <td className="py-3 px-4 hidden md:table-cell" />
+                  <td
+                    colSpan={selectMode ? 1 : 2}
+                    className={`py-3 px-4 text-right font-mono tabular-nums whitespace-nowrap ${
+                      filteredNet >= 0
+                        ? 'text-[#0F3D91] dark:text-blue-400'
+                        : 'text-orange-600 dark:text-orange-400'
+                    }`}
+                  >
+                    {formatFCFA(
+                      filteredNet,
+                      lang,
+                      filteredNet > 0 ? '+' : filteredNet < 0 ? '-' : undefined,
+                      masked
+                    )}
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
       ) : (
         <div className="space-y-4">
           {groupedByDate.map((group) => {

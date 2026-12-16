@@ -10,17 +10,35 @@
   html {
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
   }
 
   body {
     background-color: #F5F7FB;
     color: #0F172A;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
 
   .dark body {
     background-color: #090E1A;
     color: #F1F5F9;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid #1D4ED8;
+      outline-offset: 2px;
+    }
   }
 }
 

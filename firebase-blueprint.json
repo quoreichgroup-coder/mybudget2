@@ -1,0 +1,422 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account profile stored privately under users/{userId}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name (max 100 chars)."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified account email address (max 254 chars)."
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Profile avatar URL or empty string (max 500 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of account creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "createdAt", "updatedAt"]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "User workspace preferences, wallet opening balances, category budgets, custom categories, and quick presets.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["fr", "en"],
+          "description": "UI language."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "description": "Color theme mode."
+        },
+        "monthlyExpenseLimit": {
+          "type": "number",
+          "description": "Default global monthly expense limit in FCFA (0 to 10000000000)."
+        },
+        "privacyMode": {
+          "type": "boolean",
+          "description": "Whether monetary amounts are masked."
+        },
+        "autoLockMinutes": {
+          "type": "number",
+          "description": "Inactivity PIN auto-lock timeout in minutes (0 to 60)."
+        },
+        "autoApplyRecurring": {
+          "type": "boolean",
+          "description": "Whether due recurring rules are automatically applied."
+        },
+        "walletOpeningBalances": {
+          "type": "object",
+          "description": "Opening balances in FCFA keyed by cash, mobile_money, card, transfer."
+        },
+        "categoryBudgets": {
+          "type": "object",
+          "description": "Fallback category monthly limits keyed by category ID (max 60 entries)."
+        },
+        "customCategories": {
+          "type": "array",
+          "description": "User-defined custom categories (max 40 items)."
+        },
+        "quickPresets": {
+          "type": "array",
+          "description": "One-tap quick expense presets (max 25 items)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "language",
+        "theme",
+        "monthlyExpenseLimit",
+        "privacyMode",
+        "autoLockMinutes",
+        "autoApplyRecurring",
+        "walletOpeningBalances",
+        "categoryBudgets",
+        "customCategories",
+        "quickPresets",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonthlyBudget": {
+      "title": "MonthlyBudget",
+      "description": "Per-month budget configuration keyed by YYYY-MM.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Month identifier matching YYYY-MM."
+        },
+        "monthlyLimit": {
+          "type": "number",
+          "description": "Global monthly expense limit in FCFA (0 to 10000000000)."
+        },
+        "categories": {
+          "type": "object",
+          "description": "Category limits in FCFA for this specific month (max 60 entries)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["ownerId", "monthKey", "monthlyLimit", "categories", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Individual income or expense entry in FCFA.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["income", "expense"],
+          "description": "Transaction direction."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Positive FCFA amount (> 0 and <= 10000000000)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Transaction title (1 to 120 chars)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Built-in or custom category ID (1 to 64 chars)."
+        },
+        "date": {
+          "type": "string",
+          "description": "ISO date string YYYY-MM-DD."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cash", "mobile_money", "card", "transfer"],
+          "description": "Wallet used."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional note text or empty string (max 500 chars)."
+        },
+        "recurringId": {
+          "type": "string",
+          "description": "Linked recurring rule ID or empty string (max 128 chars)."
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Linked budget project ID or empty string (max 128 chars)."
+        },
+        "clientCreatedAt": {
+          "type": "number",
+          "description": "Client creation epoch milliseconds for ordering."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "type",
+        "amount",
+        "title",
+        "category",
+        "date",
+        "paymentMethod",
+        "note",
+        "recurringId",
+        "projectId",
+        "clientCreatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "User savings goal progress in FCFA.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "targetAmount": { "type": "number" },
+        "currentAmount": { "type": "number" },
+        "deadline": { "type": "string" },
+        "color": { "type": "string" },
+        "icon": { "type": "string" },
+        "clientCreatedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "targetAmount",
+        "currentAmount",
+        "deadline",
+        "color",
+        "icon",
+        "clientCreatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RecurringRule": {
+      "title": "RecurringRule",
+      "description": "Scheduled recurring income or expense rule.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "title": { "type": "string" },
+        "amount": { "type": "number" },
+        "category": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "mobile_money", "card", "transfer"] },
+        "frequency": { "type": "string", "enum": ["weekly", "monthly", "yearly"] },
+        "nextDueDate": { "type": "string" },
+        "active": { "type": "boolean" },
+        "note": { "type": "string" },
+        "lastAppliedDate": { "type": "string" },
+        "clientCreatedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "type",
+        "title",
+        "amount",
+        "category",
+        "paymentMethod",
+        "frequency",
+        "nextDueDate",
+        "active",
+        "note",
+        "lastAppliedDate",
+        "clientCreatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WalletTransfer": {
+      "title": "WalletTransfer",
+      "description": "Internal transfer between two user wallets.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "fromWallet": { "type": "string", "enum": ["cash", "mobile_money", "card", "transfer"] },
+        "toWallet": { "type": "string", "enum": ["cash", "mobile_money", "card", "transfer"] },
+        "amount": { "type": "number" },
+        "date": { "type": "string" },
+        "note": { "type": "string" },
+        "clientCreatedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "fromWallet",
+        "toWallet",
+        "amount",
+        "date",
+        "note",
+        "clientCreatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DebtRecord": {
+      "title": "DebtRecord",
+      "description": "Tracked loan, debt, or tontine contribution record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "kind": { "type": "string", "enum": ["lent", "borrowed", "tontine"] },
+        "personName": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "dueDate": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "mobile_money", "card", "transfer"] },
+        "note": { "type": "string" },
+        "clientCreatedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "kind",
+        "personName",
+        "totalAmount",
+        "paidAmount",
+        "dueDate",
+        "paymentMethod",
+        "note",
+        "clientCreatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BudgetProject": {
+      "title": "BudgetProject",
+      "description": "Dedicated event or project budget envelope.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "budget": { "type": "number" },
+        "color": { "type": "string" },
+        "icon": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "note": { "type": "string" },
+        "clientCreatedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "budget",
+        "color",
+        "icon",
+        "startDate",
+        "endDate",
+        "note",
+        "clientCreatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private authenticated user profile keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "User workspace preferences and custom configuration (settingId = 'preferences')."
+    },
+    "/users/{userId}/monthlyBudgets/{monthId}": {
+      "schema": { "$ref": "#/entities/MonthlyBudget" },
+      "description": "Per-month budget limits keyed by YYYY-MM."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "User financial transactions in FCFA."
+    },
+    "/users/{userId}/savingsGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "User savings goals."
+    },
+    "/users/{userId}/recurringRules/{ruleId}": {
+      "schema": { "$ref": "#/entities/RecurringRule" },
+      "description": "User recurring income and expense schedules."
+    },
+    "/users/{userId}/walletTransfers/{transferId}": {
+      "schema": { "$ref": "#/entities/WalletTransfer" },
+      "description": "User internal wallet-to-wallet transfers."
+    },
+    "/users/{userId}/debts/{debtId}": {
+      "schema": { "$ref": "#/entities/DebtRecord" },
+      "description": "User debts, loans, and tontine trackers."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/BudgetProject" },
+      "description": "User event and project budgets."
+    }
+  }
+}

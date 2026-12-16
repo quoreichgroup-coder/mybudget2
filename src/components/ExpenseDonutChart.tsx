@@ -22,6 +22,35 @@ interface ExpenseDonutChartProps {
   customCategories?: CategoryConfig[];
   masked?: boolean;
   compact?: boolean;
+  variant?: 'pie' | 'donut';
+  externalActiveId?: string | null;
+  onActiveChange?: (categoryId: string | null) => void;
+}
+
+function polarToCartesian(cx: number, cy: number, r: number, angleDeg: number) {
+  const rad = ((angleDeg - 90) * Math.PI) / 180;
+  return {
+    x: cx + r * Math.cos(rad),
+    y: cy + r * Math.sin(rad),
+  };
+}
+
+function describePieWedge(
+  cx: number,
+  cy: number,
+  r: number,
+  startAngle: number,
+  endAngle: number
+) {
+  const start = polarToCartesian(cx, cy, r, startAngle);
+  const end = polarToCartesian(cx, cy, r, endAngle);
+  const largeArcFlag = endAngle - startAngle > 180 ? 1 : 0;
+  return [
+    `M ${cx.toFixed(2)} ${cy.toFixed(2)}`,
+    `L ${start.x.toFixed(2)} ${start.y.toFixed(2)}`,
+    `A ${r.toFixed(2)} ${r.toFixed(2)} 0 ${largeArcFlag} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`,
+    'Z',
+  ].join(' ');
 }
 
 export function ExpenseDonutChart({
@@ -32,17 +61,64 @@ export function ExpenseDonutChart({
   customCategories = [],
   masked = false,
   compact = false,
+  variant = 'donut',
+  externalActiveId = null,
+  onActiveChange,
 }: ExpenseDonutChartProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [pinnedId, setPinnedId] = useState<string | null>(null);
 
-  const size = compact ? 176 : 216;
-  const strokeWidth = compact ? 22 : 27;
+  const isPie = variant === 'pie';
+  const size = compact ? 180 : isPie ? 248 : 220;
+  const strokeWidth = compact ? 22 : 28;
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
 
-  const activeId = hoveredId ?? pinnedId;
+  // Pie geometry leaves room for 10px explode offset so hovered wedge never clips
+  const cx = size / 2;
+  const cy = size / 2;
+  const pieRadius = size / 2 - 14;
+
+  const activeId = hoveredId ?? externalActiveId ?? pinnedId;
   const activeSlice = activeId ? slices.find((s) => s.category.id === activeId) ?? null : null;
+
+  const setHover = (id: string | null) => {
+    setHoveredId(id);
+    onActiveChange?.(id ?? pinnedId);
+  };
+
+  const togglePin = (id: string) => {
+    setPinnedId((prev) => {
+      const next = prev === id ? null : id;
+      onActiveChange?.(next);
+      return next;
+    });
+  };
+
+  // Precompute pie wedge angles
+  let angleCursor = 0;
+  const pieWedges = slices.map((slice) => {
+    const fraction = totalAmount > 0 ? slice.total / totalAmount : 0;
+    const sweep = fraction * 360;
+    const startAngle = angleCursor;
+    const endAngle = angleCursor + sweep;
+    const midAngle = startAngle + sweep / 2;
+    angleCursor = endAngle;
+    const rad = ((midAngle - 90) * Math.PI) / 180;
+    const explodeX = Math.cos(rad) * 9;
+    const explodeY = Math.sin(rad) * 9;
+    const labelPos = polarToCartesian(cx, cy, pieRadius * 0.62, midAngle);
+    return {
+      slice,
+      fraction,
+      startAngle,
+      endAngle,
+      midAngle,
+      explodeX,
+      explodeY,
+      labelPos,
+    };
+  });
 
   let cumulativeFraction = 0;
 
@@ -51,19 +127,19 @@ export function ExpenseDonutChart({
       <div
         className={`flex flex-col ${
           compact ? 'sm:flex-row' : 'md:flex-row'
-        } items-center gap-6`}
+        } items-center gap-6 lg:gap-8`}
       >
-        {/* Interactive SVG Donut + Floating Hover Tooltip */}
+        {/* Interactive SVG Chart (Pie "Camembert" or Donut) + Floating Hover Tooltip */}
         <div
           className="relative shrink-0 flex items-center justify-center"
           style={{ width: size, height: size }}
-          onMouseLeave={() => setHoveredId(null)}
+          onMouseLeave={() => setHover(null)}
         >
           {/* Floating Interactive Tooltip Card on Hover / Tap */}
           {activeSlice && (
             <div
               role="tooltip"
-              className="pointer-events-none absolute -top-3 left-1/2 -translate-x-1/2 -translate-y-full z-30 w-64 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white shadow-xl border border-slate-700/80 p-3.5 text-xs animate-fade-in"
+              className="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 -translate-y-full z-30 w-64 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white shadow-xl border border-slate-700/80 p-3.5 text-xs animate-fade-in"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 font-bold truncate">
@@ -140,82 +216,195 @@ export function ExpenseDonutChart({
             </div>
           )}
 
-          <svg
-            width={size}
-            height={size}
-            viewBox={`0 0 ${size} ${size}`}
-            className="-rotate-90"
-            role="img"
-            aria-label={centerLabel}
-          >
-            {/* Track */}
-            <circle
-              cx={size / 2}
-              cy={size / 2}
-              r={radius}
-              fill="none"
-              className="stroke-slate-100 dark:stroke-slate-800"
-              strokeWidth={strokeWidth}
-            />
-            {slices.map((slice) => {
-              const fraction = totalAmount > 0 ? slice.total / totalAmount : 0;
-              const dashLength = Math.max(0, fraction * circumference - (slices.length > 1 ? 2 : 0));
-              const dashOffset = -cumulativeFraction * circumference;
-              cumulativeFraction += fraction;
+          {isPie ? (
+            /* INTERACTIVE FILLED PIE CHART ("CAMEMBERT") */
+            <svg
+              width={size}
+              height={size}
+              viewBox={`0 0 ${size} ${size}`}
+              className="overflow-visible select-none"
+              role="img"
+              aria-label={centerLabel}
+            >
+              {slices.length === 1 ? (
+                <g
+                  className="cursor-pointer"
+                  onMouseEnter={() => setHover(slices[0].category.id)}
+                  onMouseLeave={() => setHover(null)}
+                  onClick={() => togglePin(slices[0].category.id)}
+                  style={{
+                    transform:
+                      activeId === slices[0].category.id ? 'scale(1.03)' : 'scale(1)',
+                    transformOrigin: `${cx}px ${cy}px`,
+                    transition: 'transform 180ms cubic-bezier(0.16, 1, 0.3, 1)',
+                  }}
+                >
+                  <circle
+                    cx={cx}
+                    cy={cy}
+                    r={pieRadius}
+                    fill={slices[0].category.color}
+                    className="stroke-white dark:stroke-slate-900"
+                    strokeWidth={2}
+                  />
+                  <text
+                    x={cx}
+                    y={cy}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    fill="#FFFFFF"
+                    fontSize="14"
+                    fontWeight="800"
+                    className="font-mono tabular-nums pointer-events-none"
+                  >
+                    100%
+                  </text>
+                </g>
+              ) : (
+                pieWedges.map((w) => {
+                  const isActive = activeId === w.slice.category.id;
+                  const isDimmed = activeId !== null && !isActive;
+                  const d = describePieWedge(cx, cy, pieRadius, w.startAngle, w.endAngle);
+                  const showInlinePct = (w.slice.exactPct ?? w.slice.pct) >= 7;
 
-              const isActive = activeId === slice.category.id;
-              const isDimmed = activeId !== null && !isActive;
-
-              return (
+                  return (
+                    <g
+                      key={w.slice.category.id}
+                      className="cursor-pointer focus:outline-none"
+                      tabIndex={0}
+                      role="button"
+                      aria-label={`${
+                        lang === 'fr' ? w.slice.category.labelFr : w.slice.category.labelEn
+                      }: ${w.slice.pct}%`}
+                      onMouseEnter={() => setHover(w.slice.category.id)}
+                      onMouseLeave={() => setHover(null)}
+                      onFocus={() => setHover(w.slice.category.id)}
+                      onBlur={() => setHover(null)}
+                      onClick={() => togglePin(w.slice.category.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          togglePin(w.slice.category.id);
+                        }
+                      }}
+                      style={{
+                        transform: isActive
+                          ? `translate(${w.explodeX.toFixed(2)}px, ${w.explodeY.toFixed(2)}px)`
+                          : 'translate(0px, 0px)',
+                        opacity: isDimmed ? 0.36 : 1,
+                        filter: isActive ? 'drop-shadow(0 8px 14px rgba(15, 23, 42, 0.22))' : 'none',
+                        transition:
+                          'transform 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease',
+                      }}
+                    >
+                      <path
+                        d={d}
+                        fill={w.slice.category.color}
+                        className="stroke-white dark:stroke-slate-900"
+                        strokeWidth={2}
+                        strokeLinejoin="round"
+                      />
+                      {showInlinePct && (
+                        <text
+                          x={w.labelPos.x}
+                          y={w.labelPos.y}
+                          textAnchor="middle"
+                          dominantBaseline="central"
+                          fill="#FFFFFF"
+                          fontSize="11"
+                          fontWeight="800"
+                          className="font-mono tabular-nums pointer-events-none"
+                          style={{ textShadow: '0 1px 3px rgba(15, 23, 42, 0.65)' }}
+                        >
+                          {Math.round(w.slice.exactPct ?? w.slice.pct)}%
+                        </text>
+                      )}
+                    </g>
+                  );
+                })
+              )}
+            </svg>
+          ) : (
+            /* INTERACTIVE DONUT RING */
+            <>
+              <svg
+                width={size}
+                height={size}
+                viewBox={`0 0 ${size} ${size}`}
+                className="-rotate-90 select-none"
+                role="img"
+                aria-label={centerLabel}
+              >
                 <circle
-                  key={slice.category.id}
                   cx={size / 2}
                   cy={size / 2}
                   r={radius}
                   fill="none"
-                  stroke={slice.category.color}
-                  strokeWidth={isActive ? strokeWidth + 4 : strokeWidth}
-                  strokeDasharray={`${dashLength} ${circumference}`}
-                  strokeDashoffset={dashOffset}
-                  strokeLinecap="butt"
-                  style={{
-                    opacity: isDimmed ? 0.32 : 1,
-                    transition: 'opacity 150ms ease, stroke-width 150ms ease',
-                    cursor: 'pointer',
-                  }}
-                  onMouseEnter={() => setHoveredId(slice.category.id)}
-                  onMouseLeave={() => setHoveredId(null)}
-                  onClick={() =>
-                    setPinnedId((prev) => (prev === slice.category.id ? null : slice.category.id))
-                  }
+                  className="stroke-slate-100 dark:stroke-slate-800"
+                  strokeWidth={strokeWidth}
                 />
-              );
-            })}
-          </svg>
+                {slices.map((slice) => {
+                  const fraction = totalAmount > 0 ? slice.total / totalAmount : 0;
+                  const dashLength = Math.max(
+                    0,
+                    fraction * circumference - (slices.length > 1 ? 2 : 0)
+                  );
+                  const dashOffset = -cumulativeFraction * circumference;
+                  cumulativeFraction += fraction;
 
-          {/* Center Readout */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none">
-            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate max-w-full">
-              {activeSlice
-                ? lang === 'fr'
-                  ? activeSlice.category.labelFr
-                  : activeSlice.category.labelEn
-                : centerLabel}
-            </span>
-            <span className="mt-0.5 text-base sm:text-lg font-extrabold font-mono tabular-nums text-slate-900 dark:text-slate-100">
-              {activeSlice
-                ? activeSlice.exactPct !== undefined
-                  ? `${activeSlice.exactPct.toFixed(1)}%`
-                  : `${activeSlice.pct}%`
-                : formatShortFCFA(totalAmount, lang, masked)}
-            </span>
-            <span className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
-              {activeSlice ? formatFCFA(activeSlice.total, lang, undefined, masked) : 'FCFA'}
-            </span>
-          </div>
+                  const isActive = activeId === slice.category.id;
+                  const isDimmed = activeId !== null && !isActive;
+
+                  return (
+                    <circle
+                      key={slice.category.id}
+                      cx={size / 2}
+                      cy={size / 2}
+                      r={radius}
+                      fill="none"
+                      stroke={slice.category.color}
+                      strokeWidth={isActive ? strokeWidth + 4 : strokeWidth}
+                      strokeDasharray={`${dashLength} ${circumference}`}
+                      strokeDashoffset={dashOffset}
+                      strokeLinecap="butt"
+                      style={{
+                        opacity: isDimmed ? 0.32 : 1,
+                        transition: 'opacity 150ms ease, stroke-width 150ms ease',
+                        cursor: 'pointer',
+                      }}
+                      onMouseEnter={() => setHover(slice.category.id)}
+                      onMouseLeave={() => setHover(null)}
+                      onClick={() => togglePin(slice.category.id)}
+                    />
+                  );
+                })}
+              </svg>
+
+              {/* Center Readout (Donut mode) */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none">
+                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate max-w-full">
+                  {activeSlice
+                    ? lang === 'fr'
+                      ? activeSlice.category.labelFr
+                      : activeSlice.category.labelEn
+                    : centerLabel}
+                </span>
+                <span className="mt-0.5 text-base sm:text-lg font-extrabold font-mono tabular-nums text-slate-900 dark:text-slate-100">
+                  {activeSlice
+                    ? activeSlice.exactPct !== undefined
+                      ? `${activeSlice.exactPct.toFixed(1)}%`
+                      : `${activeSlice.pct}%`
+                    : formatShortFCFA(totalAmount, lang, masked)}
+                </span>
+                <span className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                  {activeSlice ? formatFCFA(activeSlice.total, lang, undefined, masked) : 'FCFA'}
+                </span>
+              </div>
+            </>
+          )}
         </div>
 
-        {/* Category Breakdown List */}
+        {/* Category Breakdown Interactive Legend */}
         <div className="flex-1 w-full space-y-2">
           {slices.map((slice) => {
             const isActive = activeId === slice.category.id;
@@ -231,14 +420,12 @@ export function ExpenseDonutChart({
               <button
                 key={slice.category.id}
                 type="button"
-                onMouseEnter={() => setHoveredId(slice.category.id)}
-                onMouseLeave={() => setHoveredId(null)}
-                onFocus={() => setHoveredId(slice.category.id)}
-                onBlur={() => setHoveredId(null)}
-                onClick={() =>
-                  setPinnedId((prev) => (prev === slice.category.id ? null : slice.category.id))
-                }
-                className={`w-full text-left rounded-xl px-3 py-2.5 transition-colors border ${
+                onMouseEnter={() => setHover(slice.category.id)}
+                onMouseLeave={() => setHover(null)}
+                onFocus={() => setHover(slice.category.id)}
+                onBlur={() => setHover(null)}
+                onClick={() => togglePin(slice.category.id)}
+                className={`w-full text-left rounded-xl px-3 py-2.5 transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
                   isActive
                     ? 'bg-slate-100/95 dark:bg-slate-800 border-slate-200 dark:border-slate-700'
                     : 'border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/60'
@@ -292,7 +479,9 @@ export function ExpenseDonutChart({
                       {formatFCFA(slice.total, lang, undefined, masked)}
                     </span>
                     <span className="ml-2 text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
-                      {slice.exactPct !== undefined ? `${slice.exactPct.toFixed(1)}%` : `${slice.pct}%`}
+                      {slice.exactPct !== undefined
+                        ? `${slice.exactPct.toFixed(1)}%`
+                        : `${slice.pct}%`}
                     </span>
                   </div>
                 </div>

@@ -1,18 +1,24 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { User, onAuthStateChanged } from 'firebase/auth';
 import {
   BarChart3,
   Bell,
   Clock,
+  Cloud,
   Eye,
   EyeOff,
   Home,
   Layers,
   Lock,
+  LogIn,
+  LogOut,
   Moon,
   Plus,
   RotateCcw,
   SlidersHorizontal,
   Sun,
+  Upload,
+  X,
 } from 'lucide-react';
 import {
   BudgetProject,
@@ -86,6 +92,31 @@ import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PinLockScreen, PinSetupModal } from './components/PinLockScreen';
 import { MonthlyPrintReport } from './components/MonthlyPrintReport';
+import { AuthScreen } from './components/AuthScreen';
+import { GoogleSignInResult, auth, signInWithGoogle, signOutUser } from './firebase';
+import {
+  batchCreateTransactionsCloud,
+  batchDeleteTransactionsCloud,
+  batchUpdateTransactionsCategoryCloud,
+  clearAllUserCloudData,
+  createTransferCloud,
+  deleteDebtCloud,
+  deleteGoalCloud,
+  deleteProjectCloud,
+  deleteRecurringCloud,
+  deleteTransactionCloud,
+  deleteTransferCloud,
+  ensureUserProfile,
+  importSnapshotToCloud,
+  subscribeToUserCloudData,
+  upsertDebtCloud,
+  upsertGoalCloud,
+  upsertMonthlyBudgetCloud,
+  upsertPreferencesCloud,
+  upsertProjectCloud,
+  upsertRecurringCloud,
+  upsertTransactionCloud,
+} from './services/firestoreSync';
 import {
   LocalAIModel,
   ParsedNaturalEntry,
@@ -165,16 +196,38 @@ export default function App() {
   const [deleteTarget, setDeleteTarget] = useState<Transaction | null>(null);
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
 
+  // Firebase Auth & Cloud Sync State
+  const [authReady, setAuthReady] = useState(false);
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [localGuestMode, setLocalGuestMode] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem('mybudget_guest_mode') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [cloudHydrated, setCloudHydrated] = useState(false);
+  const [cloudSyncing, setCloudSyncing] = useState(false);
+  const [cloudFatalError, setCloudFatalError] = useState<Error | null>(null);
+  const [canMigrateLocal, setCanMigrateLocal] = useState(false);
+  const [migrationBannerDismissed, setMigrationBannerDismissed] = useState(false);
+
   // Subtle Toast Notification + 5s Undo Delete Snapshot
   const [toast, setToast] = useState<string | null>(null);
   const [undoSnapshot, setUndoSnapshot] = useState<Transaction[] | null>(null);
+  const [undoDeletedItems, setUndoDeletedItems] = useState<Transaction[]>([]);
   const autoAppliedOnceRef = useRef(false);
 
   const lang = settings.language;
   const t = TRANSLATIONS[lang];
 
-  const notify = (message: string, undoState: Transaction[] | null = null) => {
+  const notify = (
+    message: string,
+    undoState: Transaction[] | null = null,
+    deletedItems: Transaction[] = []
+  ) => {
     setUndoSnapshot(undoState);
+    setUndoDeletedItems(deletedItems);
     setToast(message);
   };
 
@@ -184,9 +237,272 @@ export default function App() {
     const timer = window.setTimeout(() => {
       setToast(null);
       setUndoSnapshot(null);
+      setUndoDeletedItems([]);
     }, duration);
     return () => window.clearTimeout(timer);
   }, [toast, undoSnapshot]);
+
+  // Listen to Firebase Auth session changes
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (user) => {
+      setAuthUser(user);
+      setAuthReady(true);
+      if (user) {
+        setLocalGuestMode(false);
+        try {
+          sessionStorage.removeItem('mybudget_guest_mode');
+        } catch {
+          // Ignore storage errors
+        }
+      } else {
+        setCloudHydrated(false);
+        setCanMigrateLocal(false);
+        setMigrationBannerDismissed(false);
+      }
+    });
+    return () => unsub();
+  }, []);
+
+  // Subscribe to per-user Firestore cloud data once authenticated
+  useEffect(() => {
+    if (!authReady || !authUser) return;
+    let active = true;
+    let unsubscribeCloud: (() => void) | null = null;
+    setCloudHydrated(false);
+    setCloudSyncing(true);
+    autoAppliedOnceRef.current = false;
+
+    const uid = authUser.uid;
+
+    const startSync = async () => {
+      try {
+        await ensureUserProfile(authUser);
+        if (!active) return;
+
+        unsubscribeCloud = subscribeToUserCloudData(uid, {
+          onPreferences: (prefs) => {
+            if (!active || !prefs) return;
+            setSettings((prev) => ({
+              ...prev,
+              ...prefs.settings,
+              // Keep PIN hash strictly device-local
+              pinHash: prev.pinHash,
+            }));
+            setCategoryBudgets(prefs.categoryBudgets);
+            setCustomCategories(prefs.customCategories);
+            setQuickPresets(
+              prefs.quickPresets.length > 0 ? prefs.quickPresets : buildDefaultQuickPresets()
+            );
+          },
+          onMonthlyBudgets: (map) => {
+            if (!active) return;
+            setMonthlyBudgets(map);
+          },
+          onTransactions: (items) => {
+            if (!active) return;
+            setTransactions(items);
+            setIsDemo(false);
+          },
+          onSavingsGoals: (items) => {
+            if (!active) return;
+            setSavingsGoals(items);
+          },
+          onRecurringRules: (items) => {
+            if (!active) return;
+            setRecurringRules(items);
+          },
+          onWalletTransfers: (items) => {
+            if (!active) return;
+            setWalletTransfers(items);
+          },
+          onDebts: (items) => {
+            if (!active) return;
+            setDebts(items);
+          },
+          onProjects: (items) => {
+            if (!active) return;
+            setProjects(items);
+          },
+          onInitialHydrated: ({ hasPreferences, transactionCount }) => {
+            if (!active) return;
+            setCloudHydrated(true);
+            setCloudSyncing(false);
+
+            const localInit = loadInitialTransactions();
+            if (transactionCount === 0 && !localInit.isDemo && localInit.transactions.length > 0) {
+              setCanMigrateLocal(true);
+            } else {
+              setCanMigrateLocal(false);
+            }
+
+            if (!hasPreferences) {
+              const currentLocalSettings = loadSettings();
+              void upsertPreferencesCloud(
+                uid,
+                currentLocalSettings,
+                {},
+                [],
+                buildDefaultQuickPresets()
+              ).catch(() => {
+                // Error already logged by handleFirestoreError
+              });
+            }
+          },
+          onError: (err) => {
+            if (!active) return;
+            setCloudSyncing(false);
+            setCloudFatalError(err);
+          },
+        });
+      } catch (err) {
+        if (!active) return;
+        setCloudSyncing(false);
+        setCloudFatalError(err instanceof Error ? err : new Error(String(err)));
+      }
+    };
+
+    void startSync();
+
+    return () => {
+      active = false;
+      if (unsubscribeCloud) unsubscribeCloud();
+    };
+  }, [authReady, authUser]);
+
+  const runCloudWrite = (task: () => Promise<void>) => {
+    if (!authUser) return;
+    void task().catch(() => {
+      notify(
+        lang === 'fr'
+          ? 'Erreur de synchronisation avec le serveur. Réessayez.'
+          : 'Cloud sync failed. Please try again.'
+      );
+    });
+  };
+
+  const handleSignInWithGoogle = async (): Promise<GoogleSignInResult> => {
+    setCloudFatalError(null);
+    setCloudSyncing(true);
+    try {
+      const result = await signInWithGoogle();
+      if (result.user) {
+        notify(lang === 'fr' ? 'Connecté à votre compte Google.' : 'Signed in with Google.');
+      } else if (result.errorCode === 'auth/popup-blocked') {
+        notify(
+          lang === 'fr'
+            ? 'Pop-up Google bloquée. Autorisez les fenêtres pop-up puis réessayez.'
+            : 'Google pop-up blocked. Please allow pop-ups and try again.'
+        );
+      } else if (result.errorCode === 'auth/network-request-failed') {
+        notify(
+          lang === 'fr'
+            ? 'Connexion réseau impossible. Vérifiez votre accès internet.'
+            : 'Network unavailable. Check your internet connection.'
+        );
+      } else if (!result.cancelled) {
+        notify(
+          lang === 'fr'
+            ? 'Impossible de vous connecter pour le moment.'
+            : 'Unable to sign in right now.'
+        );
+      }
+      return result;
+    } finally {
+      setCloudSyncing(false);
+    }
+  };
+
+  const handleContinueOffline = () => {
+    setLocalGuestMode(true);
+    try {
+      sessionStorage.setItem('mybudget_guest_mode', '1');
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const handleSignOut = async () => {
+    setCloudSyncing(true);
+    try {
+      await signOutUser();
+      setLocalGuestMode(false);
+      try {
+        sessionStorage.removeItem('mybudget_guest_mode');
+      } catch {
+        // Ignore storage errors
+      }
+      // Restore clean local storage state in memory so signed-out user data never lingers
+      const latest = loadInitialTransactions();
+      const latestSettings = loadSettings();
+      const latestCatBudgets = loadCategoryBudgets(latest.isDemo);
+      setTransactions(latest.transactions);
+      setIsDemo(latest.isDemo);
+      setSettings(latestSettings);
+      setCategoryBudgets(latestCatBudgets);
+      setMonthlyBudgets(
+        loadMonthlyBudgets(latest.isDemo, latestSettings.monthlyExpenseLimit, latestCatBudgets)
+      );
+      setSavingsGoals(loadSavingsGoals(latest.isDemo));
+      setRecurringRules(loadRecurringRules(latest.isDemo));
+      setWalletTransfers(loadWalletTransfers(latest.isDemo));
+      setDebts(loadDebts(latest.isDemo));
+      setProjects(loadProjects(latest.isDemo));
+      setCustomCategories(loadCustomCategories());
+      setQuickPresets(loadQuickPresets());
+      setActiveTab('dashboard');
+      notify(lang === 'fr' ? 'Vous êtes déconnecté.' : 'You have been signed out.');
+    } catch {
+      notify(
+        lang === 'fr'
+          ? 'Impossible de vous déconnecter pour le moment.'
+          : 'Unable to sign out right now.'
+      );
+    } finally {
+      setCloudSyncing(false);
+    }
+  };
+
+  const handleMigrateLocalToCloud = async () => {
+    if (!authUser) return;
+    setCloudSyncing(true);
+    try {
+      const localInit = loadInitialTransactions();
+      const localSettings = loadSettings();
+      const localCats = loadCategoryBudgets(localInit.isDemo);
+      await importSnapshotToCloud(authUser.uid, {
+        transactions: localInit.transactions,
+        settings: localSettings,
+        categoryBudgets: localCats,
+        monthlyBudgets: loadMonthlyBudgets(
+          localInit.isDemo,
+          localSettings.monthlyExpenseLimit,
+          localCats
+        ),
+        savingsGoals: loadSavingsGoals(localInit.isDemo),
+        recurringRules: loadRecurringRules(localInit.isDemo),
+        walletTransfers: loadWalletTransfers(localInit.isDemo),
+        debts: loadDebts(localInit.isDemo),
+        projects: loadProjects(localInit.isDemo),
+        customCategories: loadCustomCategories(),
+        quickPresets: loadQuickPresets(),
+      });
+      setCanMigrateLocal(false);
+      setMigrationBannerDismissed(true);
+      notify(
+        lang === 'fr'
+          ? 'Données locales importées vers votre compte Cloud.'
+          : 'Local data imported to your Cloud account.'
+      );
+    } catch {
+      notify(
+        lang === 'fr'
+          ? 'Échec de l’importation vers le cloud.'
+          : 'Failed to import local data to cloud.'
+      );
+    } finally {
+      setCloudSyncing(false);
+    }
+  };
 
   // Automatic PIN lock after configurable inactivity timeout
   useEffect(() => {
@@ -234,6 +550,7 @@ export default function App() {
 
   // Auto-apply due recurring rules once on launch if enabled
   useEffect(() => {
+    if (!authReady || (authUser && !cloudHydrated)) return;
     if (autoAppliedOnceRef.current || !settings.autoApplyRecurring) return;
     autoAppliedOnceRef.current = true;
     const todayStr = toISODate(new Date());
@@ -241,6 +558,7 @@ export default function App() {
     if (dueRules.length === 0) return;
 
     const generated: Transaction[] = [];
+    const touchedRules: RecurringRule[] = [];
     const updatedRules = recurringRules.map((rule) => {
       if (!rule.active || rule.nextDueDate > todayStr) return rule;
       let cursor = rule.nextDueDate;
@@ -261,19 +579,30 @@ export default function App() {
         cursor = advanceRecurringDate(cursor, rule.frequency);
         guard++;
       }
-      return { ...rule, nextDueDate: cursor, lastAppliedDate: todayStr };
+      const nextRule = { ...rule, nextDueDate: cursor, lastAppliedDate: todayStr };
+      touchedRules.push(nextRule);
+      return nextRule;
     });
 
     if (generated.length > 0) {
       const nextTx = [...generated, ...transactions];
       setTransactions(nextTx);
-      saveTransactions(nextTx, true);
       setIsDemo(false);
       setRecurringRules(updatedRules);
-      saveRecurringRules(updatedRules);
+      if (authUser) {
+        runCloudWrite(async () => {
+          await batchCreateTransactionsCloud(authUser.uid, generated);
+          for (const rule of touchedRules) {
+            await upsertRecurringCloud(authUser.uid, rule, true);
+          }
+        });
+      } else {
+        saveTransactions(nextTx, true);
+        saveRecurringRules(updatedRules);
+      }
       notify(t.toastRecurringApplied);
     }
-  }, [settings.autoApplyRecurring, recurringRules, transactions, t.toastRecurringApplied]);
+  }, [authReady, authUser, cloudHydrated, settings.autoApplyRecurring, recurringRules, transactions, t.toastRecurringApplied]);
 
   // Upcoming J-3 reminders (recurring bills, debts, tontines)
   const upcomingReminders = useMemo(
@@ -308,8 +637,9 @@ export default function App() {
     }
   }, [upcomingReminders, lang]);
 
-  // Multi-tab localStorage sync
+  // Multi-tab localStorage sync (local guest mode only)
   useEffect(() => {
+    if (authUser) return;
     const onStorage = () => {
       const latest = loadInitialTransactions();
       setTransactions(latest.transactions);
@@ -331,19 +661,44 @@ export default function App() {
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
-  }, []);
+  }, [authUser]);
 
   const updateSettings = (patch: Partial<BudgetSettings>) => {
-    setSettings((prev) => {
-      const next: BudgetSettings = { ...prev, ...patch };
+    const next: BudgetSettings = { ...settings, ...patch };
+    setSettings(next);
+    // Keep device-local PIN hash and preferences synced locally when in guest mode (or PIN hash always local)
+    if (!authUser) {
       saveSettings(next);
-      return next;
-    });
+    } else {
+      if ('pinHash' in patch || 'language' in patch || 'theme' in patch) {
+        const localCurrent = loadSettings();
+        saveSettings({
+          ...localCurrent,
+          language: next.language,
+          theme: next.theme,
+          pinHash: next.pinHash,
+        });
+      }
+      const onlyPinChanged = Object.keys(patch).length === 1 && 'pinHash' in patch;
+      if (!onlyPinChanged) {
+        runCloudWrite(() =>
+          upsertPreferencesCloud(
+            authUser.uid,
+            next,
+            categoryBudgets,
+            customCategories,
+            quickPresets
+          )
+        );
+      }
+    }
   };
 
   const persistTransactions = (next: Transaction[], markNonDemo = true) => {
     setTransactions(next);
-    saveTransactions(next, markNonDemo);
+    if (!authUser) {
+      saveTransactions(next, markNonDemo);
+    }
     if (markNonDemo) {
       setIsDemo(false);
     }
@@ -376,15 +731,18 @@ export default function App() {
 
   const handleUpdateMonthlyGlobalLimit = (ym: string, limit: number) => {
     const cleanLimit = Math.max(0, Math.round(limit));
-    setMonthlyBudgets((prev) => {
-      const existing = prev[ym] ?? { monthlyLimit: 0, categories: {} };
-      const next: MonthlyBudgetsMap = {
-        ...prev,
-        [ym]: { ...existing, monthlyLimit: cleanLimit },
-      };
+    const existing = monthlyBudgets[ym] ?? { monthlyLimit: 0, categories: {} };
+    const updatedRecord = { ...existing, monthlyLimit: cleanLimit };
+    const next: MonthlyBudgetsMap = {
+      ...monthlyBudgets,
+      [ym]: updatedRecord,
+    };
+    setMonthlyBudgets(next);
+    if (authUser) {
+      runCloudWrite(() => upsertMonthlyBudgetCloud(authUser.uid, ym, updatedRecord));
+    } else {
       saveMonthlyBudgets(next);
-      return next;
-    });
+    }
     if (ym === currentYM) {
       updateSettings({ monthlyExpenseLimit: cleanLimit });
     }
@@ -440,6 +798,9 @@ export default function App() {
       createdAt: Date.now(),
     };
     persistTransactions([created, ...transactions], true);
+    if (authUser) {
+      runCloudWrite(() => upsertTransactionCloud(authUser.uid, created, false));
+    }
     notify(`${entry.title} — ${t.toastAdded}`);
   };
 
@@ -478,10 +839,15 @@ export default function App() {
     existingId?: string
   ) => {
     if (existingId) {
+      const existingTx = transactions.find((tx) => tx.id === existingId);
+      const updatedTx: Transaction | null = existingTx ? { ...existingTx, ...payload } : null;
       const next = transactions.map((tx) =>
         tx.id === existingId ? { ...tx, ...payload } : tx
       );
       persistTransactions(next, true);
+      if (authUser && updatedTx) {
+        runCloudWrite(() => upsertTransactionCloud(authUser.uid, updatedTx, true));
+      }
       notify(t.toastUpdated);
     } else {
       const created: Transaction = {
@@ -490,6 +856,9 @@ export default function App() {
         createdAt: Date.now(),
       };
       persistTransactions([created, ...transactions], true);
+      if (authUser) {
+        runCloudWrite(() => upsertTransactionCloud(authUser.uid, created, false));
+      }
       notify(t.toastAdded);
     }
     setModalOpen(false);
@@ -509,24 +878,36 @@ export default function App() {
       createdAt: Date.now(),
     };
     persistTransactions([created, ...transactions], true);
+    if (authUser) {
+      runCloudWrite(() => upsertTransactionCloud(authUser.uid, created, false));
+    }
     notify(`${preset.title} — ${t.toastAdded}`);
   };
 
   const handleConfirmDelete = () => {
     if (!deleteTarget) return;
+    const removed = deleteTarget;
     const previous = transactions;
-    const next = transactions.filter((tx) => tx.id !== deleteTarget.id);
+    const next = transactions.filter((tx) => tx.id !== removed.id);
     persistTransactions(next, true);
+    if (authUser) {
+      runCloudWrite(() => deleteTransactionCloud(authUser.uid, removed.id));
+    }
     setDeleteTarget(null);
     setModalOpen(false);
     setEditingTx(null);
-    notify(t.toastDeleted, previous);
+    notify(t.toastDeleted, previous, [removed]);
   };
 
   const handleUndoDelete = () => {
     if (!undoSnapshot) return;
     persistTransactions(undoSnapshot, true);
+    if (authUser && undoDeletedItems.length > 0) {
+      const toRestore = [...undoDeletedItems];
+      runCloudWrite(() => batchCreateTransactionsCloud(authUser.uid, toRestore));
+    }
     setUndoSnapshot(null);
+    setUndoDeletedItems([]);
     notify(lang === 'fr' ? 'Suppression annulée.' : 'Deletion undone.');
   };
 
@@ -534,13 +915,18 @@ export default function App() {
     if (ids.length === 0) return;
     const idSet = new Set(ids);
     const previous = transactions;
+    const removedList = transactions.filter((tx) => idSet.has(tx.id));
     const next = transactions.filter((tx) => !idSet.has(tx.id));
     persistTransactions(next, true);
+    if (authUser) {
+      runCloudWrite(() => batchDeleteTransactionsCloud(authUser.uid, ids));
+    }
     notify(
       lang === 'fr'
         ? `${ids.length} opération${ids.length > 1 ? 's' : ''} supprimée${ids.length > 1 ? 's' : ''}.`
         : `${ids.length} transaction${ids.length > 1 ? 's' : ''} deleted.`,
-      previous
+      previous,
+      removedList
     );
   };
 
@@ -549,6 +935,9 @@ export default function App() {
     const idSet = new Set(ids);
     const next = transactions.map((tx) => (idSet.has(tx.id) ? { ...tx, category } : tx));
     persistTransactions(next, true);
+    if (authUser) {
+      runCloudWrite(() => batchUpdateTransactionsCategoryCloud(authUser.uid, ids, category));
+    }
     notify(
       lang === 'fr'
         ? `${ids.length} opération${ids.length > 1 ? 's' : ''} recatégorisée${ids.length > 1 ? 's' : ''}.`
@@ -565,6 +954,9 @@ export default function App() {
       createdAt: now + idx,
     }));
     persistTransactions([...created, ...transactions], true);
+    if (authUser) {
+      runCloudWrite(() => batchCreateTransactionsCloud(authUser.uid, created));
+    }
     setSmartImportOpen(false);
     notify(
       lang === 'fr'
@@ -580,24 +972,28 @@ export default function App() {
     limit: number
   ) => {
     const cleanLimit = Math.max(0, Math.round(limit));
-    setMonthlyBudgets((prev) => {
-      const existing = prev[ym] ?? {
-        monthlyLimit: ym === currentYM ? settings.monthlyExpenseLimit : 0,
-        categories: {},
-      };
-      const nextCats = { ...existing.categories };
-      if (cleanLimit <= 0) {
-        delete nextCats[categoryId];
-      } else {
-        nextCats[categoryId] = cleanLimit;
-      }
-      const next: MonthlyBudgetsMap = {
-        ...prev,
-        [ym]: { ...existing, categories: nextCats },
-      };
-      saveMonthlyBudgets(next);
-      return next;
-    });
+    const existing = monthlyBudgets[ym] ?? {
+      monthlyLimit: ym === currentYM ? settings.monthlyExpenseLimit : 0,
+      categories: {},
+    };
+    const nextCats = { ...existing.categories };
+    if (cleanLimit <= 0) {
+      delete nextCats[categoryId];
+    } else {
+      nextCats[categoryId] = cleanLimit;
+    }
+    const updatedRecord = { ...existing, categories: nextCats };
+    const nextMap: MonthlyBudgetsMap = {
+      ...monthlyBudgets,
+      [ym]: updatedRecord,
+    };
+    setMonthlyBudgets(nextMap);
+
+    if (authUser) {
+      runCloudWrite(() => upsertMonthlyBudgetCloud(authUser.uid, ym, updatedRecord));
+    } else {
+      saveMonthlyBudgets(nextMap);
+    }
 
     if (ym === currentYM) {
       const next = { ...effectiveCurrentCategoryBudgets };
@@ -607,7 +1003,13 @@ export default function App() {
         next[categoryId] = cleanLimit;
       }
       setCategoryBudgets(next);
-      saveCategoryBudgets(next);
+      if (authUser) {
+        runCloudWrite(() =>
+          upsertPreferencesCloud(authUser.uid, settings, next, customCategories, quickPresets)
+        );
+      } else {
+        saveCategoryBudgets(next);
+      }
     }
     notify(t.limitSaved);
   };
@@ -641,20 +1043,40 @@ export default function App() {
 
     const source = monthlyBudgets[sourceYM];
     const copiedCategories = { ...source.categories };
+    const copiedRecord = {
+      monthlyLimit: source.monthlyLimit,
+      categories: copiedCategories,
+    };
     const nextMap: MonthlyBudgetsMap = {
       ...monthlyBudgets,
-      [targetYM]: {
-        monthlyLimit: source.monthlyLimit,
-        categories: copiedCategories,
-      },
+      [targetYM]: copiedRecord,
     };
     setMonthlyBudgets(nextMap);
-    saveMonthlyBudgets(nextMap);
+
+    if (authUser) {
+      runCloudWrite(() => upsertMonthlyBudgetCloud(authUser.uid, targetYM, copiedRecord));
+    } else {
+      saveMonthlyBudgets(nextMap);
+    }
 
     if (targetYM === currentYM) {
       setCategoryBudgets(copiedCategories);
-      saveCategoryBudgets(copiedCategories);
-      updateSettings({ monthlyExpenseLimit: source.monthlyLimit });
+      const nextSettings = { ...settings, monthlyExpenseLimit: source.monthlyLimit };
+      setSettings(nextSettings);
+      if (authUser) {
+        runCloudWrite(() =>
+          upsertPreferencesCloud(
+            authUser.uid,
+            nextSettings,
+            copiedCategories,
+            customCategories,
+            quickPresets
+          )
+        );
+      } else {
+        saveCategoryBudgets(copiedCategories);
+        saveSettings(nextSettings);
+      }
     }
 
     notify(
@@ -667,9 +1089,15 @@ export default function App() {
   // Savings Goals
   const handleSaveGoal = (payload: Omit<SavingsGoal, 'id' | 'createdAt'>, existingId?: string) => {
     if (existingId) {
+      const existingGoal = savingsGoals.find((g) => g.id === existingId);
+      const updatedGoal = existingGoal ? { ...existingGoal, ...payload } : null;
       const next = savingsGoals.map((g) => (g.id === existingId ? { ...g, ...payload } : g));
       setSavingsGoals(next);
-      saveSavingsGoals(next);
+      if (authUser && updatedGoal) {
+        runCloudWrite(() => upsertGoalCloud(authUser.uid, updatedGoal, true));
+      } else {
+        saveSavingsGoals(next);
+      }
     } else {
       const created: SavingsGoal = {
         ...payload,
@@ -678,17 +1106,29 @@ export default function App() {
       };
       const next = [created, ...savingsGoals];
       setSavingsGoals(next);
-      saveSavingsGoals(next);
+      if (authUser) {
+        runCloudWrite(() => upsertGoalCloud(authUser.uid, created, false));
+      } else {
+        saveSavingsGoals(next);
+      }
     }
     notify(lang === 'fr' ? "Objectif d'épargne enregistré." : 'Savings goal saved.');
   };
 
   const handleAdjustGoalAmount = (goalId: string, delta: number) => {
-    const next = savingsGoals.map((g) =>
-      g.id === goalId ? { ...g, currentAmount: Math.max(0, g.currentAmount + delta) } : g
-    );
+    const target = savingsGoals.find((g) => g.id === goalId);
+    if (!target) return;
+    const updatedGoal: SavingsGoal = {
+      ...target,
+      currentAmount: Math.max(0, target.currentAmount + delta),
+    };
+    const next = savingsGoals.map((g) => (g.id === goalId ? updatedGoal : g));
     setSavingsGoals(next);
-    saveSavingsGoals(next);
+    if (authUser) {
+      runCloudWrite(() => upsertGoalCloud(authUser.uid, updatedGoal, true));
+    } else {
+      saveSavingsGoals(next);
+    }
     notify(
       delta > 0
         ? lang === 'fr'
@@ -703,7 +1143,11 @@ export default function App() {
   const handleDeleteGoal = (goalId: string) => {
     const next = savingsGoals.filter((g) => g.id !== goalId);
     setSavingsGoals(next);
-    saveSavingsGoals(next);
+    if (authUser) {
+      runCloudWrite(() => deleteGoalCloud(authUser.uid, goalId));
+    } else {
+      saveSavingsGoals(next);
+    }
     notify(lang === 'fr' ? 'Objectif supprimé.' : 'Goal deleted.');
   };
 
@@ -713,9 +1157,15 @@ export default function App() {
     existingId?: string
   ) => {
     if (existingId) {
+      const existingRule = recurringRules.find((r) => r.id === existingId);
+      const updatedRule = existingRule ? { ...existingRule, ...payload } : null;
       const next = recurringRules.map((r) => (r.id === existingId ? { ...r, ...payload } : r));
       setRecurringRules(next);
-      saveRecurringRules(next);
+      if (authUser && updatedRule) {
+        runCloudWrite(() => upsertRecurringCloud(authUser.uid, updatedRule, true));
+      } else {
+        saveRecurringRules(next);
+      }
       notify(lang === 'fr' ? 'Règle récurrente mise à jour.' : 'Recurring rule updated.');
     } else {
       const created: RecurringRule = {
@@ -725,21 +1175,36 @@ export default function App() {
       };
       const next = [created, ...recurringRules];
       setRecurringRules(next);
-      saveRecurringRules(next);
+      if (authUser) {
+        runCloudWrite(() => upsertRecurringCloud(authUser.uid, created, false));
+      } else {
+        saveRecurringRules(next);
+      }
       notify(lang === 'fr' ? 'Règle récurrente créée.' : 'Recurring rule created.');
     }
   };
 
   const handleToggleRecurring = (ruleId: string) => {
-    const next = recurringRules.map((r) => (r.id === ruleId ? { ...r, active: !r.active } : r));
+    const target = recurringRules.find((r) => r.id === ruleId);
+    if (!target) return;
+    const updatedRule: RecurringRule = { ...target, active: !target.active };
+    const next = recurringRules.map((r) => (r.id === ruleId ? updatedRule : r));
     setRecurringRules(next);
-    saveRecurringRules(next);
+    if (authUser) {
+      runCloudWrite(() => upsertRecurringCloud(authUser.uid, updatedRule, true));
+    } else {
+      saveRecurringRules(next);
+    }
   };
 
   const handleDeleteRecurring = (ruleId: string) => {
     const next = recurringRules.filter((r) => r.id !== ruleId);
     setRecurringRules(next);
-    saveRecurringRules(next);
+    if (authUser) {
+      runCloudWrite(() => deleteRecurringCloud(authUser.uid, ruleId));
+    } else {
+      saveRecurringRules(next);
+    }
     notify(lang === 'fr' ? 'Règle supprimée.' : 'Rule deleted.');
   };
 
@@ -759,27 +1224,32 @@ export default function App() {
       recurringId: target.id,
       createdAt: Date.now(),
     };
+    const updatedRule: RecurringRule = {
+      ...target,
+      nextDueDate: advanceRecurringDate(
+        target.nextDueDate <= todayStr ? target.nextDueDate : todayStr,
+        target.frequency
+      ),
+      lastAppliedDate: todayStr,
+    };
     persistTransactions([created, ...transactions], true);
-    const nextRules = recurringRules.map((r) =>
-      r.id === ruleId
-        ? {
-            ...r,
-            nextDueDate: advanceRecurringDate(
-              r.nextDueDate <= todayStr ? r.nextDueDate : todayStr,
-              r.frequency
-            ),
-            lastAppliedDate: todayStr,
-          }
-        : r
-    );
+    const nextRules = recurringRules.map((r) => (r.id === ruleId ? updatedRule : r));
     setRecurringRules(nextRules);
-    saveRecurringRules(nextRules);
+    if (authUser) {
+      runCloudWrite(async () => {
+        await upsertTransactionCloud(authUser.uid, created, false);
+        await upsertRecurringCloud(authUser.uid, updatedRule, true);
+      });
+    } else {
+      saveRecurringRules(nextRules);
+    }
     notify(t.toastRecurringApplied);
   };
 
   const handleApplyAllDueRecurring = () => {
     const todayStr = toISODate(new Date());
     const createdList: Transaction[] = [];
+    const touchedRules: RecurringRule[] = [];
     const nextRules = recurringRules.map((r) => {
       if (!r.active || r.nextDueDate > todayStr) return r;
       createdList.push({
@@ -794,17 +1264,28 @@ export default function App() {
         recurringId: r.id,
         createdAt: Date.now(),
       });
-      return {
+      const updated: RecurringRule = {
         ...r,
         nextDueDate: advanceRecurringDate(r.nextDueDate, r.frequency),
         lastAppliedDate: todayStr,
       };
+      touchedRules.push(updated);
+      return updated;
     });
 
     if (createdList.length > 0) {
       persistTransactions([...createdList, ...transactions], true);
       setRecurringRules(nextRules);
-      saveRecurringRules(nextRules);
+      if (authUser) {
+        runCloudWrite(async () => {
+          await batchCreateTransactionsCloud(authUser.uid, createdList);
+          for (const rule of touchedRules) {
+            await upsertRecurringCloud(authUser.uid, rule, true);
+          }
+        });
+      } else {
+        saveRecurringRules(nextRules);
+      }
       notify(t.toastRecurringApplied);
     }
   };
@@ -818,14 +1299,22 @@ export default function App() {
     };
     const next = [created, ...walletTransfers];
     setWalletTransfers(next);
-    saveWalletTransfers(next);
+    if (authUser) {
+      runCloudWrite(() => createTransferCloud(authUser.uid, created));
+    } else {
+      saveWalletTransfers(next);
+    }
     notify(t.toastTransferSaved);
   };
 
   const handleDeleteTransfer = (transferId: string) => {
     const next = walletTransfers.filter((tr) => tr.id !== transferId);
     setWalletTransfers(next);
-    saveWalletTransfers(next);
+    if (authUser) {
+      runCloudWrite(() => deleteTransferCloud(authUser.uid, transferId));
+    } else {
+      saveWalletTransfers(next);
+    }
     notify(lang === 'fr' ? 'Transfert supprimé.' : 'Transfer deleted.');
   };
 
@@ -846,16 +1335,28 @@ export default function App() {
       id: `custom_${Date.now().toString(36)}`,
       isCustom: true,
     };
-    const next = [...customCategories, created];
+    const next = [...customCategories, created].slice(0, 40);
     setCustomCategories(next);
-    saveCustomCategories(next);
+    if (authUser) {
+      runCloudWrite(() =>
+        upsertPreferencesCloud(authUser.uid, settings, categoryBudgets, next, quickPresets)
+      );
+    } else {
+      saveCustomCategories(next);
+    }
     notify(lang === 'fr' ? 'Catégorie ajoutée.' : 'Category created.');
   };
 
   const handleDeleteCustomCategory = (id: string) => {
     const next = customCategories.filter((c) => c.id !== id);
     setCustomCategories(next);
-    saveCustomCategories(next);
+    if (authUser) {
+      runCloudWrite(() =>
+        upsertPreferencesCloud(authUser.uid, settings, categoryBudgets, next, quickPresets)
+      );
+    } else {
+      saveCustomCategories(next);
+    }
     notify(lang === 'fr' ? 'Catégorie supprimée.' : 'Category removed.');
   };
 
@@ -865,24 +1366,42 @@ export default function App() {
       ...payload,
       id: makeId('preset'),
     };
-    const next = [...quickPresets, created];
+    const next = [...quickPresets, created].slice(0, 25);
     setQuickPresets(next);
-    saveQuickPresets(next);
+    if (authUser) {
+      runCloudWrite(() =>
+        upsertPreferencesCloud(authUser.uid, settings, categoryBudgets, customCategories, next)
+      );
+    } else {
+      saveQuickPresets(next);
+    }
     notify(lang === 'fr' ? 'Raccourci ajouté.' : 'Shortcut added.');
   };
 
   const handleDeleteQuickPreset = (id: string) => {
     const next = quickPresets.filter((p) => p.id !== id);
     setQuickPresets(next);
-    saveQuickPresets(next);
+    if (authUser) {
+      runCloudWrite(() =>
+        upsertPreferencesCloud(authUser.uid, settings, categoryBudgets, customCategories, next)
+      );
+    } else {
+      saveQuickPresets(next);
+    }
   };
 
   // Debts, Loans & Tontines
   const handleSaveDebt = (payload: Omit<DebtRecord, 'id' | 'createdAt'>, existingId?: string) => {
     if (existingId) {
+      const existingDebt = debts.find((d) => d.id === existingId);
+      const updatedDebt = existingDebt ? { ...existingDebt, ...payload } : null;
       const next = debts.map((d) => (d.id === existingId ? { ...d, ...payload } : d));
       setDebts(next);
-      saveDebts(next);
+      if (authUser && updatedDebt) {
+        runCloudWrite(() => upsertDebtCloud(authUser.uid, updatedDebt, true));
+      } else {
+        saveDebts(next);
+      }
       notify(lang === 'fr' ? 'Suivi mis à jour.' : 'Record updated.');
     } else {
       const created: DebtRecord = {
@@ -892,7 +1411,11 @@ export default function App() {
       };
       const next = [created, ...debts];
       setDebts(next);
-      saveDebts(next);
+      if (authUser) {
+        runCloudWrite(() => upsertDebtCloud(authUser.uid, created, false));
+      } else {
+        saveDebts(next);
+      }
       notify(lang === 'fr' ? 'Suivi ajouté.' : 'Record added.');
     }
   };
@@ -905,25 +1428,23 @@ export default function App() {
     const target = debts.find((d) => d.id === debtId);
     if (!target || amount <= 0) return;
 
-    const nextDebts = debts.map((d) =>
-      d.id === debtId
-        ? { ...d, paidAmount: Math.min(d.totalAmount, d.paidAmount + amount) }
-        : d
-    );
+    const updatedDebt: DebtRecord = {
+      ...target,
+      paidAmount: Math.min(target.totalAmount, target.paidAmount + amount),
+    };
+    const nextDebts = debts.map((d) => (d.id === debtId ? updatedDebt : d));
     setDebts(nextDebts);
-    saveDebts(nextDebts);
 
+    let createdTx: Transaction | null = null;
     if (createTransaction) {
       const isIncome = target.kind === 'lent';
       const prefix =
         target.kind === 'tontine'
-          ? lang === 'fr'
-            ? 'Tontine'
-            : 'Tontine'
+          ? 'Tontine'
           : lang === 'fr'
             ? 'Remboursement'
             : 'Repayment';
-      const createdTx: Transaction = {
+      createdTx = {
         id: makeId('debt-tx'),
         type: isIncome ? 'income' : 'expense',
         amount,
@@ -935,6 +1456,17 @@ export default function App() {
         createdAt: Date.now(),
       };
       persistTransactions([createdTx, ...transactions], true);
+    }
+
+    if (authUser) {
+      runCloudWrite(async () => {
+        await upsertDebtCloud(authUser.uid, updatedDebt, true);
+        if (createdTx) {
+          await upsertTransactionCloud(authUser.uid, createdTx, false);
+        }
+      });
+    } else {
+      saveDebts(nextDebts);
     }
 
     notify(
@@ -951,7 +1483,11 @@ export default function App() {
   const handleDeleteDebt = (debtId: string) => {
     const next = debts.filter((d) => d.id !== debtId);
     setDebts(next);
-    saveDebts(next);
+    if (authUser) {
+      runCloudWrite(() => deleteDebtCloud(authUser.uid, debtId));
+    } else {
+      saveDebts(next);
+    }
     notify(lang === 'fr' ? 'Entrée supprimée.' : 'Entry deleted.');
   };
 
@@ -961,9 +1497,15 @@ export default function App() {
     existingId?: string
   ) => {
     if (existingId) {
+      const existingProj = projects.find((p) => p.id === existingId);
+      const updatedProj = existingProj ? { ...existingProj, ...payload } : null;
       const next = projects.map((p) => (p.id === existingId ? { ...p, ...payload } : p));
       setProjects(next);
-      saveProjects(next);
+      if (authUser && updatedProj) {
+        runCloudWrite(() => upsertProjectCloud(authUser.uid, updatedProj, true));
+      } else {
+        saveProjects(next);
+      }
       notify(lang === 'fr' ? 'Projet mis à jour.' : 'Project updated.');
     } else {
       const created: BudgetProject = {
@@ -973,7 +1515,11 @@ export default function App() {
       };
       const next = [created, ...projects];
       setProjects(next);
-      saveProjects(next);
+      if (authUser) {
+        runCloudWrite(() => upsertProjectCloud(authUser.uid, created, false));
+      } else {
+        saveProjects(next);
+      }
       notify(lang === 'fr' ? 'Projet créé.' : 'Project created.');
     }
   };
@@ -981,7 +1527,11 @@ export default function App() {
   const handleDeleteProject = (projectId: string) => {
     const next = projects.filter((p) => p.id !== projectId);
     setProjects(next);
-    saveProjects(next);
+    if (authUser) {
+      runCloudWrite(() => deleteProjectCloud(authUser.uid, projectId));
+    } else {
+      saveProjects(next);
+    }
     notify(lang === 'fr' ? 'Projet supprimé.' : 'Project deleted.');
   };
 
@@ -991,23 +1541,36 @@ export default function App() {
     expenseTx?: Omit<Transaction, 'id' | 'createdAt'>
   ) => {
     const now = Date.now();
-    if (newDebts.length > 0) {
-      const createdDebts: DebtRecord[] = newDebts.map((d, idx) => ({
-        ...d,
-        id: makeId(`split-debt-${idx}`),
-        createdAt: now + idx,
-      }));
+    const createdDebts: DebtRecord[] = newDebts.map((d, idx) => ({
+      ...d,
+      id: makeId(`split-debt-${idx}`),
+      createdAt: now + idx,
+    }));
+    if (createdDebts.length > 0) {
       const nextDebts = [...createdDebts, ...debts];
       setDebts(nextDebts);
-      saveDebts(nextDebts);
+      if (!authUser) {
+        saveDebts(nextDebts);
+      }
     }
+    let createdTx: Transaction | null = null;
     if (expenseTx) {
-      const createdTx: Transaction = {
+      createdTx = {
         ...expenseTx,
         id: makeId('split-tx'),
         createdAt: now,
       };
       persistTransactions([createdTx, ...transactions], true);
+    }
+    if (authUser) {
+      runCloudWrite(async () => {
+        for (const d of createdDebts) {
+          await upsertDebtCloud(authUser.uid, d, false);
+        }
+        if (createdTx) {
+          await upsertTransactionCloud(authUser.uid, createdTx, false);
+        }
+      });
     }
     notify(
       lang === 'fr'
@@ -1018,29 +1581,62 @@ export default function App() {
 
   // Reset / Sample / Backup Import / PDF Export
   const handleConfirmResetAll = () => {
+    const currentCloudIds = {
+      transactions: transactions.map((tx) => tx.id),
+      monthlyBudgets: Object.keys(monthlyBudgets),
+      savingsGoals: savingsGoals.map((g) => g.id),
+      recurringRules: recurringRules.map((r) => r.id),
+      walletTransfers: walletTransfers.map((tr) => tr.id),
+      debts: debts.map((d) => d.id),
+      projects: projects.map((p) => p.id),
+    };
     persistTransactions([], true);
     setCategoryBudgets({});
-    saveCategoryBudgets({});
     setMonthlyBudgets({});
-    saveMonthlyBudgets({});
     setSavingsGoals([]);
-    saveSavingsGoals([]);
     setRecurringRules([]);
-    saveRecurringRules([]);
     setWalletTransfers([]);
-    saveWalletTransfers([]);
     setDebts([]);
-    saveDebts([]);
     setProjects([]);
-    saveProjects([]);
+    if (authUser) {
+      runCloudWrite(async () => {
+        await clearAllUserCloudData(authUser.uid, currentCloudIds);
+        await upsertPreferencesCloud(
+          authUser.uid,
+          { ...settings, monthlyExpenseLimit: 0 },
+          {},
+          customCategories,
+          quickPresets
+        );
+      });
+    } else {
+      saveCategoryBudgets({});
+      saveMonthlyBudgets({});
+      saveSavingsGoals([]);
+      saveRecurringRules([]);
+      saveWalletTransfers([]);
+      saveDebts([]);
+      saveProjects([]);
+    }
     setResetConfirmOpen(false);
     notify(t.toastCleared);
   };
 
   const handleClearDemo = () => {
+    const txIds = transactions.map((tx) => tx.id);
+    const trIds = walletTransfers.map((tr) => tr.id);
     persistTransactions([], true);
     setWalletTransfers([]);
-    saveWalletTransfers([]);
+    if (authUser) {
+      runCloudWrite(async () => {
+        await batchDeleteTransactionsCloud(authUser.uid, txIds);
+        for (const id of trIds) {
+          await deleteTransferCloud(authUser.uid, id);
+        }
+      });
+    } else {
+      saveWalletTransfers([]);
+    }
     notify(t.toastCleared);
   };
 
@@ -1056,65 +1652,96 @@ export default function App() {
     const samplePresets = buildDefaultQuickPresets();
 
     setTransactions(sampleTx);
-    saveTransactions(sampleTx, false);
     setCategoryBudgets(sampleBudgets);
-    saveCategoryBudgets(sampleBudgets);
     setMonthlyBudgets(sampleMonthlyBudgets);
-    saveMonthlyBudgets(sampleMonthlyBudgets);
     setSavingsGoals(sampleGoals);
-    saveSavingsGoals(sampleGoals);
     setRecurringRules(sampleRec);
-    saveRecurringRules(sampleRec);
     setWalletTransfers(sampleTransfers);
-    saveWalletTransfers(sampleTransfers);
     setDebts(sampleDebts);
-    saveDebts(sampleDebts);
     setProjects(sampleProjects);
-    saveProjects(sampleProjects);
     setQuickPresets(samplePresets);
-    saveQuickPresets(samplePresets);
-    setDemoFlag(true);
-    setIsDemo(true);
+
+    if (authUser) {
+      setIsDemo(false);
+      runCloudWrite(() =>
+        importSnapshotToCloud(authUser.uid, {
+          transactions: sampleTx,
+          settings,
+          categoryBudgets: sampleBudgets,
+          monthlyBudgets: sampleMonthlyBudgets,
+          savingsGoals: sampleGoals,
+          recurringRules: sampleRec,
+          walletTransfers: sampleTransfers,
+          debts: sampleDebts,
+          projects: sampleProjects,
+          customCategories,
+          quickPresets: samplePresets,
+        })
+      );
+    } else {
+      saveTransactions(sampleTx, false);
+      saveCategoryBudgets(sampleBudgets);
+      saveMonthlyBudgets(sampleMonthlyBudgets);
+      saveSavingsGoals(sampleGoals);
+      saveRecurringRules(sampleRec);
+      saveWalletTransfers(sampleTransfers);
+      saveDebts(sampleDebts);
+      saveProjects(sampleProjects);
+      saveQuickPresets(samplePresets);
+      setDemoFlag(true);
+      setIsDemo(true);
+    }
     notify(t.toastSampleLoaded);
   };
 
   const handleImportBackup = (payload: ImportedBackupPayload) => {
     persistTransactions(payload.transactions, true);
-    if (payload.categoryBudgets) {
-      setCategoryBudgets(payload.categoryBudgets);
-      saveCategoryBudgets(payload.categoryBudgets);
-    }
-    if (payload.monthlyBudgets) {
-      setMonthlyBudgets(payload.monthlyBudgets);
-      saveMonthlyBudgets(payload.monthlyBudgets);
-    }
-    if (payload.savingsGoals) {
-      setSavingsGoals(payload.savingsGoals);
-      saveSavingsGoals(payload.savingsGoals);
-    }
-    if (payload.recurringRules) {
-      setRecurringRules(payload.recurringRules);
-      saveRecurringRules(payload.recurringRules);
-    }
-    if (payload.walletTransfers) {
-      setWalletTransfers(payload.walletTransfers);
-      saveWalletTransfers(payload.walletTransfers);
-    }
-    if (payload.debts) {
-      setDebts(payload.debts);
-      saveDebts(payload.debts);
-    }
-    if (payload.projects) {
-      setProjects(payload.projects);
-      saveProjects(payload.projects);
-    }
-    if (payload.customCategories) {
-      setCustomCategories(payload.customCategories);
-      saveCustomCategories(payload.customCategories);
-    }
-    if (payload.quickPresets) {
-      setQuickPresets(payload.quickPresets);
-      saveQuickPresets(payload.quickPresets);
+    const nextCatBudgets = payload.categoryBudgets ?? categoryBudgets;
+    const nextMonthlyBudgets = payload.monthlyBudgets ?? monthlyBudgets;
+    const nextGoals = payload.savingsGoals ?? savingsGoals;
+    const nextRec = payload.recurringRules ?? recurringRules;
+    const nextTransfers = payload.walletTransfers ?? walletTransfers;
+    const nextDebts = payload.debts ?? debts;
+    const nextProjects = payload.projects ?? projects;
+    const nextCustomCats = payload.customCategories ?? customCategories;
+    const nextPresets = payload.quickPresets ?? quickPresets;
+
+    if (payload.categoryBudgets) setCategoryBudgets(payload.categoryBudgets);
+    if (payload.monthlyBudgets) setMonthlyBudgets(payload.monthlyBudgets);
+    if (payload.savingsGoals) setSavingsGoals(payload.savingsGoals);
+    if (payload.recurringRules) setRecurringRules(payload.recurringRules);
+    if (payload.walletTransfers) setWalletTransfers(payload.walletTransfers);
+    if (payload.debts) setDebts(payload.debts);
+    if (payload.projects) setProjects(payload.projects);
+    if (payload.customCategories) setCustomCategories(payload.customCategories);
+    if (payload.quickPresets) setQuickPresets(payload.quickPresets);
+
+    if (authUser) {
+      runCloudWrite(() =>
+        importSnapshotToCloud(authUser.uid, {
+          transactions: payload.transactions,
+          settings,
+          categoryBudgets: nextCatBudgets,
+          monthlyBudgets: nextMonthlyBudgets,
+          savingsGoals: nextGoals,
+          recurringRules: nextRec,
+          walletTransfers: nextTransfers,
+          debts: nextDebts,
+          projects: nextProjects,
+          customCategories: nextCustomCats,
+          quickPresets: nextPresets,
+        })
+      );
+    } else {
+      if (payload.categoryBudgets) saveCategoryBudgets(payload.categoryBudgets);
+      if (payload.monthlyBudgets) saveMonthlyBudgets(payload.monthlyBudgets);
+      if (payload.savingsGoals) saveSavingsGoals(payload.savingsGoals);
+      if (payload.recurringRules) saveRecurringRules(payload.recurringRules);
+      if (payload.walletTransfers) saveWalletTransfers(payload.walletTransfers);
+      if (payload.debts) saveDebts(payload.debts);
+      if (payload.projects) saveProjects(payload.projects);
+      if (payload.customCategories) saveCustomCategories(payload.customCategories);
+      if (payload.quickPresets) saveQuickPresets(payload.quickPresets);
     }
   };
 
@@ -1129,6 +1756,37 @@ export default function App() {
     { id: 'analytics', label: t.navAnalytics },
     { id: 'settings', label: t.navSettings },
   ];
+
+  // Surface unrecoverable Firestore listener errors to ErrorBoundary
+  if (cloudFatalError) {
+    throw cloudFatalError;
+  }
+
+  // Wait for Firebase Auth initialization before deciding screen
+  if (!authReady) {
+    return (
+      <div className="min-h-screen bg-[#F5F7FB] dark:bg-slate-950 flex flex-col items-center justify-center gap-4 p-6">
+        <div className="text-2xl font-extrabold tracking-tight text-[#0F3D91] dark:text-blue-400">
+          My<span className="text-orange-600 dark:text-orange-500">Budget</span>
+        </div>
+        <div className="w-7 h-7 rounded-full border-2 border-[#0F3D91]/20 border-t-[#0F3D91] dark:border-blue-400/20 dark:border-t-blue-400 animate-spin" />
+      </div>
+    );
+  }
+
+  // Show Login / Auth Screen when user is signed out and hasn't opted into local mode
+  if (!authUser && !localGuestMode) {
+    return (
+      <AuthScreen
+        lang={lang}
+        theme={settings.theme}
+        onSignInWithGoogle={handleSignInWithGoogle}
+        onContinueOffline={handleContinueOffline}
+        onChangeLanguage={handleChangeLanguage}
+        onToggleTheme={handleToggleTheme}
+      />
+    );
+  }
 
   // Show PIN Lock Screen if locked
   if (isLocked && settings.pinHash) {
@@ -1148,7 +1806,7 @@ export default function App() {
 
         {/* Desktop Top Bar (Strict 3-Zone Contract: Brand — 5 Single-Line Links — 1 Primary CTA) */}
         <header className="hidden md:block bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 sticky top-0 z-30">
-          <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
+          <div className="max-w-[1220px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
             <button
               type="button"
               onClick={() => setActiveTab('dashboard')}
@@ -1245,6 +1903,30 @@ export default function App() {
               </button>
             )}
 
+            {authUser ? (
+              <button
+                type="button"
+                disabled={cloudSyncing}
+                onClick={() => void handleSignOut()}
+                aria-label={lang === 'fr' ? 'Se déconnecter' : 'Log out'}
+                title={lang === 'fr' ? 'Se déconnecter' : 'Log out'}
+                className="min-h-[40px] min-w-[40px] rounded-xl text-orange-600 dark:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-950/40 disabled:opacity-50 flex items-center justify-center"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                disabled={cloudSyncing}
+                onClick={() => void handleSignInWithGoogle()}
+                aria-label={lang === 'fr' ? 'Se connecter' : 'Sign in'}
+                title={lang === 'fr' ? 'Se connecter avec Google' : 'Sign in with Google'}
+                className="min-h-[40px] min-w-[40px] rounded-xl text-[#0F3D91] dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 disabled:opacity-50 flex items-center justify-center"
+              >
+                <LogIn className="w-4 h-4" />
+              </button>
+            )}
+
             <div
               className="inline-flex items-center p-0.5 bg-slate-100 dark:bg-slate-800 rounded-lg"
               role="group"
@@ -1273,15 +1955,19 @@ export default function App() {
         </header>
 
         {/* Main Content Container */}
-        <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-32 md:pb-12">
+        <main className="flex-1 w-full max-w-[1220px] mx-auto px-4 sm:px-6 pt-5 pb-32 md:pb-12">
           {/* Desktop Inline Workspace Utility Bar */}
           <div className="hidden md:flex items-center justify-between gap-4 mb-5">
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              {lang === 'fr'
-                ? 'Devise : FCFA · Sauvegarde locale automatique · Mode hors connexion actif'
-                : 'Currency: FCFA · Automatic local storage · Offline mode ready'}
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">
+              {authUser
+                ? lang === 'fr'
+                  ? `Devise : FCFA · Compte synchronisé (${authUser.email ?? authUser.displayName ?? 'Google'})`
+                  : `Currency: FCFA · Cloud synced (${authUser.email ?? authUser.displayName ?? 'Google'})`
+                : lang === 'fr'
+                  ? 'Devise : FCFA · Mode local · Connectez-vous pour synchroniser sur tous vos appareils'
+                  : 'Currency: FCFA · Local mode · Sign in to sync across all devices'}
             </p>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setRemindersOpen(true)}
@@ -1370,8 +2056,72 @@ export default function App() {
                   English
                 </button>
               </div>
+
+              {authUser ? (
+                <button
+                  type="button"
+                  disabled={cloudSyncing}
+                  onClick={() => void handleSignOut()}
+                  className="min-h-[36px] px-3 rounded-lg border border-orange-200 dark:border-orange-900/60 bg-orange-50/70 dark:bg-orange-950/30 hover:bg-orange-100 dark:hover:bg-orange-950/60 text-orange-700 dark:text-orange-300 inline-flex items-center gap-1.5 text-xs font-bold transition-colors whitespace-nowrap"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>{lang === 'fr' ? 'Déconnexion' : 'Log out'}</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  disabled={cloudSyncing}
+                  onClick={() => void handleSignInWithGoogle()}
+                  className="min-h-[36px] px-3 rounded-lg bg-[#0F3D91] hover:bg-[#1D4ED8] text-white inline-flex items-center gap-1.5 text-xs font-bold transition-colors whitespace-nowrap"
+                >
+                  <LogIn className="w-3.5 h-3.5" />
+                  <span>{lang === 'fr' ? 'Connexion' : 'Sign in'}</span>
+                </button>
+              )}
             </div>
           </div>
+
+          {/* One-click Local-to-Cloud Migration Banner for brand-new Cloud Accounts */}
+          {authUser && canMigrateLocal && !migrationBannerDismissed && (
+            <div className="mb-5 bg-blue-50/90 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-800/70 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <span className="w-9 h-9 rounded-xl bg-[#0F3D91] text-white flex items-center justify-center shrink-0">
+                  <Cloud className="w-4 h-4" />
+                </span>
+                <div>
+                  <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                    {lang === 'fr'
+                      ? 'Données locales détectées sur cet appareil'
+                      : 'Local data detected on this device'}
+                  </p>
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                    {lang === 'fr'
+                      ? 'Importez vos anciennes opérations et budgets locaux vers votre compte Cloud en un clic.'
+                      : 'Import your existing local transactions and budgets into your Cloud account in one click.'}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  disabled={cloudSyncing}
+                  onClick={() => void handleMigrateLocalToCloud()}
+                  className="min-h-[40px] px-3.5 rounded-xl bg-[#0F3D91] hover:bg-[#1D4ED8] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap disabled:opacity-60"
+                >
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>{lang === 'fr' ? 'Importer vers le Cloud' : 'Import to Cloud'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMigrationBannerDismissed(true)}
+                  aria-label={lang === 'fr' ? 'Fermer' : 'Dismiss'}
+                  className="min-h-[40px] min-w-[40px] rounded-xl text-slate-500 hover:bg-white/70 dark:hover:bg-slate-800 flex items-center justify-center"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          )}
 
           {activeTab === 'dashboard' && (
             <DashboardView
@@ -1510,6 +2260,12 @@ export default function App() {
                 customCategories,
                 quickPresets,
               }}
+              authUser={authUser}
+              cloudSyncing={cloudSyncing}
+              canMigrateLocalToCloud={canMigrateLocal}
+              onSignInWithGoogle={handleSignInWithGoogle}
+              onSignOut={handleSignOut}
+              onMigrateLocalToCloud={handleMigrateLocalToCloud}
               localAIModel={localAIModel}
               onRetrainLocalAI={handleRetrainLocalAI}
               onImportLocalAI={handleImportLocalAI}

@@ -2,9 +2,12 @@ import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowDownLeft,
+  ArrowUpDown,
   ArrowUpRight,
   BarChart3,
+  CircleDot,
   Cpu,
+  PieChart,
   Printer,
   TrendingUp,
 } from 'lucide-react';
@@ -100,11 +103,24 @@ export function AnalyticsView({
   const t = TRANSLATIONS[lang];
 
   const [breakdownType, setBreakdownType] = useState<TransactionType>('expense');
+  const [chartStyle, setChartStyle] = useState<'pie' | 'donut'>('pie');
+  const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null);
+  const [catSortKey, setCatSortKey] = useState<'total' | 'count' | 'avg' | 'name'>('total');
+  const [catSortDir, setCatSortDir] = useState<'asc' | 'desc'>('desc');
   const [periodMode, setPeriodMode] = useState<'month' | 'all'>('month');
   const [hoveredMonth, setHoveredMonth] = useState<string | null>(null);
   const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
   const [hoveredWallet, setHoveredWallet] = useState<PaymentMethod | null>(null);
   const [selectedWallet, setSelectedWallet] = useState<PaymentMethod | null>(null);
+
+  const toggleCatSort = (key: 'total' | 'count' | 'avg' | 'name') => {
+    if (catSortKey === key) {
+      setCatSortDir((d) => (d === 'desc' ? 'asc' : 'desc'));
+    } else {
+      setCatSortKey(key);
+      setCatSortDir(key === 'name' ? 'asc' : 'desc');
+    }
+  };
 
   const now = new Date();
   const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
@@ -258,6 +274,26 @@ export function AnalyticsView({
       });
   }, [breakdownPool, breakdownTotal, customCategories, periodMode, breakdownType, monthlyBudgets, activeReportYM]);
 
+  const sortedCategoryTable = useMemo(() => {
+    const copy = [...categorySlices];
+    copy.sort((a, b) => {
+      let cmp = 0;
+      if (catSortKey === 'name') {
+        const la = lang === 'fr' ? a.category.labelFr : a.category.labelEn;
+        const lb = lang === 'fr' ? b.category.labelFr : b.category.labelEn;
+        cmp = la.localeCompare(lb);
+      } else if (catSortKey === 'count') {
+        cmp = (a.count ?? 0) - (b.count ?? 0);
+      } else if (catSortKey === 'avg') {
+        cmp = (a.avg ?? 0) - (b.avg ?? 0);
+      } else {
+        cmp = a.total - b.total;
+      }
+      return catSortDir === 'desc' ? -cmp : cmp;
+    });
+    return copy;
+  }, [categorySlices, catSortKey, catSortDir, lang]);
+
   const walletBalances = useMemo(
     () => computeWalletBalances(transactions, walletTransfers, settings.walletOpeningBalances),
     [transactions, walletTransfers, settings.walletOpeningBalances]
@@ -403,15 +439,6 @@ export function AnalyticsView({
         </div>
       </div>
 
-      {/* Interactive 30-Day Cashflow & "Can I Afford It?" Simulator */}
-      <CashflowSimulator
-        transactions={transactions}
-        walletTransfers={walletTransfers}
-        recurringRules={recurringRules}
-        debts={debts}
-        settings={{ ...settings, monthlyExpenseLimit: currentMonthEffectiveLimit }}
-      />
-
       {/* KPI Summary Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5">
@@ -458,11 +485,11 @@ export function AnalyticsView({
         </div>
       </div>
 
-      {/* Category Distribution Donut Chart Section */}
-      <section className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+      {/* Category Distribution Interactive Pie ("Camembert") / Donut + Synced Breakdown Table */}
+      <section className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 space-y-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
               {t.categoryBreakdown}
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -471,34 +498,71 @@ export function AnalyticsView({
                 : t.allPeriods}{' '}
               ·{' '}
               {lang === 'fr'
-                ? 'Survolez ou touchez un segment pour le détail'
-                : 'Hover or tap a slice for detailed numbers'}
+                ? 'Survolez ou touchez une part du camembert ou une ligne du tableau'
+                : 'Hover or tap a pie slice or table row for full details'}
             </p>
           </div>
 
-          <div className="inline-grid grid-cols-2 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl self-start sm:self-auto">
-            <button
-              type="button"
-              onClick={() => setBreakdownType('expense')}
-              className={`min-h-[36px] px-3 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap ${
-                breakdownType === 'expense'
-                  ? 'bg-orange-600 text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              {t.totalExpenses}
-            </button>
-            <button
-              type="button"
-              onClick={() => setBreakdownType('income')}
-              className={`min-h-[36px] px-3 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap ${
-                breakdownType === 'income'
-                  ? 'bg-[#0F3D91] text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              {t.totalIncome}
-            </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Pie vs Donut Switcher */}
+            <div className="inline-grid grid-cols-2 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
+              <button
+                type="button"
+                onClick={() => setChartStyle('pie')}
+                className={`min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-lg inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
+                  chartStyle === 'pie'
+                    ? 'bg-white dark:bg-slate-700 text-[#0F3D91] dark:text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <PieChart className="w-3.5 h-3.5" />
+                <span>{lang === 'fr' ? 'Camembert' : 'Pie'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setChartStyle('donut')}
+                className={`min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-lg inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
+                  chartStyle === 'donut'
+                    ? 'bg-white dark:bg-slate-700 text-[#0F3D91] dark:text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <CircleDot className="w-3.5 h-3.5" />
+                <span>{lang === 'fr' ? 'Anneau' : 'Donut'}</span>
+              </button>
+            </div>
+
+            {/* Expense vs Income Switcher */}
+            <div className="inline-grid grid-cols-2 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
+              <button
+                type="button"
+                onClick={() => {
+                  setBreakdownType('expense');
+                  setActiveCategoryId(null);
+                }}
+                className={`min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap ${
+                  breakdownType === 'expense'
+                    ? 'bg-orange-600 text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                {t.totalExpenses}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setBreakdownType('income');
+                  setActiveCategoryId(null);
+                }}
+                className={`min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap ${
+                  breakdownType === 'income'
+                    ? 'bg-[#0F3D91] text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                {t.totalIncome}
+              </button>
+            </div>
           </div>
         </div>
 
@@ -508,16 +572,205 @@ export function AnalyticsView({
             <p className="text-sm text-slate-500 dark:text-slate-400">{t.noDataForChart}</p>
           </div>
         ) : (
-          <ExpenseDonutChart
-            slices={categorySlices}
-            totalAmount={breakdownTotal}
-            centerLabel={breakdownType === 'expense' ? t.totalExpenses : t.totalIncome}
-            lang={lang}
-            customCategories={customCategories}
-            masked={masked}
-          />
+          <>
+            <ExpenseDonutChart
+              slices={categorySlices}
+              totalAmount={breakdownTotal}
+              centerLabel={breakdownType === 'expense' ? t.totalExpenses : t.totalIncome}
+              lang={lang}
+              customCategories={customCategories}
+              masked={masked}
+              variant={chartStyle}
+              externalActiveId={activeCategoryId}
+              onActiveChange={setActiveCategoryId}
+            />
+
+            {/* Responsive Sortable Category Breakdown Table synced with Pie Chart */}
+            <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <h3 className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                  {lang === 'fr'
+                    ? 'Tableau récapitulatif par catégorie'
+                    : 'Category summary table'}
+                </h3>
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
+                  {categorySlices.length}{' '}
+                  {lang === 'fr'
+                    ? categorySlices.length > 1
+                      ? 'catégories'
+                      : 'catégorie'
+                    : categorySlices.length > 1
+                      ? 'categories'
+                      : 'category'}
+                </span>
+              </div>
+
+              <div className="overflow-x-auto -mx-2 px-2">
+                <table className="w-full min-w-[540px] text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                      <th className="py-2.5 pr-3">
+                        <button
+                          type="button"
+                          onClick={() => toggleCatSort('name')}
+                          className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white transition-colors"
+                        >
+                          <span>{t.categoryLabel}</span>
+                          <ArrowUpDown className="w-3 h-3" />
+                        </button>
+                      </th>
+                      <th className="py-2.5 px-3 text-right">
+                        <button
+                          type="button"
+                          onClick={() => toggleCatSort('count')}
+                          className="inline-flex items-center gap-1 ml-auto hover:text-slate-900 dark:hover:text-white transition-colors"
+                        >
+                          <span>{lang === 'fr' ? 'Opérations' : 'Count'}</span>
+                          <ArrowUpDown className="w-3 h-3" />
+                        </button>
+                      </th>
+                      <th className="py-2.5 px-3 text-right">
+                        <button
+                          type="button"
+                          onClick={() => toggleCatSort('avg')}
+                          className="inline-flex items-center gap-1 ml-auto hover:text-slate-900 dark:hover:text-white transition-colors"
+                        >
+                          <span>{lang === 'fr' ? 'Moyenne' : 'Average'}</span>
+                          <ArrowUpDown className="w-3 h-3" />
+                        </button>
+                      </th>
+                      <th className="py-2.5 px-3 text-right">
+                        {lang === 'fr' ? 'Part' : 'Share'}
+                      </th>
+                      {periodMode === 'month' && breakdownType === 'expense' && (
+                        <th className="py-2.5 px-3 text-right">
+                          {lang === 'fr' ? 'Budget' : 'Budget'}
+                        </th>
+                      )}
+                      <th className="py-2.5 pl-3 text-right">
+                        <button
+                          type="button"
+                          onClick={() => toggleCatSort('total')}
+                          className="inline-flex items-center gap-1 ml-auto hover:text-slate-900 dark:hover:text-white transition-colors"
+                        >
+                          <span>{lang === 'fr' ? 'Total' : 'Total'}</span>
+                          <ArrowUpDown className="w-3 h-3" />
+                        </button>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs sm:text-sm">
+                    {sortedCategoryTable.map((row) => {
+                      const isActive = activeCategoryId === row.category.id;
+                      const budgetPct =
+                        row.budgetLimit && row.budgetLimit > 0
+                          ? Math.round((row.total / row.budgetLimit) * 100)
+                          : null;
+                      return (
+                        <tr
+                          key={row.category.id}
+                          onMouseEnter={() => setActiveCategoryId(row.category.id)}
+                          onMouseLeave={() => setActiveCategoryId(null)}
+                          onClick={() =>
+                            setActiveCategoryId((prev) =>
+                              prev === row.category.id ? null : row.category.id
+                            )
+                          }
+                          className={`cursor-pointer transition-colors ${
+                            isActive
+                              ? 'bg-blue-50/70 dark:bg-blue-950/35'
+                              : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/40'
+                          }`}
+                        >
+                          <td className="py-2.5 pr-3">
+                            <span className="inline-flex items-center gap-2.5 font-semibold text-slate-800 dark:text-slate-100">
+                              <span
+                                className="w-3 h-3 rounded-xs shrink-0"
+                                style={{ backgroundColor: row.category.color }}
+                              />
+                              <span className="truncate">
+                                {lang === 'fr' ? row.category.labelFr : row.category.labelEn}
+                              </span>
+                            </span>
+                          </td>
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                            {row.count ?? 0}
+                          </td>
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                            {formatShortFCFA(row.avg ?? 0, lang, masked)}
+                          </td>
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-slate-700 dark:text-slate-200">
+                            {row.exactPct !== undefined
+                              ? `${row.exactPct.toFixed(1)}%`
+                              : `${row.pct}%`}
+                          </td>
+                          {periodMode === 'month' && breakdownType === 'expense' && (
+                            <td className="py-2.5 px-3 text-right font-mono tabular-nums">
+                              {budgetPct !== null && row.budgetLimit ? (
+                                <span
+                                  className={`font-semibold ${
+                                    budgetPct > 100
+                                      ? 'text-orange-600 dark:text-orange-400'
+                                      : budgetPct >= 85
+                                        ? 'text-amber-600 dark:text-amber-400'
+                                        : 'text-emerald-700 dark:text-emerald-400'
+                                  }`}
+                                >
+                                  {budgetPct}%
+                                </span>
+                              ) : (
+                                <span className="text-slate-400">—</span>
+                              )}
+                            </td>
+                          )}
+                          <td className="py-2.5 pl-3 text-right font-mono tabular-nums font-bold text-slate-900 dark:text-white whitespace-nowrap">
+                            {formatFCFA(row.total, lang, undefined, masked)}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                  <tfoot>
+                    <tr className="border-t-2 border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                      <td className="py-3 pr-3">Total</td>
+                      <td className="py-3 px-3 text-right font-mono tabular-nums">
+                        {breakdownPool.length}
+                      </td>
+                      <td className="py-3 px-3 text-right font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                        {breakdownPool.length > 0
+                          ? formatShortFCFA(
+                              Math.round(breakdownTotal / breakdownPool.length),
+                              lang,
+                              masked
+                            )
+                          : '—'}
+                      </td>
+                      <td className="py-3 px-3 text-right font-mono tabular-nums">100%</td>
+                      {periodMode === 'month' && breakdownType === 'expense' && (
+                        <td className="py-3 px-3 text-right font-mono tabular-nums text-slate-400">
+                          —
+                        </td>
+                      )}
+                      <td className="py-3 pl-3 text-right font-mono tabular-nums whitespace-nowrap">
+                        {formatFCFA(breakdownTotal, lang, undefined, masked)}
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </>
         )}
       </section>
+
+      {/* Interactive 30-Day Cashflow & "Can I Afford It?" Simulator */}
+      <CashflowSimulator
+        transactions={transactions}
+        walletTransfers={walletTransfers}
+        recurringRules={recurringRules}
+        debts={debts}
+        settings={{ ...settings, monthlyExpenseLimit: currentMonthEffectiveLimit }}
+      />
 
       {/* 2-Column Split on Desktop: 6-Month Cashflow + Wallet Distribution */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
