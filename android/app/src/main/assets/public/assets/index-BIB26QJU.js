@@ -22860,6 +22860,28 @@ var House = createLucideIcon("house", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Info = createLucideIcon("info", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["path", {
+		d: "M12 16v-4",
+		key: "1dtifu"
+	}],
+	["path", {
+		d: "M12 8h.01",
+		key: "e9boi3"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Laptop = createLucideIcon("laptop", [["path", {
 	d: "M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z",
 	key: "1pdavp"
@@ -23498,6 +23520,30 @@ var SquareCheckBig = createLucideIcon("square-check-big", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var SquarePlus = createLucideIcon("square-plus", [
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "3",
+		rx: "2",
+		key: "afitv7"
+	}],
+	["path", {
+		d: "M8 12h8",
+		key: "1wcyev"
+	}],
+	["path", {
+		d: "M12 8v8",
+		key: "napkw2"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Square = createLucideIcon("square", [["rect", {
 	width: "18",
 	height: "18",
@@ -23581,6 +23627,27 @@ var Sun = createLucideIcon("sun", [
 var Table2 = createLucideIcon("table-2", [["path", {
 	d: "M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18",
 	key: "gugj83"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Tablet = createLucideIcon("tablet", [["rect", {
+	width: "16",
+	height: "20",
+	x: "4",
+	y: "2",
+	rx: "2",
+	ry: "2",
+	key: "76otgf"
+}], ["line", {
+	x1: "12",
+	x2: "12.01",
+	y1: "18",
+	y2: "18",
+	key: "1dp563"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -25005,7 +25072,7 @@ function saveCategoryBudgets(budgets) {
 }
 function loadMonthlyBudgets(isDemo, fallbackLimit, fallbackCategories) {
 	const existing = safeReadJSON(MONTHLY_BUDGETS_KEY);
-	if (existing && typeof existing === "object" && !Array.isArray(existing) && Object.keys(existing).length > 0) return existing;
+	if (existing !== null && typeof existing === "object" && !Array.isArray(existing)) return existing;
 	const currentYM = getYearMonthKey();
 	const seeded = isDemo ? buildSampleMonthlyBudgets() : { [currentYM]: {
 		monthlyLimit: fallbackLimit,
@@ -25087,11 +25154,22 @@ function saveQuickPresets(presets) {
 }
 function advanceRecurringDate(isoDate, frequency) {
 	const [y, m, d] = isoDate.split("-").map(Number);
-	const base = y && m && d ? new Date(y, m - 1, d) : /* @__PURE__ */ new Date();
-	if (frequency === "weekly") base.setDate(base.getDate() + 7);
-	else if (frequency === "yearly") base.setFullYear(base.getFullYear() + 1);
-	else base.setMonth(base.getMonth() + 1);
-	return toISODate(base);
+	if (!y || !m || !d) return toISODate(/* @__PURE__ */ new Date());
+	if (frequency === "weekly") {
+		const base = new Date(y, m - 1, d);
+		base.setDate(base.getDate() + 7);
+		return toISODate(base);
+	}
+	if (frequency === "yearly") {
+		const targetYear = y + 1;
+		const maxDay = new Date(targetYear, m, 0).getDate();
+		return toISODate(new Date(targetYear, m - 1, Math.min(d, maxDay)));
+	}
+	const targetMonthIndex = m;
+	const targetYear = y + Math.floor(targetMonthIndex / 12);
+	const normalizedMonth = targetMonthIndex % 12;
+	const maxDay = new Date(targetYear, normalizedMonth + 1, 0).getDate();
+	return toISODate(new Date(targetYear, normalizedMonth, Math.min(d, maxDay)));
 }
 function computeWalletBalances(transactions, transfers, openingBalances) {
 	const totals = {
@@ -27823,6 +27901,7 @@ function ProjectsSection({ projects, transactions, customCategories, lang, maske
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 								type: "text",
 								required: true,
+								maxLength: 100,
 								value: name,
 								onChange: (e) => setName(e.target.value),
 								placeholder: lang === "fr" ? "Ex : Rentrée scolaire, Tabaski, Voyage…" : "e.g. Back to school, Holiday trip…",
@@ -27866,6 +27945,7 @@ function ProjectsSection({ projects, transactions, customCategories, lang, maske
 						children: lang === "fr" ? "Note (optionnel)" : "Note (optional)"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 						type: "text",
+						maxLength: 500,
 						value: note,
 						onChange: (e) => setNote(e.target.value),
 						placeholder: lang === "fr" ? "Détails, participants, lieu…" : "Details, location…",
@@ -28111,7 +28191,13 @@ function GroupSplitSection({ lang, masked, onCreateDebtsFromSplit, onNotify }) {
 			customAmount: ""
 		}
 	]);
-	const totalAmount = Math.round(Number(totalInput.replace(/\s+/g, "")) || 0);
+	(0, import_react.useEffect)(() => {
+		setParticipants((prev) => prev.map((p) => p.isMe ? {
+			...p,
+			name: lang === "fr" ? "Moi" : "Me"
+		} : p));
+	}, [lang]);
+	const totalAmount = Math.max(0, Math.round(Number(totalInput.replace(/\s+/g, "")) || 0));
 	const shares = (0, import_react.useMemo)(() => {
 		const count = Math.max(participants.length, 1);
 		if (splitMode === "equal") {
@@ -28124,7 +28210,7 @@ function GroupSplitSection({ lang, masked, onCreateDebtsFromSplit, onNotify }) {
 		}
 		return participants.map((p) => ({
 			...p,
-			share: Math.round(Number(p.customAmount.replace(/\s+/g, "")) || 0)
+			share: Math.max(0, Math.round(Number(p.customAmount.replace(/\s+/g, "")) || 0))
 		}));
 	}, [
 		participants,
@@ -28186,7 +28272,7 @@ function GroupSplitSection({ lang, masked, onCreateDebtsFromSplit, onNotify }) {
 		const due = /* @__PURE__ */ new Date();
 		due.setDate(due.getDate() + 7);
 		const dueISO = toISODate(due);
-		onCreateDebtsFromSplit(paidByMe ? othersOwed.map((p) => ({
+		const newDebts = paidByMe ? othersOwed.map((p) => ({
 			kind: "lent",
 			personName: p.name.trim() || (lang === "fr" ? "Participant" : "Participant"),
 			totalAmount: p.share,
@@ -28202,7 +28288,8 @@ function GroupSplitSection({ lang, masked, onCreateDebtsFromSplit, onNotify }) {
 			dueDate: dueISO,
 			paymentMethod,
 			note: `${lang === "fr" ? "Ma part" : "My share"} : ${label}`
-		}] : [], alsoLogExpense && paidByMe ? {
+		}] : [];
+		const expenseTx = alsoLogExpense && paidByMe ? {
 			type: "expense",
 			amount: totalAmount,
 			title: label,
@@ -28210,7 +28297,12 @@ function GroupSplitSection({ lang, masked, onCreateDebtsFromSplit, onNotify }) {
 			date: toISODate(/* @__PURE__ */ new Date()),
 			paymentMethod,
 			note: `${lang === "fr" ? "Partagé entre" : "Split between"} ${shares.length} ${lang === "fr" ? "personnes" : "people"}`
-		} : void 0);
+		} : void 0;
+		if (newDebts.length === 0 && !expenseTx) {
+			onNotify(lang === "fr" ? "Aucune part à enregistrer : ajustez les montants des participants." : "No share to record: please adjust participant amounts.");
+			return;
+		}
+		onCreateDebtsFromSplit(newDebts, expenseTx);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "space-y-5",
@@ -30295,6 +30387,14 @@ function HistoryView({ transactions, recurringRules, projects, customCategories,
 		monthFilter,
 		trimmedSearch
 	]);
+	(0, import_react.useEffect)(() => {
+		setSelectedIds((prev) => {
+			if (prev.length === 0) return prev;
+			const visibleIds = new Set(filtered.map((tx) => tx.id));
+			const pruned = prev.filter((id) => visibleIds.has(id));
+			return pruned.length === prev.length ? prev : pruned;
+		});
+	}, [filtered]);
 	const sortedForTable = (0, import_react.useMemo)(() => {
 		const copy = [...filtered];
 		copy.sort((a, b) => {
@@ -31174,7 +31274,7 @@ function CashflowSimulator({ transactions, walletTransfers, recurringRules, debt
 	const [targetDate, setTargetDate] = (0, import_react.useState)(todayISO);
 	const [selectedDayIndex, setSelectedDayIndex] = (0, import_react.useState)(null);
 	const [hoveredDayIndex, setHoveredDayIndex] = (0, import_react.useState)(null);
-	const parsedAmount = Number(amountInput.replace(/\s+/g, "").replace(",", ".")) || 0;
+	const parsedAmount = Math.max(0, Math.round(Number(amountInput.replace(/\s+/g, "").replace(",", ".")) || 0));
 	const hasSimulation = parsedAmount > 0;
 	const result = (0, import_react.useMemo)(() => simulateCashflow30Days({
 		transactions,
@@ -31717,8 +31817,753 @@ function CashflowSimulator({ transactions, walletTransfers, recurringRules, debt
 		]
 	});
 }
+// src/components/SavingsEvolutionChart.tsx
+function getGoalCreationYM(goal, fallbackYM) {
+	if (!goal.createdAt || !Number.isFinite(goal.createdAt)) return fallbackYM;
+	const d = new Date(goal.createdAt);
+	if (Number.isNaN(d.getTime())) return fallbackYM;
+	return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+}
+function monthsBetweenYM(startYM, endYM) {
+	const [sy, sm] = startYM.split("-").map(Number);
+	const [ey, em] = endYM.split("-").map(Number);
+	if (!sy || !sm || !ey || !em) return 0;
+	return (ey - sy) * 12 + (em - sm);
+}
+function computeRemainingMonthsToDeadline(deadline) {
+	if (!deadline) return null;
+	const [y, m, d] = deadline.split("-").map(Number);
+	if (!y || !m || !d) return null;
+	const now = /* @__PURE__ */ new Date();
+	const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+	const due = new Date(y, m - 1, d);
+	const diffDays = Math.ceil((due.getTime() - today.getTime()) / 864e5);
+	if (diffDays <= 0) return 0;
+	return Math.max(1, Math.ceil(diffDays / 30));
+}
+function SavingsEvolutionChart({ transactions, savingsGoals, settings }) {
+	const lang = settings.language;
+	const masked = settings.privacyMode;
+	const [horizonMonths, setHorizonMonths] = (0, import_react.useState)(6);
+	const [focusedGoalId, setFocusedGoalId] = (0, import_react.useState)("all");
+	const [hoveredIdx, setHoveredIdx] = (0, import_react.useState)(null);
+	const [selectedIdx, setSelectedIdx] = (0, import_react.useState)(null);
+	const now = /* @__PURE__ */ new Date();
+	const currentYear = now.getFullYear();
+	const currentMonthIdx = now.getMonth();
+	const currentYM = `${currentYear}-${String(currentMonthIdx + 1).padStart(2, "0")}`;
+	const activeGoal = (0, import_react.useMemo)(() => focusedGoalId === "all" ? null : savingsGoals.find((g) => g.id === focusedGoalId) ?? null, [focusedGoalId, savingsGoals]);
+	const scopedGoals = (0, import_react.useMemo)(() => activeGoal ? [activeGoal] : savingsGoals, [activeGoal, savingsGoals]);
+	const totalGoalsCurrent = (0, import_react.useMemo)(() => scopedGoals.reduce((sum, g) => sum + g.currentAmount, 0), [scopedGoals]);
+	const totalGoalsTarget = (0, import_react.useMemo)(() => scopedGoals.reduce((sum, g) => sum + g.targetAmount, 0), [scopedGoals]);
+	const openingTotal = (0, import_react.useMemo)(() => Object.values(settings.walletOpeningBalances).reduce((sum, val) => sum + (Number(val) || 0), 0), [settings.walletOpeningBalances]);
+	const series = (0, import_react.useMemo)(() => {
+		const months = [];
+		for (let i = horizonMonths - 1; i >= 0; i--) {
+			const d = new Date(currentYear, currentMonthIdx - i, 1);
+			months.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`);
+		}
+		const firstYM = months[0];
+		const monthlyFlows = /* @__PURE__ */ new Map();
+		let balanceBeforeHorizon = openingTotal;
+		for (const tx of transactions) {
+			const ym = tx.date.slice(0, 7);
+			if (ym.length !== 7) continue;
+			const signed = tx.type === "income" ? tx.amount : -tx.amount;
+			if (ym < firstYM) balanceBeforeHorizon += signed;
+			else if (ym <= currentYM) {
+				const entry = monthlyFlows.get(ym) ?? {
+					income: 0,
+					expense: 0
+				};
+				if (tx.type === "income") entry.income += tx.amount;
+				else entry.expense += tx.amount;
+				monthlyFlows.set(ym, entry);
+			}
+		}
+		let runningGlobal = balanceBeforeHorizon;
+		const rawMonthly = months.map((ym) => {
+			const flow = monthlyFlows.get(ym) ?? {
+				income: 0,
+				expense: 0
+			};
+			const net = flow.income - flow.expense;
+			runningGlobal += net;
+			const savingsRate = flow.income > 0 ? Math.round(net / flow.income * 100) : null;
+			return {
+				ym,
+				monthIncome: flow.income,
+				monthExpense: flow.expense,
+				monthNet: net,
+				savingsRate,
+				cumulativeGlobalSavings: runningGlobal
+			};
+		});
+		return rawMonthly.map((m, idx) => {
+			let goalsAccumulated = 0;
+			let goalsTarget = 0;
+			for (const goal of scopedGoals) {
+				const createdYM = getGoalCreationYM(goal, firstYM);
+				if (createdYM <= m.ym || m.ym === currentYM) goalsTarget += goal.targetAmount;
+				else if (activeGoal) goalsTarget += goal.targetAmount;
+				if (m.ym === currentYM) goalsAccumulated += goal.currentAmount;
+				else if (m.ym >= createdYM) {
+					const effectiveStartYM = createdYM < firstYM ? firstYM : createdYM;
+					const totalSpan = Math.max(1, monthsBetweenYM(effectiveStartYM, currentYM));
+					const elapsed = Math.max(0, monthsBetweenYM(effectiveStartYM, m.ym));
+					const priorSpan = createdYM < firstYM ? Math.max(0, monthsBetweenYM(createdYM, firstYM)) : 0;
+					const fullLifetime = Math.max(1, priorSpan + totalSpan);
+					const baseRatio = (priorSpan + elapsed + 1) / (fullLifetime + 1);
+					const weightSum = rawMonthly.reduce((s, r) => s + Math.max(0, r.monthNet), 0);
+					const prefixWeight = rawMonthly.slice(0, idx + 1).reduce((s, r) => s + Math.max(0, r.monthNet), 0);
+					const flowRatio = weightSum > 0 ? prefixWeight / weightSum : baseRatio;
+					const blended = Math.min(1, Math.max(0, baseRatio * .65 + flowRatio * .35));
+					goalsAccumulated += Math.round(goal.currentAmount * blended);
+				}
+			}
+			const effectiveTarget = totalGoalsTarget > 0 ? totalGoalsTarget : goalsTarget;
+			const goalsPct = effectiveTarget > 0 ? Math.min(999, Math.round(goalsAccumulated / effectiveTarget * 100)) : 0;
+			return {
+				...m,
+				goalsAccumulated,
+				goalsTarget: effectiveTarget,
+				goalsPct
+			};
+		});
+	}, [
+		horizonMonths,
+		currentYear,
+		currentMonthIdx,
+		currentYM,
+		openingTotal,
+		transactions,
+		scopedGoals,
+		activeGoal,
+		totalGoalsTarget
+	]);
+	const firstPoint = series[0];
+	const latestPoint = series[series.length - 1];
+	const periodGrowth = firstPoint && latestPoint ? latestPoint.cumulativeGlobalSavings - firstPoint.cumulativeGlobalSavings : 0;
+	const avgMonthlyNet = series.length > 0 ? Math.round(series.reduce((sum, p) => sum + p.monthNet, 0) / series.length) : 0;
+	const goalsRemaining = Math.max(0, totalGoalsTarget - totalGoalsCurrent);
+	const overallGoalsPct = totalGoalsTarget > 0 ? Math.min(100, Math.round(totalGoalsCurrent / totalGoalsTarget * 100)) : 0;
+	const chart = (0, import_react.useMemo)(() => {
+		const width = 760;
+		const height = 264;
+		const padLeft = 58;
+		const padRight = 22;
+		const padTop = 22;
+		const padBottom = 38;
+		const plotW = 680;
+		const plotH = 204;
+		const values = [0];
+		for (const pt of series) {
+			values.push(pt.cumulativeGlobalSavings);
+			if (scopedGoals.length > 0) values.push(pt.goalsAccumulated);
+		}
+		if (totalGoalsTarget > 0) values.push(totalGoalsTarget);
+		const rawMin = Math.min(...values);
+		const rawMax = Math.max(...values);
+		const padding = Math.max(Math.round((rawMax - rawMin) * .12), 1e4);
+		const minVal = rawMin < 0 ? rawMin - padding : 0;
+		const maxVal = rawMax + padding;
+		const span = Math.max(maxVal - minVal, 1e4);
+		const count = Math.max(1, series.length);
+		const xAt = (idx) => count === 1 ? 398 : padLeft + idx / (count - 1) * plotW;
+		const yAt = (val) => padTop + (1 - (val - minVal) / span) * plotH;
+		const globalLinePath = series.map((pt, i) => `${i === 0 ? "M" : "L"} ${xAt(i).toFixed(1)} ${yAt(pt.cumulativeGlobalSavings).toFixed(1)}`).join(" ");
+		const zeroY = Math.min(226, Math.max(padTop, yAt(0)));
+		return {
+			width,
+			height,
+			padLeft,
+			padRight,
+			padTop,
+			padBottom,
+			plotW,
+			plotH,
+			xAt,
+			yAt,
+			zeroY,
+			globalLinePath,
+			globalAreaPath: series.length > 0 ? `${globalLinePath} L ${xAt(series.length - 1).toFixed(1)} ${zeroY.toFixed(1)} L ${xAt(0).toFixed(1)} ${zeroY.toFixed(1)} Z` : "",
+			goalsLinePath: scopedGoals.length > 0 ? series.map((pt, i) => `${i === 0 ? "M" : "L"} ${xAt(i).toFixed(1)} ${yAt(pt.goalsAccumulated).toFixed(1)}`).join(" ") : "",
+			targetY: totalGoalsTarget > 0 ? yAt(totalGoalsTarget) : null,
+			yTicks: [
+				0,
+				1,
+				2,
+				3
+			].map((step) => {
+				const value = minVal + span * (3 - step) / 3;
+				return {
+					value,
+					y: yAt(value)
+				};
+			}),
+			maxAbsMonthlyNet: Math.max(...series.map((p) => Math.abs(p.monthNet)), 1)
+		};
+	}, [
+		series,
+		scopedGoals.length,
+		totalGoalsTarget
+	]);
+	const activeIdx = hoveredIdx ?? selectedIdx;
+	const activePoint = activeIdx !== null && series[activeIdx] ? series[activeIdx] : latestPoint;
+	const hoveredPoint = hoveredIdx !== null && series[hoveredIdx] ? series[hoveredIdx] : null;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+		className: "bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 space-y-5",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-col md:flex-row md:items-start justify-between gap-4",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-start gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PiggyBank, { className: "w-5 h-5" })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+						className: "text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100",
+						children: lang === "fr" ? "Évolution de l’épargne globale & des objectifs" : "Global Savings & Goals Evolution"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-slate-500 dark:text-slate-400 mt-0.5",
+						children: lang === "fr" ? "Suivez la croissance cumulée de votre trésorerie face à vos objectifs d’épargne mois par mois." : "Track your cumulative net savings trajectory alongside your savings goal targets over time."
+					})] })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "inline-grid grid-cols-2 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl self-start shrink-0",
+					children: [6, 12].map((h) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => {
+							setHorizonMonths(h);
+							setHoveredIdx(null);
+							setSelectedIdx(null);
+						},
+						className: `min-h-[36px] px-3.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${horizonMonths === h ? "bg-[#0F3D91] text-white shadow-xs" : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"}`,
+						children: [
+							h,
+							" ",
+							lang === "fr" ? "mois" : "months"
+						]
+					}, h))
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid grid-cols-2 lg:grid-cols-4 gap-3",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 p-3.5 sm:p-4",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[11px] font-medium text-slate-500 dark:text-slate-400 block",
+								children: lang === "fr" ? "Épargne globale cumulée" : "Cumulative global savings"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: `mt-1 text-base sm:text-lg font-extrabold font-mono tabular-nums truncate ${(latestPoint?.cumulativeGlobalSavings ?? 0) >= 0 ? "text-[#0F3D91] dark:text-blue-400" : "text-orange-600 dark:text-orange-400"}`,
+								children: formatFCFA(latestPoint?.cumulativeGlobalSavings ?? 0, lang, void 0, masked)
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: `mt-1 text-[11px] font-semibold font-mono tabular-nums inline-flex items-center gap-1 ${periodGrowth >= 0 ? "text-emerald-700 dark:text-emerald-400" : "text-orange-600 dark:text-orange-400"}`,
+								children: [periodGrowth >= 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingUp, { className: "w-3 h-3 shrink-0" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingDown, { className: "w-3 h-3 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+									formatFCFA(periodGrowth, lang, periodGrowth > 0 ? "+" : periodGrowth < 0 ? "-" : void 0, masked),
+									" ",
+									"(",
+									horizonMonths,
+									"m)"
+								] })]
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 p-3.5 sm:p-4",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[11px] font-medium text-slate-500 dark:text-slate-400 block",
+								children: lang === "fr" ? "Épargne nette / mois (moy.)" : "Avg. net savings / month"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: `mt-1 text-base sm:text-lg font-extrabold font-mono tabular-nums truncate ${avgMonthlyNet >= 0 ? "text-slate-900 dark:text-slate-100" : "text-orange-600 dark:text-orange-400"}`,
+								children: formatFCFA(avgMonthlyNet, lang, avgMonthlyNet > 0 ? "+" : avgMonthlyNet < 0 ? "-" : void 0, masked)
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-1 text-[11px] text-slate-500 dark:text-slate-400",
+								children: lang === "fr" ? `Sur les ${horizonMonths} derniers mois` : `Over last ${horizonMonths} months`
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 p-3.5 sm:p-4",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[11px] font-medium text-slate-500 dark:text-slate-400 block",
+								children: activeGoal ? activeGoal.name : lang === "fr" ? "Épargné sur objectifs" : "Saved toward goals"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-1 text-base sm:text-lg font-extrabold font-mono tabular-nums text-emerald-700 dark:text-emerald-400 truncate",
+								children: formatFCFA(totalGoalsCurrent, lang, void 0, masked)
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-1 text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400 truncate",
+								children: totalGoalsTarget > 0 ? `${overallGoalsPct}% · / ${formatShortFCFA(totalGoalsTarget, lang, masked)} FCFA` : lang === "fr" ? "Aucun objectif défini" : "No goals set yet"
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 p-3.5 sm:p-4",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[11px] font-medium text-slate-500 dark:text-slate-400 block",
+								children: lang === "fr" ? "Reste à atteindre" : "Remaining to target"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-1 text-base sm:text-lg font-extrabold font-mono tabular-nums text-slate-900 dark:text-slate-100 truncate",
+								children: totalGoalsTarget > 0 ? formatFCFA(goalsRemaining, lang, void 0, masked) : "—"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-1 text-[11px] text-slate-500 dark:text-slate-400 truncate",
+								children: totalGoalsTarget > 0 && goalsRemaining === 0 ? lang === "fr" ? "Objectif(s) atteint(s) !" : "Goal target reached!" : `${scopedGoals.length} ${lang === "fr" ? `objectif${scopedGoals.length > 1 ? "s" : ""}` : `goal${scopedGoals.length !== 1 ? "s" : ""}`}`
+							})
+						]
+					})
+				]
+			}),
+			savingsGoals.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setFocusedGoalId("all"),
+					className: `min-h-[34px] px-3 rounded-lg text-xs font-bold border transition-colors whitespace-nowrap shrink-0 ${focusedGoalId === "all" ? "bg-[#0F3D91] border-[#0F3D91] text-white" : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-[#1D4ED8]"}`,
+					children: lang === "fr" ? `Tous les objectifs (${savingsGoals.length})` : `All goals (${savingsGoals.length})`
+				}), savingsGoals.map((goal) => {
+					const isSelected = focusedGoalId === goal.id;
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => setFocusedGoalId(isSelected ? "all" : goal.id),
+						className: `min-h-[34px] px-3 rounded-lg text-xs font-semibold border inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 ${isSelected ? "bg-emerald-600 border-emerald-600 text-white" : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-500"}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "w-2.5 h-2.5 rounded-full shrink-0",
+							style: { backgroundColor: isSelected ? "#FFFFFF" : goal.color }
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: goal.name })]
+					}, goal.id);
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center gap-4",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "inline-flex items-center gap-1.5 font-medium",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-3 h-1 rounded-full bg-[#0F3D91] dark:bg-blue-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Épargne globale cumulée" : "Cumulative global savings" })]
+						}),
+						scopedGoals.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "inline-flex items-center gap-1.5 font-medium",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-3 h-1 rounded-full bg-emerald-600 dark:bg-emerald-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Progression objectifs" : "Goals savings progress" })]
+						}),
+						totalGoalsTarget > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "inline-flex items-center gap-1.5 font-medium",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-3.5 border-t-2 border-dashed border-orange-500" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+								lang === "fr" ? "Cible objectifs" : "Goals target",
+								" (",
+								formatShortFCFA(totalGoalsTarget, lang, masked),
+								" FCFA)"
+							] })]
+						})
+					]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "text-[11px] text-slate-400 dark:text-slate-500",
+					children: lang === "fr" ? "Survolez ou touchez un mois pour le détail" : "Hover or tap a month for details"
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "relative select-none",
+				onMouseLeave: () => setHoveredIdx(null),
+				children: [hoveredPoint && hoveredIdx !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "pointer-events-none hidden sm:block absolute top-2 z-20 w-64 rounded-2xl bg-slate-900/95 dark:bg-slate-800/95 text-white border border-slate-700/80 shadow-xl p-3.5 text-xs transition-all duration-100",
+					style: { left: hoveredIdx >= series.length / 2 ? `${Math.max(2, chart.xAt(hoveredIdx) / chart.width * 100 - 36)}%` : `${Math.min(64, chart.xAt(hoveredIdx) / chart.width * 100 + 3)}%` },
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center justify-between gap-2 pb-2 mb-2 border-b border-white/10",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "font-bold text-white",
+							children: formatMonthLabel(hoveredPoint.ym, lang)
+						}), hoveredPoint.savingsRate !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: `font-mono tabular-nums font-bold ${hoveredPoint.savingsRate >= 0 ? "text-emerald-400" : "text-orange-400"}`,
+							children: [
+								hoveredPoint.savingsRate >= 0 ? "+" : "",
+								hoveredPoint.savingsRate,
+								"%"
+							]
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-1.5 font-mono tabular-nums",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-slate-300 font-sans",
+									children: lang === "fr" ? "Épargne cumulée" : "Cumulative"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "font-bold text-blue-300",
+									children: formatFCFA(hoveredPoint.cumulativeGlobalSavings, lang, void 0, masked)
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-slate-300 font-sans",
+									children: lang === "fr" ? "Variation du mois" : "Monthly net"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: `font-bold ${hoveredPoint.monthNet >= 0 ? "text-emerald-400" : "text-orange-400"}`,
+									children: formatFCFA(hoveredPoint.monthNet, lang, hoveredPoint.monthNet > 0 ? "+" : hoveredPoint.monthNet < 0 ? "-" : void 0, masked)
+								})]
+							}),
+							scopedGoals.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2 pt-1.5 border-t border-white/10",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-slate-300 font-sans",
+									children: lang === "fr" ? "Épargne objectifs" : "Goals saved"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "font-bold text-emerald-300",
+									children: formatFCFA(hoveredPoint.goalsAccumulated, lang, void 0, masked)
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2 text-[11px] text-slate-400",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "font-sans",
+									children: lang === "fr" ? "Avancement cible" : "Target progress"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+									hoveredPoint.goalsPct,
+									"% / ",
+									formatShortFCFA(hoveredPoint.goalsTarget, lang, masked)
+								] })]
+							})] })
+						]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+					viewBox: `0 0 ${chart.width} ${chart.height}`,
+					className: "w-full h-auto overflow-visible",
+					role: "img",
+					"aria-label": lang === "fr" ? "Graphique d’évolution de l’épargne globale et des objectifs" : "Global savings and goals evolution chart",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+							id: "savingsGlobalGrad",
+							x1: "0",
+							y1: "0",
+							x2: "0",
+							y2: "1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+								offset: "0%",
+								stopColor: "#1D4ED8",
+								stopOpacity: "0.26"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+								offset: "100%",
+								stopColor: "#1D4ED8",
+								stopOpacity: "0.02"
+							})]
+						}) }),
+						chart.yTicks.map((tick, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+							x1: chart.padLeft,
+							x2: chart.width - chart.padRight,
+							y1: tick.y,
+							y2: tick.y,
+							className: "stroke-slate-200 dark:stroke-slate-800",
+							strokeDasharray: "3 4",
+							strokeWidth: "1"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: chart.padLeft - 8,
+							y: tick.y + 4,
+							textAnchor: "end",
+							className: "fill-slate-400 dark:fill-slate-500 text-[10px] font-mono",
+							children: formatShortFCFA(tick.value, lang, masked)
+						})] }, `ytick-${idx}`)),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+							x1: chart.padLeft,
+							x2: chart.width - chart.padRight,
+							y1: chart.zeroY,
+							y2: chart.zeroY,
+							className: "stroke-slate-300 dark:stroke-slate-700",
+							strokeWidth: "1.2"
+						}),
+						series.map((pt, i) => {
+							const cx = chart.xAt(i);
+							const barW = horizonMonths === 12 ? 12 : 18;
+							const barH = Math.max(3, Math.abs(pt.monthNet) / chart.maxAbsMonthlyNet * 26);
+							const barY = chart.padTop + chart.plotH - barH;
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+								x: cx - barW / 2,
+								y: barY,
+								width: barW,
+								height: barH,
+								rx: 3,
+								className: pt.monthNet >= 0 ? "fill-blue-500/18 dark:fill-blue-400/20" : "fill-orange-500/25 dark:fill-orange-400/25"
+							}, `netbar-${pt.ym}`);
+						}),
+						chart.targetY !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+							x1: chart.padLeft,
+							x2: chart.width - chart.padRight,
+							y1: chart.targetY,
+							y2: chart.targetY,
+							stroke: "#EA580C",
+							strokeWidth: "1.6",
+							strokeDasharray: "6 5"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("text", {
+							x: chart.width - chart.padRight,
+							y: Math.max(12, chart.targetY - 6),
+							textAnchor: "end",
+							className: "fill-orange-600 dark:fill-orange-400 text-[10px] font-bold font-mono",
+							children: [
+								lang === "fr" ? "Cible" : "Target",
+								": ",
+								formatShortFCFA(totalGoalsTarget, lang, masked)
+							]
+						})] }),
+						chart.globalAreaPath && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							d: chart.globalAreaPath,
+							fill: "url(#savingsGlobalGrad)"
+						}),
+						chart.globalLinePath && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							d: chart.globalLinePath,
+							fill: "none",
+							stroke: "#1D4ED8",
+							strokeWidth: "2.8",
+							strokeLinecap: "round",
+							strokeLinejoin: "round"
+						}),
+						chart.goalsLinePath && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							d: chart.goalsLinePath,
+							fill: "none",
+							stroke: "#059669",
+							strokeWidth: "2.4",
+							strokeLinecap: "round",
+							strokeLinejoin: "round"
+						}),
+						activeIdx !== null && series[activeIdx] && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+							x1: chart.xAt(activeIdx),
+							x2: chart.xAt(activeIdx),
+							y1: chart.padTop,
+							y2: chart.padTop + chart.plotH,
+							className: "stroke-slate-400/70 dark:stroke-slate-500/70",
+							strokeWidth: "1.2",
+							strokeDasharray: "3 3"
+						}),
+						series.map((pt, i) => {
+							const cx = chart.xAt(i);
+							const cyGlobal = chart.yAt(pt.cumulativeGlobalSavings);
+							const cyGoal = chart.yAt(pt.goalsAccumulated);
+							const isActive = activeIdx === i;
+							const slotWidth = series.length > 1 ? chart.plotW / (series.length - 1) : chart.plotW;
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+									cx,
+									cy: cyGlobal,
+									r: isActive ? 5.5 : 3.5,
+									fill: isActive ? "#0F3D91" : "#1D4ED8",
+									stroke: "#FFFFFF",
+									strokeWidth: isActive ? 2.2 : 1.5,
+									className: "transition-all duration-100"
+								}),
+								scopedGoals.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+									cx,
+									cy: cyGoal,
+									r: isActive ? 5 : 3.2,
+									fill: "#059669",
+									stroke: "#FFFFFF",
+									strokeWidth: isActive ? 2 : 1.4,
+									className: "transition-all duration-100"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+									x: cx,
+									y: chart.height - 10,
+									textAnchor: "middle",
+									className: `text-[10.5px] font-semibold ${isActive ? "fill-[#0F3D91] dark:fill-blue-300 font-bold" : "fill-slate-500 dark:fill-slate-400"}`,
+									children: formatShortMonth(pt.ym, lang)
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+									x: Math.max(chart.padLeft - 10, cx - slotWidth / 2),
+									y: chart.padTop,
+									width: slotWidth,
+									height: chart.plotH + 26,
+									fill: "transparent",
+									className: "cursor-pointer",
+									onMouseEnter: () => setHoveredIdx(i),
+									onClick: () => setSelectedIdx((prev) => prev === i ? null : i)
+								})
+							] }, pt.ym);
+						})
+					]
+				})]
+			}),
+			activePoint && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, { className: "w-4 h-4 text-[#0F3D91] dark:text-blue-400 shrink-0" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "font-bold text-slate-900 dark:text-slate-100",
+							children: formatMonthLabel(activePoint.ym, lang)
+						}),
+						activePoint.savingsRate !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: `font-mono tabular-nums font-bold ${activePoint.savingsRate >= 0 ? "text-emerald-700 dark:text-emerald-400" : "text-orange-600 dark:text-orange-400"}`,
+							children: [
+								"(",
+								lang === "fr" ? "Taux" : "Rate",
+								" : ",
+								activePoint.savingsRate,
+								"%)"
+							]
+						})
+					]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center gap-x-4 gap-y-1 font-mono tabular-nums",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "text-slate-600 dark:text-slate-300",
+							children: [
+								lang === "fr" ? "Revenus" : "In",
+								":",
+								" ",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+									className: "text-[#0F3D91] dark:text-blue-400",
+									children: formatFCFA(activePoint.monthIncome, lang, "+", masked)
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "text-slate-600 dark:text-slate-300",
+							children: [
+								lang === "fr" ? "Dépenses" : "Out",
+								":",
+								" ",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+									className: "text-orange-600 dark:text-orange-400",
+									children: formatFCFA(activePoint.monthExpense, lang, "-", masked)
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "text-slate-600 dark:text-slate-300",
+							children: [
+								lang === "fr" ? "Cumul" : "Total",
+								":",
+								" ",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+									className: "text-slate-900 dark:text-white",
+									children: formatFCFA(activePoint.cumulativeGlobalSavings, lang, void 0, masked)
+								})
+							]
+						})
+					]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center justify-between gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
+						className: "text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Target, { className: "w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Suivi détaillé par objectif d’épargne" : "Detailed Savings Goals Progress" })]
+					}), savingsGoals.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "text-xs font-mono tabular-nums font-bold text-emerald-700 dark:text-emerald-400",
+						children: [
+							overallGoalsPct,
+							"% ",
+							lang === "fr" ? "global" : "overall"
+						]
+					})]
+				}), savingsGoals.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-xs text-slate-500 dark:text-slate-400 py-2",
+					children: lang === "fr" ? "Aucun objectif d’épargne configuré pour le moment. Créez vos objectifs dans l’onglet Plan → Épargne pour suivre leur progression face à votre épargne globale." : "No savings goals configured yet. Create goals in Plan → Savings to track their trajectory alongside your global savings."
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-1 md:grid-cols-2 gap-3",
+					children: savingsGoals.map((goal) => {
+						const pct = goal.targetAmount > 0 ? Math.min(100, Math.round(goal.currentAmount / goal.targetAmount * 100)) : 0;
+						const remaining = Math.max(0, goal.targetAmount - goal.currentAmount);
+						const reached = remaining === 0 && goal.targetAmount > 0;
+						const monthsLeft = computeRemainingMonthsToDeadline(goal.deadline);
+						const requiredMonthly = !reached && monthsLeft !== null && monthsLeft > 0 ? Math.ceil(remaining / monthsLeft) : null;
+						const isFocused = focusedGoalId === goal.id;
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setFocusedGoalId(isFocused ? "all" : goal.id),
+							className: `text-left rounded-2xl border p-4 transition-all ${isFocused ? "bg-emerald-50/60 dark:bg-emerald-950/25 border-emerald-400 dark:border-emerald-700" : "bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700"}`,
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-start justify-between gap-3",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-2.5 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0",
+											style: { backgroundColor: goal.color },
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconByName, {
+												name: goal.icon,
+												className: "w-4 h-4"
+											})
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "text-sm font-bold text-slate-900 dark:text-slate-100 truncate",
+												children: goal.name
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "text-[11px] text-slate-500 dark:text-slate-400 truncate",
+												children: goal.deadline ? `${lang === "fr" ? "Échéance" : "Target date"}: ${formatDateLocalized(goal.deadline, lang)}` : lang === "fr" ? "Sans date limite" : "No target date"
+											})]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: `text-xs font-extrabold font-mono tabular-nums shrink-0 ${reached ? "text-emerald-700 dark:text-emerald-400" : "text-slate-900 dark:text-slate-100"}`,
+										children: [pct, "%"]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "mt-3 h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "h-full rounded-full transition-all duration-300",
+										style: {
+											width: `${pct}%`,
+											backgroundColor: reached ? "#059669" : goal.color
+										}
+									})
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "font-mono tabular-nums text-slate-700 dark:text-slate-200 font-semibold",
+										children: [
+											formatFCFA(goal.currentAmount, lang, void 0, masked),
+											" ",
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "text-slate-400 dark:text-slate-500 font-normal",
+												children: ["/ ", formatFCFA(goal.targetAmount, lang, void 0, masked)]
+											})
+										]
+									}), reached ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "inline-flex items-center gap-1 font-bold text-emerald-700 dark:text-emerald-400",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Objectif atteint" : "Goal reached" })]
+									}) : requiredMonthly !== null ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "font-mono tabular-nums font-semibold text-[#0F3D91] dark:text-blue-400",
+										children: [
+											formatFCFA(requiredMonthly, lang, void 0, masked),
+											"/",
+											lang === "fr" ? "mois" : "mo"
+										]
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "font-mono tabular-nums text-slate-500 dark:text-slate-400",
+										children: [
+											lang === "fr" ? "Reste" : "Left",
+											":",
+											" ",
+											formatFCFA(remaining, lang, void 0, masked)
+										]
+									})]
+								})
+							]
+						}, goal.id);
+					})
+				})]
+			})
+		]
+	});
+}
 // src/components/AnalyticsView.tsx
-function AnalyticsView({ transactions, walletTransfers, recurringRules, debts, customCategories, monthlyBudgets, localAIModel, settings, reportMonth, onChangeReportMonth, onExportPdf }) {
+function AnalyticsView({ transactions, walletTransfers, recurringRules, debts, savingsGoals, customCategories, monthlyBudgets, localAIModel, settings, reportMonth, onChangeReportMonth, onExportPdf }) {
 	const lang = settings.language;
 	const masked = settings.privacyMode;
 	const t = TRANSLATIONS[lang];
@@ -32275,6 +33120,11 @@ function AnalyticsView({ transactions, walletTransfers, recurringRules, debts, c
 						})
 					})]
 				})] })]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SavingsEvolutionChart, {
+				transactions,
+				savingsGoals,
+				settings
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CashflowSimulator, {
 				transactions,
@@ -33150,12 +34000,185 @@ function InstallGuideModal({ labels, onClose }) {
 		})
 	});
 }
+// src/components/IosInstallGuideModal.tsx
+function IosInstallGuideModal({ open, lang, onClose, onCopiedLink }) {
+	const [device, setDevice] = (0, import_react.useState)(() => {
+		if (typeof navigator !== "undefined" && /iPad/i.test(navigator.userAgent)) return "ipad";
+		return "iphone";
+	});
+	const [copied, setCopied] = (0, import_react.useState)(false);
+	(0, import_react.useEffect)(() => {
+		if (!open) return;
+		const onKeyDown = (e) => {
+			if (e.key === "Escape") onClose();
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, [open, onClose]);
+	if (!open) return null;
+	const isFr = lang === "fr";
+	const appUrl = typeof window !== "undefined" ? window.location.origin : "";
+	const handleCopyUrl = async () => {
+		if (!appUrl) return;
+		try {
+			await navigator.clipboard.writeText(appUrl);
+			setCopied(true);
+			onCopiedLink?.();
+			window.setTimeout(() => setCopied(false), 2200);
+		} catch {}
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs sm:p-4 animate-fade-in",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-labelledby": "ios-install-guide-title",
+		onClick: onClose,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "w-full sm:max-w-lg max-h-[90vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl animate-sheet-in",
+			onClick: (e) => e.stopPropagation(),
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-start justify-between gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-start gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "w-10 h-10 rounded-xl bg-[#0F3D91] text-white flex items-center justify-center shrink-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-5 h-5" })
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+							id: "ios-install-guide-title",
+							className: "text-lg font-extrabold tracking-tight text-slate-900 dark:text-slate-100",
+							children: isFr ? "Installer MyBudget sur iPhone & iPad" : "Install MyBudget on iPhone & iPad"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-0.5 text-xs text-slate-500 dark:text-slate-400",
+							children: isFr ? "Mode application plein écran via Safari (gratuit, sans App Store)" : "Full-screen standalone mode via Safari (free, no App Store needed)"
+						})] })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onClose,
+						"aria-label": isFr ? "Fermer" : "Close",
+						className: "min-h-[40px] min-w-[40px] -mt-1 -mr-1 flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-5 h-5" })
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "mt-5 grid grid-cols-2 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl",
+					role: "tablist",
+					"aria-label": isFr ? "Choisir votre appareil Apple" : "Choose your Apple device",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						role: "tab",
+						"aria-selected": device === "iphone",
+						onClick: () => setDevice("iphone"),
+						className: `min-h-[40px] px-3 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors ${device === "iphone" ? "bg-white dark:bg-slate-700 text-[#0F3D91] dark:text-white shadow-xs" : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "iPhone" })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						role: "tab",
+						"aria-selected": device === "ipad",
+						onClick: () => setDevice("ipad"),
+						className: `min-h-[40px] px-3 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors ${device === "ipad" ? "bg-white dark:bg-slate-700 text-[#0F3D91] dark:text-white shadow-xs" : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tablet, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "iPad" })]
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ol", {
+					className: "mt-5 space-y-3",
+					children: [
+						{
+							num: "1",
+							icon: Compass,
+							accent: "bg-blue-50 dark:bg-blue-950/60 text-[#0F3D91] dark:text-blue-300",
+							title: isFr ? "Ouvrez MyBudget dans Safari" : "Open MyBudget in Safari",
+							description: isFr ? "Assurez-vous d’ouvrir l’adresse de l’application directement dans le navigateur Safari d’Apple (pas depuis Chrome, WhatsApp ou un navigateur intégré)." : "Make sure you open the app link directly in Apple Safari (not Chrome, WhatsApp, or an in-app browser)."
+						},
+						{
+							num: "2",
+							icon: Share,
+							accent: "bg-orange-50 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400",
+							title: isFr ? "Touchez le bouton « Partager »" : "Tap the \"Share\" button",
+							description: device === "iphone" ? isFr ? "Dans la barre inférieure de Safari sur iPhone, appuyez sur l’icône Partager (un carré traversé d’une flèche vers le haut)." : "In the bottom Safari toolbar on iPhone, tap the Share icon (a square with an upward arrow)." : isFr ? "Dans la barre supérieure de Safari sur iPad (en haut à droite, à côté de la barre d’adresse), appuyez sur l’icône Partager." : "In the top-right Safari toolbar on iPad (next to the address bar), tap the Share icon."
+						},
+						{
+							num: "3",
+							icon: SquarePlus,
+							accent: "bg-blue-50 dark:bg-blue-950/60 text-[#0F3D91] dark:text-blue-300",
+							title: isFr ? "Sélectionnez « Sur l’écran d’accueil »" : "Select \"Add to Home Screen\"",
+							description: isFr ? "Faites défiler le menu de partage vers le bas puis touchez l’option « Sur l’écran d’accueil » accompagnée d’une icône « + »." : "Scroll down the iOS share sheet and tap \"Add to Home Screen\" with the \"+\" square icon."
+						},
+						{
+							num: "4",
+							icon: CircleCheck,
+							accent: "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400",
+							title: isFr ? "Confirmez avec « Ajouter »" : "Confirm by tapping \"Add\"",
+							description: isFr ? "Touchez « Ajouter » en haut à droite. L’icône MyBudget apparaît sur votre écran d’accueil et s’ouvre désormais en plein écran comme une application native." : "Tap \"Add\" in the top-right corner. The MyBudget icon appears on your Home Screen and launches full-screen like a native app."
+						}
+					].map((step) => {
+						const Icon = step.icon;
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+							className: "flex items-start gap-3.5 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "relative shrink-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: `w-10 h-10 rounded-xl flex items-center justify-center ${step.accent}`,
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "w-5 h-5" })
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[10px] font-extrabold flex items-center justify-center font-mono",
+									children: step.num
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0 flex-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-sm font-bold text-slate-900 dark:text-slate-100",
+									children: step.title
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed",
+									children: step.description
+								})]
+							})]
+						}, step.num);
+					})
+				}),
+				appUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-800/60",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "min-w-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-[11px] font-bold uppercase tracking-wide text-[#0F3D91] dark:text-blue-300",
+							children: isFr ? "Lien à ouvrir dans Safari" : "Link to open in Safari"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs font-mono text-slate-600 dark:text-slate-300 truncate",
+							children: appUrl
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => void handleCopyUrl(),
+						className: "min-h-[38px] px-3.5 rounded-xl bg-[#0F3D91] hover:bg-[#1D4ED8] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0",
+						children: [copied ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copied ? isFr ? "Lien copié" : "Link copied" : isFr ? "Copier le lien" : "Copy link" })]
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "mt-4 flex items-start gap-2.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 text-xs text-slate-600 dark:text-slate-300 leading-relaxed",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Info, { className: "w-4 h-4 text-orange-600 dark:text-orange-400 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: isFr ? "Astuce : si l’option « Sur l’écran d’accueil » n’apparaît pas, vérifiez que vous utilisez bien Safari (hors navigation privée). Une fois installée, votre compte Google et vos budgets restent synchronisés automatiquement." : "Tip: If \"Add to Home Screen\" is missing, make sure you are using Safari (outside Private Browsing). Once installed, your Google account and budgets stay synced automatically." })]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: onClose,
+					className: "mt-5 w-full min-h-[46px] rounded-xl bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-200 text-white dark:text-slate-900 text-sm font-bold transition-colors",
+					children: isFr ? "J’ai compris" : "Got it"
+				})
+			]
+		})
+	});
+}
 // src/components/SettingsView.tsx
 function SettingsView({ snapshot, authUser, cloudSyncing, canMigrateLocalToCloud, onSignInWithGoogle, onSignOut, onMigrateLocalToCloud, localAIModel, onRetrainLocalAI, onImportLocalAI, onChangeLanguage, onChangeTheme, onTogglePrivacy, onOpenPinSetup, onDisablePin, onLockNow, onChangeAutoLockMinutes, onOpenSmartImport, onUpdateMonthlyLimit, onAddCustomCategory, onDeleteCustomCategory, onAddQuickPreset, onDeleteQuickPreset, onImportBackup, onExportPdf, onRequestResetAll, onLoadSampleData, onNotify }) {
 	const { transactions, settings, customCategories, quickPresets } = snapshot;
 	const lang = settings.language;
 	const t = TRANSLATIONS[lang];
 	const [limitInput, setLimitInput] = (0, import_react.useState)(settings.monthlyExpenseLimit > 0 ? String(settings.monthlyExpenseLimit) : "");
+	(0, import_react.useEffect)(() => {
+		setLimitInput(settings.monthlyExpenseLimit > 0 ? String(settings.monthlyExpenseLimit) : "");
+	}, [settings.monthlyExpenseLimit]);
+	const [iosGuideOpen, setIosGuideOpen] = (0, import_react.useState)(false);
 	const fileInputRef = (0, import_react.useRef)(null);
 	const aiModelInputRef = (0, import_react.useRef)(null);
 	const [aiTestInput, setAiTestInput] = (0, import_react.useState)("");
@@ -33912,31 +34935,79 @@ function SettingsView({ snapshot, authUser, cloudSyncing, canMigrateLocalToCloud
 						})
 					]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
-					className: "lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-start gap-3",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-5 h-5" })
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-								className: "text-base font-bold text-slate-900 dark:text-slate-100",
-								children: lang === "fr" ? "Installation sur smartphone (PWA)" : "Smartphone Installation (PWA)"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "mt-0.5 text-xs text-slate-500 dark:text-slate-400 max-w-xl leading-relaxed",
-								children: lang === "fr" ? "Installez MyBudget sur votre écran d’accueil pour un affichage autonome plein écran et un accès complet hors connexion." : "Install MyBudget on your home screen for a standalone app experience and full offline access."
-							})] })]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "shrink-0",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, {
-								lang,
-								variant: "card",
-								onInstalled: () => onNotify(lang === "fr" ? "MyBudget installé sur votre appareil." : "MyBudget installed on your device.")
-							})
-						})]
-					})
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 space-y-5",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-start gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-5 h-5" })
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+									className: "text-base font-bold text-slate-900 dark:text-slate-100",
+									children: lang === "fr" ? "Installation sur smartphone (Android & iOS)" : "Smartphone Installation (Android & iOS)"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-0.5 text-xs text-slate-500 dark:text-slate-400 max-w-xl leading-relaxed",
+									children: lang === "fr" ? "Installez MyBudget sur votre écran d’accueil pour un affichage natif plein écran et un accès complet hors connexion sur Android, iPhone et iPad." : "Install MyBudget on your home screen for a native full-screen app experience and full offline access on Android, iPhone, and iPad."
+								})] })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-wrap items-center gap-2.5 shrink-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, {
+									lang,
+									variant: "card",
+									onInstalled: () => onNotify(lang === "fr" ? "MyBudget installé sur votre appareil." : "MyBudget installed on your device.")
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => setIosGuideOpen(true),
+									className: "min-h-[48px] px-4 py-2.5 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50/80 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-950/80 text-[#0F3D91] dark:text-blue-300 text-sm font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Share, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "fr" ? "Guide iPhone & iPad (Safari)" : "iPhone & iPad Guide (Safari)" })]
+								})]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-3.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-[11px] font-extrabold font-mono text-[#0F3D91] dark:text-blue-400",
+										children: lang === "fr" ? "ÉTAPE 1 · SAFARI" : "STEP 1 · SAFARI"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "mt-1 text-xs font-semibold text-slate-800 dark:text-slate-100",
+										children: lang === "fr" ? "Ouvrez MyBudget dans le navigateur Safari." : "Open MyBudget directly in Safari."
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-3.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-[11px] font-extrabold font-mono text-orange-600 dark:text-orange-400",
+										children: lang === "fr" ? "ÉTAPE 2 · PARTAGER" : "STEP 2 · SHARE"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "mt-1 text-xs font-semibold text-slate-800 dark:text-slate-100",
+										children: lang === "fr" ? "Touchez l’icône Partager (carré avec flèche)." : "Tap the Share button (square with upward arrow)."
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-3.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-[11px] font-extrabold font-mono text-emerald-700 dark:text-emerald-400",
+										children: lang === "fr" ? "ÉTAPE 3 · ÉCRAN D’ACCUEIL" : "STEP 3 · HOME SCREEN"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "mt-1 text-xs font-semibold text-slate-800 dark:text-slate-100",
+										children: lang === "fr" ? "Choisissez « Sur l’écran d’accueil » puis « Ajouter »." : "Tap \"Add to Home Screen\", then confirm \"Add\"."
+									})]
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(IosInstallGuideModal, {
+							open: iosGuideOpen,
+							lang,
+							onClose: () => setIosGuideOpen(false),
+							onCopiedLink: () => onNotify(lang === "fr" ? "Lien copié ! Collez-le dans Safari sur iPhone ou iPad." : "Link copied! Paste it into Safari on iPhone or iPad.")
+						})
+					]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 					className: "lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6",
@@ -35431,7 +36502,7 @@ function MonthlyPrintReport({ transactions, walletTransfers, settings, customCat
 						lang === "fr" ? "Généré le" : "Generated on",
 						":",
 						" ",
-						formatDateLocalized(now.toISOString().slice(0, 10), lang)
+						formatDateLocalized(toISODate(now), lang)
 					] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
 						monthTx.length,
 						" ",
@@ -63429,17 +64500,18 @@ function docToBudgetProject(id, d) {
 function subscribeToUserCloudData(uid, callbacks) {
 	const readySet = /* @__PURE__ */ new Set();
 	let hasPreferences = false;
-	let transactionCount = 0;
-	let otherDocsCount = 0;
+	const collectionCounts = {};
 	let hydratedNotified = false;
 	const markReady = (key) => {
 		readySet.add(key);
 		if (!hydratedNotified && readySet.size === 8) {
 			hydratedNotified = true;
+			const transactionCount = collectionCounts.transactions ?? 0;
+			const totalSubDocs = Object.values(collectionCounts).reduce((sum, n) => sum + n, 0);
 			callbacks.onInitialHydrated({
 				hasPreferences,
 				transactionCount,
-				totalCloudDocs: transactionCount + otherDocsCount + (hasPreferences ? 1 : 0)
+				totalCloudDocs: totalSubDocs + (hasPreferences ? 1 : 0)
 			});
 		}
 	};
@@ -63467,8 +64539,8 @@ function subscribeToUserCloudData(uid, callbacks) {
 					walletOpeningBalances: sanitizeWalletOpeningBalances(d.walletOpeningBalances)
 				},
 				categoryBudgets: sanitizeCategoryBudgets(d.categoryBudgets),
-				customCategories: Array.isArray(d.customCategories) ? d.customCategories : [],
-				quickPresets: Array.isArray(d.quickPresets) ? d.quickPresets : []
+				customCategories: sanitizeCustomCategories(d.customCategories),
+				quickPresets: sanitizeQuickPresets(d.quickPresets)
 			});
 		} else callbacks.onPreferences(null);
 		markReady("preferences");
@@ -63484,7 +64556,7 @@ function subscribeToUserCloudData(uid, callbacks) {
 				categories: sanitizeCategoryBudgets(d.categories)
 			};
 		});
-		otherDocsCount += snap.size;
+		collectionCounts.monthlyBudgets = snap.size;
 		callbacks.onMonthlyBudgets(map);
 		markReady("monthlyBudgets");
 	}, (err) => reportListenerError(err, OperationType.LIST, mbPath)));
@@ -63494,42 +64566,42 @@ function subscribeToUserCloudData(uid, callbacks) {
 			if (b.date !== a.date) return b.date.localeCompare(a.date);
 			return b.createdAt - a.createdAt;
 		});
-		transactionCount = list.length;
+		collectionCounts.transactions = list.length;
 		callbacks.onTransactions(list);
 		markReady("transactions");
 	}, (err) => reportListenerError(err, OperationType.LIST, txPath)));
 	const goalsPath = `users/${uid}/savingsGoals`;
 	unsubs.push(onSnapshot(query(collection(db, "users", uid, "savingsGoals"), where("ownerId", "==", uid), limit(100)), (snap) => {
 		const list = snap.docs.map((docSnap) => docToSavingsGoal(docSnap.id, docSnap.data())).sort((a, b) => b.createdAt - a.createdAt);
-		otherDocsCount += list.length;
+		collectionCounts.savingsGoals = list.length;
 		callbacks.onSavingsGoals(list);
 		markReady("savingsGoals");
 	}, (err) => reportListenerError(err, OperationType.LIST, goalsPath)));
 	const recPath = `users/${uid}/recurringRules`;
 	unsubs.push(onSnapshot(query(collection(db, "users", uid, "recurringRules"), where("ownerId", "==", uid), limit(100)), (snap) => {
 		const list = snap.docs.map((docSnap) => docToRecurringRule(docSnap.id, docSnap.data())).sort((a, b) => b.createdAt - a.createdAt);
-		otherDocsCount += list.length;
+		collectionCounts.recurringRules = list.length;
 		callbacks.onRecurringRules(list);
 		markReady("recurringRules");
 	}, (err) => reportListenerError(err, OperationType.LIST, recPath)));
 	const trPath = `users/${uid}/walletTransfers`;
 	unsubs.push(onSnapshot(query(collection(db, "users", uid, "walletTransfers"), where("ownerId", "==", uid), limit(200)), (snap) => {
 		const list = snap.docs.map((docSnap) => docToWalletTransfer(docSnap.id, docSnap.data())).sort((a, b) => b.createdAt - a.createdAt);
-		otherDocsCount += list.length;
+		collectionCounts.walletTransfers = list.length;
 		callbacks.onWalletTransfers(list);
 		markReady("walletTransfers");
 	}, (err) => reportListenerError(err, OperationType.LIST, trPath)));
 	const debtsPath = `users/${uid}/debts`;
 	unsubs.push(onSnapshot(query(collection(db, "users", uid, "debts"), where("ownerId", "==", uid), limit(150)), (snap) => {
 		const list = snap.docs.map((docSnap) => docToDebtRecord(docSnap.id, docSnap.data())).sort((a, b) => b.createdAt - a.createdAt);
-		otherDocsCount += list.length;
+		collectionCounts.debts = list.length;
 		callbacks.onDebts(list);
 		markReady("debts");
 	}, (err) => reportListenerError(err, OperationType.LIST, debtsPath)));
 	const projPath = `users/${uid}/projects`;
 	unsubs.push(onSnapshot(query(collection(db, "users", uid, "projects"), where("ownerId", "==", uid), limit(100)), (snap) => {
 		const list = snap.docs.map((docSnap) => docToBudgetProject(docSnap.id, docSnap.data())).sort((a, b) => b.createdAt - a.createdAt);
-		otherDocsCount += list.length;
+		collectionCounts.projects = list.length;
 		callbacks.onProjects(list);
 		markReady("projects");
 	}, (err) => reportListenerError(err, OperationType.LIST, projPath)));
@@ -64034,11 +65106,20 @@ function App() {
 				unsubscribeCloud = subscribeToUserCloudData(uid, {
 					onPreferences: (prefs) => {
 						if (!active || !prefs) return;
-						setSettings((prev) => ({
-							...prev,
-							...prefs.settings,
-							pinHash: prev.pinHash
-						}));
+						setSettings((prev) => {
+							const merged = {
+								...prev,
+								...prefs.settings,
+								pinHash: prev.pinHash
+							};
+							const localCurrent = loadSettings();
+							if (localCurrent.language !== merged.language || localCurrent.theme !== merged.theme) saveSettings({
+								...localCurrent,
+								language: merged.language,
+								theme: merged.theme
+							});
+							return merged;
+						});
 						setCategoryBudgets(prefs.categoryBudgets);
 						setCustomCategories(prefs.customCategories);
 						setQuickPresets(prefs.quickPresets.length > 0 ? prefs.quickPresets : buildDefaultQuickPresets());
@@ -64571,7 +65652,7 @@ function App() {
 			if (cleanLimit <= 0) delete next[categoryId];
 			else next[categoryId] = cleanLimit;
 			setCategoryBudgets(next);
-			if (authUser) runCloudWrite(() => upsertPreferencesCloud(authUser.uid, settings, next, customCategories, quickPresets));
+			if (authUser) runCloudWrite(() => upsertPreferencesCloud(authUser.uid, effectiveCurrentSettings, next, customCategories, quickPresets));
 			else saveCategoryBudgets(next);
 		}
 		notify(t.limitSaved);
@@ -64741,9 +65822,10 @@ function App() {
 	};
 	const handleApplyAllDueRecurring = () => {
 		const todayStr = toISODate(/* @__PURE__ */ new Date());
+		const nowTs = Date.now();
 		const createdList = [];
 		const touchedRules = [];
-		const nextRules = recurringRules.map((r) => {
+		const nextRules = recurringRules.map((r, idx) => {
 			if (!r.active || r.nextDueDate > todayStr) return r;
 			createdList.push({
 				id: makeId("tx"),
@@ -64755,7 +65837,7 @@ function App() {
 				paymentMethod: r.paymentMethod,
 				note: r.note,
 				recurringId: r.id,
-				createdAt: Date.now()
+				createdAt: nowTs + idx
 			});
 			const updated = {
 				...r,
@@ -64978,7 +66060,12 @@ function App() {
 			debts: debts.map((d) => d.id),
 			projects: projects.map((p) => p.id)
 		};
+		const resetSettings = {
+			...settings,
+			monthlyExpenseLimit: 0
+		};
 		persistTransactions([], true);
+		setSettings(resetSettings);
 		setCategoryBudgets({});
 		setMonthlyBudgets({});
 		setSavingsGoals([]);
@@ -64988,12 +66075,10 @@ function App() {
 		setProjects([]);
 		if (authUser) runCloudWrite(async () => {
 			await clearAllUserCloudData(authUser.uid, currentCloudIds);
-			await upsertPreferencesCloud(authUser.uid, {
-				...settings,
-				monthlyExpenseLimit: 0
-			}, {}, customCategories, quickPresets);
+			await upsertPreferencesCloud(authUser.uid, resetSettings, {}, customCategories, quickPresets);
 		});
 		else {
+			saveSettings(resetSettings);
 			saveCategoryBudgets({});
 			saveMonthlyBudgets({});
 			saveSavingsGoals([]);
@@ -65501,6 +66586,7 @@ function App() {
 						walletTransfers,
 						recurringRules,
 						debts,
+						savingsGoals,
 						customCategories,
 						monthlyBudgets,
 						localAIModel,
@@ -65714,7 +66800,7 @@ function App() {
 	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MonthlyPrintReport, {
 		transactions,
 		walletTransfers,
-		settings,
+		settings: effectiveCurrentSettings,
 		customCategories,
 		reportMonth
 	})] });

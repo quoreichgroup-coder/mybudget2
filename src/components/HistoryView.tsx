@@ -216,6 +216,15 @@ export function HistoryView({
       .sort((a, b) => (b.date !== a.date ? b.date.localeCompare(a.date) : b.createdAt - a.createdAt));
   }, [transactions, typeFilter, categoryFilter, walletFilter, monthFilter, trimmedSearch]);
 
+  useEffect(() => {
+    setSelectedIds((prev) => {
+      if (prev.length === 0) return prev;
+      const visibleIds = new Set(filtered.map((tx) => tx.id));
+      const pruned = prev.filter((id) => visibleIds.has(id));
+      return pruned.length === prev.length ? prev : pruned;
+    });
+  }, [filtered]);
+
   const sortedForTable = useMemo(() => {
     const copy = [...filtered];
     copy.sort((a, b) => {

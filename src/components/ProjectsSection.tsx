@@ -207,6 +207,7 @@ export function ProjectsSection({
               <input
                 type="text"
                 required
+                maxLength={100}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={lang === 'fr' ? 'Ex : Rentrée scolaire, Tabaski, Voyage…' : 'e.g. Back to school, Holiday trip…'}
@@ -261,6 +262,7 @@ export function ProjectsSection({
             </label>
             <input
               type="text"
+              maxLength={500}
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder={lang === 'fr' ? 'Détails, participants, lieu…' : 'Details, location…'}

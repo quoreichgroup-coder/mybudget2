@@ -330,18 +330,19 @@ export function subscribeToUserCloudData(
 ): Unsubscribe {
   const readySet = new Set<string>();
   let hasPreferences = false;
-  let transactionCount = 0;
-  let otherDocsCount = 0;
+  const collectionCounts: Record<string, number> = {};
   let hydratedNotified = false;
 
   const markReady = (key: string) => {
     readySet.add(key);
     if (!hydratedNotified && readySet.size === 8) {
       hydratedNotified = true;
+      const transactionCount = collectionCounts.transactions ?? 0;
+      const totalSubDocs = Object.values(collectionCounts).reduce((sum, n) => sum + n, 0);
       callbacks.onInitialHydrated({
         hasPreferences,
         transactionCount,
-        totalCloudDocs: transactionCount + otherDocsCount + (hasPreferences ? 1 : 0),
+        totalCloudDocs: totalSubDocs + (hasPreferences ? 1 : 0),
       });
     }
   };
@@ -376,8 +377,8 @@ export function subscribeToUserCloudData(
               walletOpeningBalances: sanitizeWalletOpeningBalances(d.walletOpeningBalances),
             },
             categoryBudgets: sanitizeCategoryBudgets(d.categoryBudgets),
-            customCategories: Array.isArray(d.customCategories) ? d.customCategories : [],
-            quickPresets: Array.isArray(d.quickPresets) ? d.quickPresets : [],
+            customCategories: sanitizeCustomCategories(d.customCategories),
+            quickPresets: sanitizeQuickPresets(d.quickPresets),
           });
         } else {
           callbacks.onPreferences(null);
@@ -405,7 +406,7 @@ export function subscribeToUserCloudData(
             };
           }
         });
-        otherDocsCount += snap.size;
+        collectionCounts.monthlyBudgets = snap.size;
         callbacks.onMonthlyBudgets(map);
         markReady('monthlyBudgets');
       },
@@ -425,7 +426,7 @@ export function subscribeToUserCloudData(
             if (b.date !== a.date) return b.date.localeCompare(a.date);
             return b.createdAt - a.createdAt;
           });
-        transactionCount = list.length;
+        collectionCounts.transactions = list.length;
         callbacks.onTransactions(list);
         markReady('transactions');
       },
@@ -442,7 +443,7 @@ export function subscribeToUserCloudData(
         const list = snap.docs
           .map((docSnap) => docToSavingsGoal(docSnap.id, docSnap.data()))
           .sort((a, b) => b.createdAt - a.createdAt);
-        otherDocsCount += list.length;
+        collectionCounts.savingsGoals = list.length;
         callbacks.onSavingsGoals(list);
         markReady('savingsGoals');
       },
@@ -459,7 +460,7 @@ export function subscribeToUserCloudData(
         const list = snap.docs
           .map((docSnap) => docToRecurringRule(docSnap.id, docSnap.data()))
           .sort((a, b) => b.createdAt - a.createdAt);
-        otherDocsCount += list.length;
+        collectionCounts.recurringRules = list.length;
         callbacks.onRecurringRules(list);
         markReady('recurringRules');
       },
@@ -476,7 +477,7 @@ export function subscribeToUserCloudData(
         const list = snap.docs
           .map((docSnap) => docToWalletTransfer(docSnap.id, docSnap.data()))
           .sort((a, b) => b.createdAt - a.createdAt);
-        otherDocsCount += list.length;
+        collectionCounts.walletTransfers = list.length;
         callbacks.onWalletTransfers(list);
         markReady('walletTransfers');
       },
@@ -493,7 +494,7 @@ export function subscribeToUserCloudData(
         const list = snap.docs
           .map((docSnap) => docToDebtRecord(docSnap.id, docSnap.data()))
           .sort((a, b) => b.createdAt - a.createdAt);
-        otherDocsCount += list.length;
+        collectionCounts.debts = list.length;
         callbacks.onDebts(list);
         markReady('debts');
       },
@@ -510,7 +511,7 @@ export function subscribeToUserCloudData(
         const list = snap.docs
           .map((docSnap) => docToBudgetProject(docSnap.id, docSnap.data()))
           .sort((a, b) => b.createdAt - a.createdAt);
-        otherDocsCount += list.length;
+        collectionCounts.projects = list.length;
         callbacks.onProjects(list);
         markReady('projects');
       },

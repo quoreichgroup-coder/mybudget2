@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
   Cloud,
@@ -19,6 +19,7 @@ import {
   Printer,
   RefreshCw,
   RotateCcw,
+  Share,
   Shield,
   Smartphone,
   Sun,
@@ -76,6 +77,7 @@ import {
   IconByName,
 } from './CategoryIcon';
 import { PWAInstallButton } from './PWAInstallButton';
+import { IosInstallGuideModal } from './IosInstallGuideModal';
 
 interface SettingsViewProps {
   snapshot: AppDataSnapshot;
@@ -145,6 +147,11 @@ export function SettingsView({
   const [limitInput, setLimitInput] = useState<string>(
     settings.monthlyExpenseLimit > 0 ? String(settings.monthlyExpenseLimit) : ''
   );
+
+  useEffect(() => {
+    setLimitInput(settings.monthlyExpenseLimit > 0 ? String(settings.monthlyExpenseLimit) : '');
+  }, [settings.monthlyExpenseLimit]);
+  const [iosGuideOpen, setIosGuideOpen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const aiModelInputRef = useRef<HTMLInputElement | null>(null);
   const [aiTestInput, setAiTestInput] = useState('');
@@ -1071,8 +1078,8 @@ export function SettingsView({
           </div>
         </section>
 
-        {/* Installable PWA & Offline Support */}
-        <section className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6">
+        {/* Installable PWA & Offline Support (Android + iPhone / iPad Guide) */}
+        <section className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
               <span className="w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
@@ -1081,18 +1088,18 @@ export function SettingsView({
               <div>
                 <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
                   {lang === 'fr'
-                    ? 'Installation sur smartphone (PWA)'
-                    : 'Smartphone Installation (PWA)'}
+                    ? 'Installation sur smartphone (Android & iOS)'
+                    : 'Smartphone Installation (Android & iOS)'}
                 </h2>
                 <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 max-w-xl leading-relaxed">
                   {lang === 'fr'
-                    ? 'Installez MyBudget sur votre écran d’accueil pour un affichage autonome plein écran et un accès complet hors connexion.'
-                    : 'Install MyBudget on your home screen for a standalone app experience and full offline access.'}
+                    ? 'Installez MyBudget sur votre écran d’accueil pour un affichage natif plein écran et un accès complet hors connexion sur Android, iPhone et iPad.'
+                    : 'Install MyBudget on your home screen for a native full-screen app experience and full offline access on Android, iPhone, and iPad.'}
                 </p>
               </div>
             </div>
 
-            <div className="shrink-0">
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <PWAInstallButton
                 lang={lang}
                 variant="card"
@@ -1104,8 +1111,65 @@ export function SettingsView({
                   )
                 }
               />
+              <button
+                type="button"
+                onClick={() => setIosGuideOpen(true)}
+                className="min-h-[48px] px-4 py-2.5 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50/80 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-950/80 text-[#0F3D91] dark:text-blue-300 text-sm font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+              >
+                <Share className="w-4 h-4" />
+                <span>
+                  {lang === 'fr' ? 'Guide iPhone & iPad (Safari)' : 'iPhone & iPad Guide (Safari)'}
+                </span>
+              </button>
             </div>
           </div>
+
+          {/* Quick 3-step visual summary for iOS Safari */}
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-3.5">
+              <span className="text-[11px] font-extrabold font-mono text-[#0F3D91] dark:text-blue-400">
+                {lang === 'fr' ? 'ÉTAPE 1 · SAFARI' : 'STEP 1 · SAFARI'}
+              </span>
+              <p className="mt-1 text-xs font-semibold text-slate-800 dark:text-slate-100">
+                {lang === 'fr'
+                  ? 'Ouvrez MyBudget dans le navigateur Safari.'
+                  : 'Open MyBudget directly in Safari.'}
+              </p>
+            </div>
+            <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-3.5">
+              <span className="text-[11px] font-extrabold font-mono text-orange-600 dark:text-orange-400">
+                {lang === 'fr' ? 'ÉTAPE 2 · PARTAGER' : 'STEP 2 · SHARE'}
+              </span>
+              <p className="mt-1 text-xs font-semibold text-slate-800 dark:text-slate-100">
+                {lang === 'fr'
+                  ? 'Touchez l’icône Partager (carré avec flèche).'
+                  : 'Tap the Share button (square with upward arrow).'}
+              </p>
+            </div>
+            <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-3.5">
+              <span className="text-[11px] font-extrabold font-mono text-emerald-700 dark:text-emerald-400">
+                {lang === 'fr' ? 'ÉTAPE 3 · ÉCRAN D’ACCUEIL' : 'STEP 3 · HOME SCREEN'}
+              </span>
+              <p className="mt-1 text-xs font-semibold text-slate-800 dark:text-slate-100">
+                {lang === 'fr'
+                  ? 'Choisissez « Sur l’écran d’accueil » puis « Ajouter ».'
+                  : 'Tap "Add to Home Screen", then confirm "Add".'}
+              </p>
+            </div>
+          </div>
+
+          <IosInstallGuideModal
+            open={iosGuideOpen}
+            lang={lang}
+            onClose={() => setIosGuideOpen(false)}
+            onCopiedLink={() =>
+              onNotify(
+                lang === 'fr'
+                  ? 'Lien copié ! Collez-le dans Safari sur iPhone ou iPad.'
+                  : 'Link copied! Paste it into Safari on iPhone or iPad.'
+              )
+            }
+          />
         </section>
 
         {/* Local Storage Backup & Exports (PDF, CSV, Full JSON) */}

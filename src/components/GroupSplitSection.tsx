@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Check,
   Copy,
@@ -47,7 +47,13 @@ export function GroupSplitSection({
     { id: 'p-3', name: 'Kofi', isMe: false, customAmount: '' },
   ]);
 
-  const totalAmount = Math.round(Number(totalInput.replace(/\s+/g, '')) || 0);
+  useEffect(() => {
+    setParticipants((prev) =>
+      prev.map((p) => (p.isMe ? { ...p, name: lang === 'fr' ? 'Moi' : 'Me' } : p))
+    );
+  }, [lang]);
+
+  const totalAmount = Math.max(0, Math.round(Number(totalInput.replace(/\s+/g, '')) || 0));
 
   const shares = useMemo(() => {
     const count = Math.max(participants.length, 1);
@@ -61,7 +67,7 @@ export function GroupSplitSection({
     }
     return participants.map((p) => ({
       ...p,
-      share: Math.round(Number(p.customAmount.replace(/\s+/g, '')) || 0),
+      share: Math.max(0, Math.round(Number(p.customAmount.replace(/\s+/g, '')) || 0)),
     }));
   }, [participants, splitMode, totalAmount]);
 
@@ -188,6 +194,15 @@ export function GroupSplitSection({
             note: `${lang === 'fr' ? 'Partagé entre' : 'Split between'} ${shares.length} ${lang === 'fr' ? 'personnes' : 'people'}`,
           }
         : undefined;
+
+    if (newDebts.length === 0 && !expenseTx) {
+      onNotify(
+        lang === 'fr'
+          ? 'Aucune part à enregistrer : ajustez les montants des participants.'
+          : 'No share to record: please adjust participant amounts.'
+      );
+      return;
+    }
 
     onCreateDebtsFromSplit(newDebts, expenseTx);
   };

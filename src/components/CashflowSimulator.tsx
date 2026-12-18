@@ -51,7 +51,10 @@ export function CashflowSimulator({
   const [selectedDayIndex, setSelectedDayIndex] = useState<number | null>(null);
   const [hoveredDayIndex, setHoveredDayIndex] = useState<number | null>(null);
 
-  const parsedAmount = Number(amountInput.replace(/\s+/g, '').replace(',', '.')) || 0;
+  const parsedAmount = Math.max(
+    0,
+    Math.round(Number(amountInput.replace(/\s+/g, '').replace(',', '.')) || 0)
+  );
   const hasSimulation = parsedAmount > 0;
 
   const result = useMemo(

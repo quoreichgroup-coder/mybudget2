@@ -19,6 +19,7 @@ import {
   MonthlyBudgetsMap,
   PaymentMethod,
   RecurringRule,
+  SavingsGoal,
   Transaction,
   TransactionType,
   WalletTransfer,
@@ -42,12 +43,14 @@ import {
 } from '../utils/localAI';
 import { CategorySlice, ExpenseDonutChart } from './ExpenseDonutChart';
 import { CashflowSimulator } from './CashflowSimulator';
+import { SavingsEvolutionChart } from './SavingsEvolutionChart';
 
 interface AnalyticsViewProps {
   transactions: Transaction[];
   walletTransfers: WalletTransfer[];
   recurringRules: RecurringRule[];
   debts: DebtRecord[];
+  savingsGoals: SavingsGoal[];
   customCategories: CategoryConfig[];
   monthlyBudgets: MonthlyBudgetsMap;
   localAIModel: LocalAIModel;
@@ -90,6 +93,7 @@ export function AnalyticsView({
   walletTransfers,
   recurringRules,
   debts,
+  savingsGoals,
   customCategories,
   monthlyBudgets,
   localAIModel,
@@ -762,6 +766,13 @@ export function AnalyticsView({
           </>
         )}
       </section>
+
+      {/* Global Savings & Goals Temporal Evolution Chart */}
+      <SavingsEvolutionChart
+        transactions={transactions}
+        savingsGoals={savingsGoals}
+        settings={settings}
+      />
 
       {/* Interactive 30-Day Cashflow & "Can I Afford It?" Simulator */}
       <CashflowSimulator

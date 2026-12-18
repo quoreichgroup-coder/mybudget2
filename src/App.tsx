@@ -282,12 +282,27 @@ export default function App() {
         unsubscribeCloud = subscribeToUserCloudData(uid, {
           onPreferences: (prefs) => {
             if (!active || !prefs) return;
-            setSettings((prev) => ({
-              ...prev,
-              ...prefs.settings,
-              // Keep PIN hash strictly device-local
-              pinHash: prev.pinHash,
-            }));
+            setSettings((prev) => {
+              const merged: BudgetSettings = {
+                ...prev,
+                ...prefs.settings,
+                // Keep PIN hash strictly device-local
+                pinHash: prev.pinHash,
+              };
+              // Cache language and theme locally to prevent flash on reload before auth resolves
+              const localCurrent = loadSettings();
+              if (
+                localCurrent.language !== merged.language ||
+                localCurrent.theme !== merged.theme
+              ) {
+                saveSettings({
+                  ...localCurrent,
+                  language: merged.language,
+                  theme: merged.theme,
+                });
+              }
+              return merged;
+            });
             setCategoryBudgets(prefs.categoryBudgets);
             setCustomCategories(prefs.customCategories);
             setQuickPresets(
@@ -1005,7 +1020,13 @@ export default function App() {
       setCategoryBudgets(next);
       if (authUser) {
         runCloudWrite(() =>
-          upsertPreferencesCloud(authUser.uid, settings, next, customCategories, quickPresets)
+          upsertPreferencesCloud(
+            authUser.uid,
+            effectiveCurrentSettings,
+            next,
+            customCategories,
+            quickPresets
+          )
         );
       } else {
         saveCategoryBudgets(next);
@@ -1248,9 +1269,10 @@ export default function App() {
 
   const handleApplyAllDueRecurring = () => {
     const todayStr = toISODate(new Date());
+    const nowTs = Date.now();
     const createdList: Transaction[] = [];
     const touchedRules: RecurringRule[] = [];
-    const nextRules = recurringRules.map((r) => {
+    const nextRules = recurringRules.map((r, idx) => {
       if (!r.active || r.nextDueDate > todayStr) return r;
       createdList.push({
         id: makeId('tx'),
@@ -1262,7 +1284,7 @@ export default function App() {
         paymentMethod: r.paymentMethod,
         note: r.note,
         recurringId: r.id,
-        createdAt: Date.now(),
+        createdAt: nowTs + idx,
       });
       const updated: RecurringRule = {
         ...r,
@@ -1590,7 +1612,9 @@ export default function App() {
       debts: debts.map((d) => d.id),
       projects: projects.map((p) => p.id),
     };
+    const resetSettings: BudgetSettings = { ...settings, monthlyExpenseLimit: 0 };
     persistTransactions([], true);
+    setSettings(resetSettings);
     setCategoryBudgets({});
     setMonthlyBudgets({});
     setSavingsGoals([]);
@@ -1603,13 +1627,14 @@ export default function App() {
         await clearAllUserCloudData(authUser.uid, currentCloudIds);
         await upsertPreferencesCloud(
           authUser.uid,
-          { ...settings, monthlyExpenseLimit: 0 },
+          resetSettings,
           {},
           customCategories,
           quickPresets
         );
       });
     } else {
+      saveSettings(resetSettings);
       saveCategoryBudgets({});
       saveMonthlyBudgets({});
       saveSavingsGoals([]);
@@ -2235,6 +2260,7 @@ export default function App() {
               walletTransfers={walletTransfers}
               recurringRules={recurringRules}
               debts={debts}
+              savingsGoals={savingsGoals}
               customCategories={customCategories}
               monthlyBudgets={monthlyBudgets}
               localAIModel={localAIModel}
@@ -2482,7 +2508,7 @@ export default function App() {
       <MonthlyPrintReport
         transactions={transactions}
         walletTransfers={walletTransfers}
-        settings={settings}
+        settings={effectiveCurrentSettings}
         customCategories={customCategories}
         reportMonth={reportMonth}
       />

@@ -11,6 +11,7 @@ import {
   formatMonthLabel,
   getCategoryLabel,
   getPaymentMethodLabel,
+  toISODate,
 } from '../i18n';
 import { computeWalletBalances } from '../utils/storage';
 
@@ -78,7 +79,7 @@ export function MonthlyPrintReport({
         <div className="text-right text-xs text-slate-500">
           <p>
             {lang === 'fr' ? 'Généré le' : 'Generated on'}:{' '}
-            {formatDateLocalized(now.toISOString().slice(0, 10), lang)}
+            {formatDateLocalized(toISODate(now), lang)}
           </p>
           <p>
             {monthTx.length} {lang === 'fr' ? 'opérations ce mois' : 'entries this month'}

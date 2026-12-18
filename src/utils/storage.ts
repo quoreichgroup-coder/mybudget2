@@ -531,7 +531,7 @@ export function loadMonthlyBudgets(
   fallbackCategories: CategoryBudgets
 ): MonthlyBudgetsMap {
   const existing = safeReadJSON<MonthlyBudgetsMap>(MONTHLY_BUDGETS_KEY);
-  if (existing && typeof existing === 'object' && !Array.isArray(existing) && Object.keys(existing).length > 0) {
+  if (existing !== null && typeof existing === 'object' && !Array.isArray(existing)) {
     return existing;
   }
   const currentYM = getYearMonthKey();
@@ -635,15 +635,23 @@ export function saveQuickPresets(presets: QuickPreset[]): void {
 
 export function advanceRecurringDate(isoDate: string, frequency: RecurringFrequency): string {
   const [y, m, d] = isoDate.split('-').map(Number);
-  const base = y && m && d ? new Date(y, m - 1, d) : new Date();
+  if (!y || !m || !d) return toISODate(new Date());
   if (frequency === 'weekly') {
+    const base = new Date(y, m - 1, d);
     base.setDate(base.getDate() + 7);
-  } else if (frequency === 'yearly') {
-    base.setFullYear(base.getFullYear() + 1);
-  } else {
-    base.setMonth(base.getMonth() + 1);
+    return toISODate(base);
   }
-  return toISODate(base);
+  if (frequency === 'yearly') {
+    const targetYear = y + 1;
+    const maxDay = new Date(targetYear, m, 0).getDate();
+    return toISODate(new Date(targetYear, m - 1, Math.min(d, maxDay)));
+  }
+  // Monthly: advance by 1 calendar month while clamping end-of-month days (e.g. Jan 31 -> Feb 28/29)
+  const targetMonthIndex = m; // (m - 1) + 1
+  const targetYear = y + Math.floor(targetMonthIndex / 12);
+  const normalizedMonth = targetMonthIndex % 12;
+  const maxDay = new Date(targetYear, normalizedMonth + 1, 0).getDate();
+  return toISODate(new Date(targetYear, normalizedMonth, Math.min(d, maxDay)));
 }
 
 export function computeWalletBalances(
