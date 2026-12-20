@@ -124,6 +124,12 @@ import {
   saveLocalAIModel,
   trainLocalModel,
 } from './utils/localAI';
+import {
+  RolloverSettings,
+  computeMonthBudgetIntelligence,
+  loadRolloverSettings,
+  saveRolloverSettings,
+} from './utils/budgetIntelligence';
 
 function makeId(prefix: string): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -147,6 +153,9 @@ export default function App() {
       loadSettings().monthlyExpenseLimit,
       loadCategoryBudgets(initialData.isDemo)
     )
+  );
+  const [rolloverSettings, setRolloverSettings] = useState<RolloverSettings>(() =>
+    loadRolloverSettings()
   );
   const [savingsGoals, setSavingsGoals] = useState<SavingsGoal[]>(() =>
     loadSavingsGoals(initialData.isDemo)
@@ -1104,6 +1113,95 @@ export default function App() {
       lang === 'fr'
         ? `Budget de ${formatMonthLabel(sourceYM, lang)} reconduit sur ${formatMonthLabel(targetYM, lang)}.`
         : `Copied ${formatMonthLabel(sourceYM, lang)} budget into ${formatMonthLabel(targetYM, lang)}.`
+    );
+  };
+
+  const handleUpdateRolloverSettings = (patch: Partial<RolloverSettings>) => {
+    setRolloverSettings((prev) => {
+      const next = { ...prev, ...patch };
+      saveRolloverSettings(next);
+      return next;
+    });
+  };
+
+  const handleApplyRolloverToMonth = (targetYM: string) => {
+    const intel = computeMonthBudgetIntelligence({
+      targetYM,
+      monthlyBudgets,
+      fallbackCurrentGlobalLimit: effectiveCurrentSettings.monthlyExpenseLimit,
+      fallbackCurrentCategoryBudgets: effectiveCurrentCategoryBudgets,
+      transactions,
+      rolloverSettings: { enabled: true, includeDeficit: rolloverSettings.includeDeficit },
+    });
+
+    if (
+      intel.global.availableRollover === 0 &&
+      intel.totalAvailableCategoryRollover === 0
+    ) {
+      notify(
+        lang === 'fr'
+          ? 'Aucun report disponible depuis le mois précédent.'
+          : 'No rollover available from the previous month.'
+      );
+      return;
+    }
+
+    const nextCategories: CategoryBudgets = {
+      ...(monthlyBudgets[targetYM]?.categories ??
+        (targetYM === currentYM ? effectiveCurrentCategoryBudgets : {})),
+    };
+    for (const [catId, metrics] of Object.entries(intel.categories)) {
+      if (metrics.effectiveLimit > 0 && metrics.availableRollover !== 0) {
+        nextCategories[catId] = metrics.effectiveLimit;
+      }
+    }
+    const nextMonthlyLimit =
+      intel.global.effectiveLimit > 0
+        ? intel.global.effectiveLimit
+        : monthlyBudgets[targetYM]?.monthlyLimit ?? 0;
+
+    const updatedRecord = {
+      monthlyLimit: nextMonthlyLimit,
+      categories: nextCategories,
+    };
+    const nextMap: MonthlyBudgetsMap = {
+      ...monthlyBudgets,
+      [targetYM]: updatedRecord,
+    };
+    setMonthlyBudgets(nextMap);
+
+    if (authUser) {
+      runCloudWrite(() => upsertMonthlyBudgetCloud(authUser.uid, targetYM, updatedRecord));
+    } else {
+      saveMonthlyBudgets(nextMap);
+    }
+
+    if (targetYM === currentYM) {
+      setCategoryBudgets(nextCategories);
+      const nextSettings = { ...settings, monthlyExpenseLimit: nextMonthlyLimit };
+      setSettings(nextSettings);
+      if (authUser) {
+        runCloudWrite(() =>
+          upsertPreferencesCloud(
+            authUser.uid,
+            nextSettings,
+            nextCategories,
+            customCategories,
+            quickPresets
+          )
+        );
+      } else {
+        saveCategoryBudgets(nextCategories);
+        saveSettings(nextSettings);
+      }
+    }
+
+    // Pause live auto-rollover after locking values into base limits so rollover is never double-counted
+    handleUpdateRolloverSettings({ enabled: false });
+    notify(
+      lang === 'fr'
+        ? `Report intégré aux plafonds de ${formatMonthLabel(targetYM, lang)} (report auto mis en pause pour éviter tout doublon).`
+        : `Rollover locked into ${formatMonthLabel(targetYM, lang)} limits (auto-rollover paused to prevent double counting).`
     );
   };
 
@@ -2154,6 +2252,8 @@ export default function App() {
               walletTransfers={walletTransfers}
               recurringRules={recurringRules}
               categoryBudgets={effectiveCurrentCategoryBudgets}
+              monthlyBudgets={monthlyBudgets}
+              rolloverSettings={rolloverSettings}
               savingsGoals={savingsGoals}
               quickPresets={quickPresets}
               customCategories={customCategories}
@@ -2201,6 +2301,7 @@ export default function App() {
               settings={effectiveCurrentSettings}
               categoryBudgets={effectiveCurrentCategoryBudgets}
               monthlyBudgets={monthlyBudgets}
+              rolloverSettings={rolloverSettings}
               savingsGoals={savingsGoals}
               recurringRules={recurringRules}
               walletTransfers={walletTransfers}
@@ -2211,6 +2312,8 @@ export default function App() {
               onUpdateMonthlyCategoryBudget={handleUpdateMonthlyCategoryBudget}
               onUpdateMonthlyGlobalLimit={handleUpdateMonthlyGlobalLimit}
               onCopyPreviousMonthBudget={handleCopyPreviousMonthBudget}
+              onUpdateRolloverSettings={handleUpdateRolloverSettings}
+              onApplyRolloverToMonth={handleApplyRolloverToMonth}
               onSaveGoal={handleSaveGoal}
               onAdjustGoalAmount={handleAdjustGoalAmount}
               onDeleteGoal={handleDeleteGoal}

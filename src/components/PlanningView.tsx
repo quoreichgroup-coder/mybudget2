@@ -10,11 +10,13 @@ import {
   ChevronRight,
   Copy,
   CreditCard,
+  Gauge,
   Pause,
   Pencil,
   PiggyBank,
   Play,
   Plus,
+  RefreshCw,
   Repeat,
   Smartphone,
   Target,
@@ -56,6 +58,12 @@ import {
 } from '../i18n';
 import { computeWalletBalances, shiftYearMonth } from '../utils/storage';
 import {
+  DEFAULT_ROLLOVER_SETTINGS,
+  PaceStatus,
+  RolloverSettings,
+  computeMonthBudgetIntelligence,
+} from '../utils/budgetIntelligence';
+import {
   CUSTOM_COLOR_OPTIONS,
   CUSTOM_ICON_OPTIONS,
   CategoryIcon,
@@ -63,6 +71,7 @@ import {
 } from './CategoryIcon';
 import { ProjectsSection } from './ProjectsSection';
 import { GroupSplitSection } from './GroupSplitSection';
+import { LoanCalculatorSection } from './LoanCalculatorSection';
 
 export type PlanningSubTab =
   | 'wallets'
@@ -70,14 +79,53 @@ export type PlanningSubTab =
   | 'goals'
   | 'recurring'
   | 'debts'
+  | 'loan'
   | 'projects'
   | 'split';
+
+type PlanningGroupId = 'daily' | 'goals_projects' | 'credit_sharing';
+
+function getGroupForSubTab(tab: PlanningSubTab): PlanningGroupId {
+  if (tab === 'wallets' || tab === 'budgets' || tab === 'recurring') return 'daily';
+  if (tab === 'goals' || tab === 'projects') return 'goals_projects';
+  return 'credit_sharing';
+}
+
+function getPaceBadgeText(status: PaceStatus, lang: 'fr' | 'en'): string {
+  if (lang === 'fr') {
+    switch (status) {
+      case 'over':
+        return 'Plafond dépassé';
+      case 'fast':
+        return 'Rythme trop rapide';
+      case 'caution':
+        return 'Proche du seuil';
+      case 'on_track':
+        return 'Rythme maîtrisé';
+      default:
+        return 'Sans plafond';
+    }
+  }
+  switch (status) {
+    case 'over':
+      return 'Over limit';
+    case 'fast':
+      return 'Fast pace';
+    case 'caution':
+      return 'Near limit';
+    case 'on_track':
+      return 'On track';
+    default:
+      return 'No limit';
+  }
+}
 
 interface PlanningViewProps {
   transactions: Transaction[];
   settings: BudgetSettings;
   categoryBudgets: CategoryBudgets;
   monthlyBudgets: MonthlyBudgetsMap;
+  rolloverSettings?: RolloverSettings;
   savingsGoals: SavingsGoal[];
   recurringRules: RecurringRule[];
   walletTransfers: WalletTransfer[];
@@ -88,6 +136,8 @@ interface PlanningViewProps {
   onUpdateMonthlyCategoryBudget: (ym: string, categoryId: CategoryId, limit: number) => void;
   onUpdateMonthlyGlobalLimit: (ym: string, limit: number) => void;
   onCopyPreviousMonthBudget: (targetYM: string) => void;
+  onUpdateRolloverSettings?: (patch: Partial<RolloverSettings>) => void;
+  onApplyRolloverToMonth?: (targetYM: string) => void;
   onSaveGoal: (goal: Omit<SavingsGoal, 'id' | 'createdAt'>, existingId?: string) => void;
   onAdjustGoalAmount: (goalId: string, delta: number) => void;
   onDeleteGoal: (goalId: string) => void;
@@ -133,6 +183,7 @@ export function PlanningView({
   settings,
   categoryBudgets,
   monthlyBudgets,
+  rolloverSettings = DEFAULT_ROLLOVER_SETTINGS,
   savingsGoals,
   recurringRules,
   walletTransfers,
@@ -143,6 +194,8 @@ export function PlanningView({
   onUpdateMonthlyCategoryBudget,
   onUpdateMonthlyGlobalLimit,
   onCopyPreviousMonthBudget,
+  onUpdateRolloverSettings,
+  onApplyRolloverToMonth,
   onSaveGoal,
   onAdjustGoalAmount,
   onDeleteGoal,
@@ -317,6 +370,28 @@ export function PlanningView({
         0
       ),
     [selectedMonthRecord]
+  );
+
+  const selectedMonthIntel = useMemo(
+    () =>
+      computeMonthBudgetIntelligence({
+        targetYM: selectedBudgetMonth,
+        monthlyBudgets,
+        fallbackCurrentGlobalLimit: settings.monthlyExpenseLimit,
+        fallbackCurrentCategoryBudgets: categoryBudgets,
+        transactions,
+        rolloverSettings,
+        referenceDate: now,
+      }),
+    [
+      selectedBudgetMonth,
+      monthlyBudgets,
+      settings.monthlyExpenseLimit,
+      categoryBudgets,
+      transactions,
+      rolloverSettings,
+      todayStr,
+    ]
   );
 
   const walletBalances = useMemo(
@@ -494,62 +569,151 @@ export function PlanningView({
     [debts]
   );
 
-  const subTabs: { id: PlanningSubTab; label: string; count?: number }[] = [
-    { id: 'wallets', label: t.tabWallets },
-    { id: 'budgets', label: t.tabCategoryBudgets },
-    { id: 'goals', label: t.tabSavingsGoals, count: savingsGoals.length },
-    { id: 'recurring', label: t.tabRecurring, count: dueRecurringCount > 0 ? dueRecurringCount : undefined },
+  const planningGroups: {
+    id: PlanningGroupId;
+    label: string;
+    badge?: number;
+    tabs: { id: PlanningSubTab; label: string; count?: number }[];
+  }[] = [
     {
-      id: 'debts',
-      label: lang === 'fr' ? 'Dettes & Tontine' : 'Debts & Tontine',
-      count: activeDebtsCount > 0 ? activeDebtsCount : undefined,
+      id: 'daily',
+      label: lang === 'fr' ? 'Quotidien' : 'Daily',
+      badge: dueRecurringCount > 0 ? dueRecurringCount : undefined,
+      tabs: [
+        { id: 'wallets', label: t.tabWallets },
+        { id: 'budgets', label: t.tabCategoryBudgets },
+        {
+          id: 'recurring',
+          label: t.tabRecurring,
+          count: dueRecurringCount > 0 ? dueRecurringCount : undefined,
+        },
+      ],
     },
     {
-      id: 'projects',
-      label: lang === 'fr' ? 'Projets' : 'Projects',
-      count: projects.length > 0 ? projects.length : undefined,
+      id: 'goals_projects',
+      label: lang === 'fr' ? 'Objectifs & Projets' : 'Goals & Projects',
+      badge:
+        savingsGoals.length + projects.length > 0
+          ? savingsGoals.length + projects.length
+          : undefined,
+      tabs: [
+        {
+          id: 'goals',
+          label: t.tabSavingsGoals,
+          count: savingsGoals.length > 0 ? savingsGoals.length : undefined,
+        },
+        {
+          id: 'projects',
+          label: lang === 'fr' ? 'Projets' : 'Projects',
+          count: projects.length > 0 ? projects.length : undefined,
+        },
+      ],
     },
     {
-      id: 'split',
-      label: lang === 'fr' ? 'Partage' : 'Split',
+      id: 'credit_sharing',
+      label: lang === 'fr' ? 'Crédit & Partage' : 'Credit & Split',
+      badge: activeDebtsCount > 0 ? activeDebtsCount : undefined,
+      tabs: [
+        {
+          id: 'debts',
+          label: lang === 'fr' ? 'Dettes & Tontine' : 'Debts & Tontine',
+          count: activeDebtsCount > 0 ? activeDebtsCount : undefined,
+        },
+        {
+          id: 'loan',
+          label: lang === 'fr' ? 'Calculateur crédit' : 'Loan calculator',
+        },
+        {
+          id: 'split',
+          label: lang === 'fr' ? 'Partage de frais' : 'Group split',
+        },
+      ],
     },
   ];
 
+  const activeGroupId = getGroupForSubTab(subTab);
+  const activeGroup =
+    planningGroups.find((g) => g.id === activeGroupId) ?? planningGroups[0];
+
   return (
     <div className="space-y-6">
-      {/* Header + Sub-Tab Navigation */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
-            {t.planningTitle}
-          </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t.planningSubtitle}</p>
+      {/* Header + 2-Tier Grouped Navigation (3 Clean Domain Groups -> 2-3 Tools) */}
+      <div className="space-y-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+              {t.planningTitle}
+            </h1>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t.planningSubtitle}</p>
+          </div>
+
+          {/* Tier 1: 3 Primary Domain Groups */}
+          <div className="flex items-center gap-1 p-1 bg-slate-200/75 dark:bg-slate-800/80 rounded-xl overflow-x-auto no-scrollbar max-w-full">
+            {planningGroups.map((group) => {
+              const isGroupActive = group.id === activeGroupId;
+              return (
+                <button
+                  key={group.id}
+                  type="button"
+                  onClick={() => {
+                    if (!isGroupActive) {
+                      setSubTab(group.tabs[0].id);
+                    }
+                  }}
+                  className={`min-h-[40px] px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+                    isGroupActive
+                      ? 'bg-[#0F3D91] text-white shadow-xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  <span>{group.label}</span>
+                  {typeof group.badge === 'number' && group.badge > 0 && (
+                    <span
+                      className={`text-[11px] font-mono tabular-nums ${
+                        isGroupActive ? 'text-blue-200' : 'text-orange-600 dark:text-orange-400'
+                      }`}
+                    >
+                      ({group.badge})
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Responsive Segmented Tabs */}
-        <div className="flex items-center gap-1 p-1 bg-slate-200/75 dark:bg-slate-800/80 rounded-xl overflow-x-auto no-scrollbar max-w-full">
-          {subTabs.map((item) => {
+        {/* Tier 2: Clean Underline Sub-Tabs for the Active Group (2-3 items max) */}
+        <div className="flex items-center gap-1 border-b border-slate-200 dark:border-slate-800 overflow-x-auto no-scrollbar">
+          {activeGroup.tabs.map((item) => {
             const active = subTab === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setSubTab(item.id)}
-                className={`min-h-[40px] px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+                className={`relative min-h-[42px] px-4 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
                   active
-                    ? 'bg-[#0F3D91] text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                    ? 'text-[#0F3D91] dark:text-blue-400'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
               >
                 <span>{item.label}</span>
                 {typeof item.count === 'number' && item.count > 0 && (
                   <span
                     className={`text-[11px] font-mono tabular-nums ${
-                      active ? 'text-blue-200' : 'text-orange-600 dark:text-orange-400'
+                      active
+                        ? 'text-[#0F3D91] dark:text-blue-400'
+                        : 'text-orange-600 dark:text-orange-400'
                     }`}
                   >
                     ({item.count})
                   </span>
+                )}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-2 right-2 bottom-0 h-0.5 rounded-full bg-[#0F3D91] dark:bg-blue-400"
+                  />
                 )}
               </button>
             );
@@ -968,14 +1132,90 @@ export function PlanningView({
               </p>
             )}
 
-            {/* Editable Monthly Global Spending Limit Card */}
+            {/* Smart Budget Rollover Control Bar */}
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <label className="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={rolloverSettings.enabled}
+                    onChange={(e) => onUpdateRolloverSettings?.({ enabled: e.target.checked })}
+                    className="w-4 h-4 rounded accent-[#0F3D91]"
+                  />
+                  <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 inline-flex items-center gap-1.5">
+                    <RefreshCw className="w-3.5 h-3.5 text-[#0F3D91] dark:text-blue-400" />
+                    <span>
+                      {lang === 'fr'
+                        ? 'Report automatique du reste du mois précédent'
+                        : 'Auto-rollover unused budget from last month'}
+                    </span>
+                  </span>
+                </label>
+
+                {rolloverSettings.enabled && (
+                  <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={rolloverSettings.includeDeficit}
+                      onChange={(e) =>
+                        onUpdateRolloverSettings?.({ includeDeficit: e.target.checked })
+                      }
+                      className="w-3.5 h-3.5 rounded accent-orange-600"
+                    />
+                    <span className="text-xs text-slate-600 dark:text-slate-400">
+                      {lang === 'fr'
+                        ? 'Inclure aussi les dépassements'
+                        : 'Carry overspending too'}
+                    </span>
+                  </label>
+                )}
+              </div>
+
+              {selectedMonthIntel.hasPreviousMonthData &&
+                (selectedMonthIntel.global.availableRollover !== 0 ||
+                  selectedMonthIntel.totalAvailableCategoryRollover !== 0) && (
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="text-xs text-slate-600 dark:text-slate-300 font-mono tabular-nums">
+                      {lang === 'fr'
+                        ? `Report ${formatMonthLabel(selectedMonthIntel.prevYM, lang)} : `
+                        : `${formatMonthLabel(selectedMonthIntel.prevYM, lang)} rollover: `}
+                      <strong
+                        className={
+                          selectedMonthIntel.global.availableRollover >= 0
+                            ? 'text-emerald-700 dark:text-emerald-400'
+                            : 'text-orange-600 dark:text-orange-400'
+                        }
+                      >
+                        {selectedMonthIntel.global.availableRollover >= 0 ? '+' : '-'}
+                        {formatFCFA(
+                          Math.abs(
+                            selectedMonthIntel.global.availableRollover !== 0
+                              ? selectedMonthIntel.global.availableRollover
+                              : selectedMonthIntel.totalAvailableCategoryRollover
+                          ),
+                          lang,
+                          undefined,
+                          masked
+                        )}
+                      </strong>
+                    </span>
+                    {onApplyRolloverToMonth && (
+                      <button
+                        type="button"
+                        onClick={() => onApplyRolloverToMonth(selectedBudgetMonth)}
+                        className="min-h-[34px] px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-[#1D4ED8] text-xs font-semibold text-[#0F3D91] dark:text-blue-400 transition-colors whitespace-nowrap"
+                      >
+                        {lang === 'fr' ? 'Intégrer aux plafonds' : 'Lock into limits'}
+                      </button>
+                    )}
+                  </div>
+                )}
+            </div>
+
+            {/* Editable Monthly Global Spending Limit + Smart Pace Card */}
             {(() => {
-              const globalLimit = selectedMonthRecord.monthlyLimit ?? 0;
-              const globalPct =
-                globalLimit > 0 ? Math.round((selectedMonthTotalExpense / globalLimit) * 100) : 0;
-              const isOverGlobal = globalLimit > 0 && selectedMonthTotalExpense > globalLimit;
-              const isNearGlobal = globalLimit > 0 && !isOverGlobal && globalPct >= 85;
-              const remainingGlobal = globalLimit - selectedMonthTotalExpense;
+              const g = selectedMonthIntel.global;
+              const baseGlobalLimit = selectedMonthRecord.monthlyLimit ?? 0;
 
               return (
                 <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 p-4 space-y-3">
@@ -985,16 +1225,36 @@ export function PlanningView({
                         {lang === 'fr'
                           ? `Plafond global · ${formatMonthLabel(selectedBudgetMonth, lang)}`
                           : `Global limit · ${formatMonthLabel(selectedBudgetMonth, lang)}`}
-                      </p>
-                      <p className="mt-1 text-base sm:text-lg font-extrabold font-mono tabular-nums text-slate-900 dark:text-slate-100">
-                        {formatFCFA(selectedMonthTotalExpense, lang, undefined, masked)}
-                        {globalLimit > 0 && (
-                          <span className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">
-                            {' '}
-                            / {formatFCFA(globalLimit, lang, undefined, masked)}
+                        {selectedMonthIntel.isCurrentMonth && (
+                          <span className="ml-2 font-mono tabular-nums text-slate-400 dark:text-slate-500">
+                            ·{' '}
+                            {lang === 'fr'
+                              ? `Jour ${selectedMonthIntel.dayOfMonth}/${selectedMonthIntel.daysInMonth}`
+                              : `Day ${selectedMonthIntel.dayOfMonth}/${selectedMonthIntel.daysInMonth}`}
                           </span>
                         )}
                       </p>
+                      <p className="mt-1 text-base sm:text-lg font-extrabold font-mono tabular-nums text-slate-900 dark:text-slate-100">
+                        {formatFCFA(g.spent, lang, undefined, masked)}
+                        {g.effectiveLimit > 0 && (
+                          <span className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">
+                            {' '}
+                            / {formatFCFA(g.effectiveLimit, lang, undefined, masked)}
+                          </span>
+                        )}
+                      </p>
+                      {g.rolloverDelta !== 0 && (
+                        <p className="mt-0.5 text-[11px] font-mono tabular-nums text-[#0F3D91] dark:text-blue-400">
+                          {lang === 'fr' ? 'Base :' : 'Base:'}{' '}
+                          {formatFCFA(baseGlobalLimit, lang, undefined, masked)}
+                          <span aria-hidden="true" className="mx-1.5">
+                            ·
+                          </span>
+                          {lang === 'fr' ? 'Report :' : 'Rollover:'}{' '}
+                          {g.rolloverDelta > 0 ? '+' : '-'}
+                          {formatFCFA(Math.abs(g.rolloverDelta), lang, undefined, masked)}
+                        </p>
+                      )}
                     </div>
 
                     <button
@@ -1004,12 +1264,12 @@ export function PlanningView({
                           setEditingGlobalLimit(false);
                         } else {
                           setEditingGlobalLimit(true);
-                          setGlobalLimitInput(globalLimit > 0 ? String(globalLimit) : '');
+                          setGlobalLimitInput(baseGlobalLimit > 0 ? String(baseGlobalLimit) : '');
                         }
                       }}
                       className="min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#1D4ED8] hover:text-[#0F3D91] dark:hover:text-blue-400 transition-colors whitespace-nowrap"
                     >
-                      {globalLimit > 0
+                      {baseGlobalLimit > 0
                         ? t.editLimit
                         : lang === 'fr'
                           ? 'Définir le plafond'
@@ -1017,36 +1277,56 @@ export function PlanningView({
                     </button>
                   </div>
 
-                  {globalLimit > 0 ? (
-                    <div>
-                      <div className="h-2.5 w-full rounded-full bg-slate-200/80 dark:bg-slate-700 overflow-hidden">
+                  {g.effectiveLimit > 0 ? (
+                    <div className="space-y-2.5">
+                      <div className="relative h-2.5 w-full rounded-full bg-slate-200/80 dark:bg-slate-700">
                         <div
                           className={`h-full rounded-full transition-all duration-300 ${
-                            isOverGlobal
+                            g.status === 'over'
                               ? 'bg-orange-600'
-                              : isNearGlobal
+                              : g.status === 'fast' || g.status === 'caution'
                                 ? 'bg-amber-500'
                                 : 'bg-[#0F3D91] dark:bg-blue-500'
                           }`}
-                          style={{ width: `${Math.min(100, globalPct)}%` }}
+                          style={{ width: `${g.clampedPct}%` }}
                         />
+                        {selectedMonthIntel.isCurrentMonth && (
+                          <span
+                            aria-hidden="true"
+                            title={
+                              lang === 'fr'
+                                ? `Repère du jour (${selectedMonthIntel.monthProgressPct}% du mois)`
+                                : `Today marker (${selectedMonthIntel.monthProgressPct}% of month)`
+                            }
+                            className="absolute -top-1 bottom-[-4px] w-0.5 bg-slate-900 dark:bg-white rounded-full"
+                            style={{ left: `${selectedMonthIntel.monthProgressPct}%` }}
+                          />
+                        )}
                       </div>
-                      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span
-                          className={`font-semibold font-mono tabular-nums ${
-                            isOverGlobal
+                          className={`font-semibold inline-flex items-center gap-1.5 ${
+                            g.status === 'over'
                               ? 'text-orange-600 dark:text-orange-400'
-                              : isNearGlobal
+                              : g.status === 'fast' || g.status === 'caution'
                                 ? 'text-amber-600 dark:text-amber-400'
                                 : 'text-emerald-700 dark:text-emerald-400'
                           }`}
                         >
-                          {remainingGlobal >= 0
-                            ? `${lang === 'fr' ? 'Reste' : 'Remaining'} : ${formatFCFA(remainingGlobal, lang, undefined, masked)}`
-                            : `${lang === 'fr' ? 'Dépassement' : 'Over by'} : ${formatFCFA(Math.abs(remainingGlobal), lang, undefined, masked)}`}
+                          <Gauge className="w-3.5 h-3.5 shrink-0" />
+                          <span>{getPaceBadgeText(g.status, lang)}</span>
+                          <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
+                            ·
+                          </span>
+                          <span className="font-mono tabular-nums">
+                            {g.remaining >= 0
+                              ? `${lang === 'fr' ? 'Reste' : 'Remaining'} : ${formatFCFA(g.remaining, lang, undefined, masked)}`
+                              : `${lang === 'fr' ? 'Dépassement' : 'Over by'} : ${formatFCFA(Math.abs(g.remaining), lang, undefined, masked)}`}
+                          </span>
                         </span>
                         <span className="font-mono tabular-nums text-slate-600 dark:text-slate-300">
-                          <strong className="font-bold">{globalPct}%</strong>
+                          <strong className="font-bold">{g.rawPct}%</strong>
                           {totalCategoryBudgetsSum > 0 && (
                             <span className="ml-2 text-slate-400 dark:text-slate-500">
                               · {lang === 'fr' ? 'Enveloppes' : 'Categories'}:{' '}
@@ -1055,6 +1335,37 @@ export function PlanningView({
                           )}
                         </span>
                       </div>
+
+                      {selectedMonthIntel.isCurrentMonth && (
+                        <div className="pt-2 border-t border-slate-200/70 dark:border-slate-700/70 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 dark:text-slate-300">
+                          <span>
+                            {lang === 'fr' ? 'Cap quotidien sûr :' : 'Safe daily cap:'}{' '}
+                            <strong className="font-mono tabular-nums text-slate-900 dark:text-white">
+                              {formatFCFA(g.safeDailyAllowance, lang, undefined, masked)}
+                              {lang === 'fr' ? '/j' : '/d'}
+                            </strong>
+                          </span>
+                          <span>
+                            {lang === 'fr' ? 'Projection fin de mois :' : 'Month-end projection:'}{' '}
+                            <strong
+                              className={`font-mono tabular-nums ${
+                                g.projectedMonthEnd > g.effectiveLimit
+                                  ? 'text-orange-600 dark:text-orange-400'
+                                  : 'text-slate-900 dark:text-white'
+                              }`}
+                            >
+                              {formatFCFA(g.projectedMonthEnd, lang, undefined, masked)}
+                            </strong>
+                          </span>
+                          {g.estimatedRunoutDay !== null && (
+                            <span className="font-semibold text-amber-700 dark:text-amber-400">
+                              {lang === 'fr'
+                                ? `Épuisement estimé vers le jour ${g.estimatedRunoutDay}`
+                                : `Projected runout around day ${g.estimatedRunoutDay}`}
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -1105,11 +1416,14 @@ export function PlanningView({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {expenseCategories.map((cat) => {
-              const spent = selectedMonthExpenseByCategory.get(cat.id) ?? 0;
-              const limit = selectedMonthRecord.categories[cat.id] ?? 0;
-              const pct = limit > 0 ? Math.round((spent / limit) * 100) : 0;
-              const isOver = limit > 0 && spent > limit;
-              const isNear = limit > 0 && !isOver && pct >= 85;
+              const baseLimit = selectedMonthRecord.categories[cat.id] ?? 0;
+              const catIntel = selectedMonthIntel.categories[cat.id];
+              const spent = catIntel?.spent ?? (selectedMonthExpenseByCategory.get(cat.id) ?? 0);
+              const effectiveLimit = catIntel?.effectiveLimit ?? baseLimit;
+              const rolloverDelta = catIntel?.rolloverDelta ?? 0;
+              const rawPct = catIntel?.rawPct ?? (effectiveLimit > 0 ? Math.round((spent / effectiveLimit) * 100) : 0);
+              const clampedPct = Math.min(100, Math.max(0, rawPct));
+              const status: PaceStatus = catIntel?.status ?? (effectiveLimit > 0 ? 'on_track' : 'no_limit');
               const isEditing = editingBudgetCat === cat.id;
 
               return (
@@ -1135,8 +1449,17 @@ export function PlanningView({
                         </h3>
                         <p className="text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
                           {formatFCFA(spent, lang, undefined, masked)}
-                          {limit > 0 ? ` / ${formatFCFA(limit, lang, undefined, masked)}` : ''}
+                          {effectiveLimit > 0
+                            ? ` / ${formatFCFA(effectiveLimit, lang, undefined, masked)}`
+                            : ''}
                         </p>
+                        {rolloverDelta !== 0 && (
+                          <p className="text-[11px] font-mono tabular-nums text-[#0F3D91] dark:text-blue-400">
+                            {lang === 'fr' ? 'Report :' : 'Rollover:'}{' '}
+                            {rolloverDelta > 0 ? '+' : '-'}
+                            {formatFCFA(Math.abs(rolloverDelta), lang, undefined, masked)}
+                          </p>
+                        )}
                       </div>
                     </div>
 
@@ -1147,7 +1470,7 @@ export function PlanningView({
                           setEditingBudgetCat(null);
                         } else {
                           setEditingBudgetCat(cat.id);
-                          setBudgetLimitInput(limit > 0 ? String(limit) : '');
+                          setBudgetLimitInput(baseLimit > 0 ? String(baseLimit) : '');
                         }
                       }}
                       className="min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#1D4ED8] hover:text-[#0F3D91] dark:hover:text-blue-400 transition-colors whitespace-nowrap"
@@ -1156,38 +1479,51 @@ export function PlanningView({
                     </button>
                   </div>
 
-                  {limit > 0 ? (
-                    <div>
-                      <div className="h-2.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  {effectiveLimit > 0 ? (
+                    <div className="space-y-2">
+                      <div className="relative h-2.5 w-full rounded-full bg-slate-100 dark:bg-slate-800">
                         <div
                           className={`h-full rounded-full transition-all duration-300 ${
-                            isOver
+                            status === 'over'
                               ? 'bg-orange-600'
-                              : isNear
+                              : status === 'fast' || status === 'caution'
                                 ? 'bg-amber-500'
                                 : 'bg-[#1D4ED8]'
                           }`}
-                          style={{ width: `${Math.min(100, pct)}%` }}
+                          style={{ width: `${clampedPct}%` }}
                         />
+                        {selectedMonthIntel.isCurrentMonth && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute -top-0.5 bottom-[-2px] w-0.5 bg-slate-900/75 dark:bg-white/80 rounded-full"
+                            style={{ left: `${selectedMonthIntel.monthProgressPct}%` }}
+                          />
+                        )}
                       </div>
-                      <div className="mt-2 flex items-center justify-between text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span
                           className={`font-semibold ${
-                            isOver
+                            status === 'over'
                               ? 'text-orange-600 dark:text-orange-400'
-                              : isNear
+                              : status === 'fast' || status === 'caution'
                                 ? 'text-amber-600 dark:text-amber-400'
                                 : 'text-emerald-700 dark:text-emerald-400'
                           }`}
                         >
-                          {isOver
-                            ? t.overLimitLabel
-                            : isNear
-                              ? t.nearLimitLabel
-                              : t.withinLimitLabel}
+                          {getPaceBadgeText(status, lang)}
                         </span>
-                        <span className="font-mono tabular-nums font-bold text-slate-700 dark:text-slate-300">
-                          {pct}%
+                        <span className="font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                          <strong className="font-bold text-slate-800 dark:text-slate-100">
+                            {rawPct}%
+                          </strong>
+                          {selectedMonthIntel.isCurrentMonth && catIntel && (
+                            <span className="ml-2 text-slate-400 dark:text-slate-500">
+                              ·{' '}
+                              {catIntel.remaining >= 0
+                                ? `${formatFCFA(catIntel.safeDailyAllowance, lang, undefined, masked)}${lang === 'fr' ? '/j' : '/d'}`
+                                : `-${formatFCFA(Math.abs(catIntel.remaining), lang, undefined, masked)}`}
+                            </span>
+                          )}
                         </span>
                       </div>
                     </div>
@@ -2298,6 +2634,24 @@ export function PlanningView({
           onCreateDebtsFromSplit={(newDebts, expenseTx) => {
             onCreateDebtsFromSplit(newDebts, expenseTx);
             setSubTab('debts');
+          }}
+          onNotify={onNotify}
+        />
+      )}
+
+      {/* SECTION 8: FCFA LOAN & CREDIT CALCULATOR */}
+      {subTab === 'loan' && (
+        <LoanCalculatorSection
+          transactions={transactions}
+          lang={lang}
+          masked={masked}
+          onSaveDebt={(debt) => {
+            onSaveDebt(debt);
+            setSubTab('debts');
+          }}
+          onSaveRecurring={(rule) => {
+            onSaveRecurring(rule);
+            setSubTab('recurring');
           }}
           onNotify={onNotify}
         />
